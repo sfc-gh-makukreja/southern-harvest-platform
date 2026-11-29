@@ -1,0 +1,65 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {},
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/schema/dbo"
+    },
+    "converted": {
+      "checksum": "5c64f8612bc12065fd8a102fabf7693a",
+      "path": "snowflake/tastybytesdb/schema/dbo.sql"
+    },
+    "source": {
+      "checksum": "4ebf62eb2c88ea9d6bd1d769ac568380",
+      "path": "source/tastybytesdb/schema/dbo.sql"
+    }
+  },
+  "id": "c4b18b5d-f4a4-4125-9633-734252599c53",
+  "inScope": true,
+  "isMissing": false,
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": []
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.dbo",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "dbo",
+    "objectType": "schema",
+    "platform": "sqlServer"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.dbo",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "dbo",
+    "objectType": "schema"
+  },
+  "updatedAt": "2026-11-29T21:00:18Z"
+}

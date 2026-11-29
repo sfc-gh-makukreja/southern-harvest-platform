@@ -1,0 +1,32 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "exclusion": [],
+      "status": "failed"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": [
+      "27891691-616e-438a-a273-396a8a16fdc5"
+    ]
+  },
+  "extensions": {},
+  "id": "582d90b2-866a-4a85-b684-a99a97b2b8cc",
+  "inScope": true,
+  "isMissing": true,
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0
+  },
+  "schemaVersion": 1,
+  "source": {
+    "canonicalName": "TastyBytesDB.sys.database_firewall_rules_table",
+    "database": "TastyBytesDB",
+    "name": "database_firewall_rules_table",
+    "objectType": "other",
+    "schema": "sys"
+  },
+  "updatedAt": "2026-11-29T20:59:42Z"
+}

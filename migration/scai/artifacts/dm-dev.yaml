@@ -1,0 +1,95 @@
+tables:
+- source:
+    tableName: Country
+    schemaName: TastyBytes
+    databaseName: TastyBytesDB
+  target:
+    tableName: COUNTRY
+    schemaName: TASTYBYTES
+    databaseName: SOUTHERN_HARVEST_DEV
+- source:
+    tableName: MenuItem
+    schemaName: TastyBytes
+    databaseName: TastyBytesDB
+  target:
+    tableName: MENUITEM
+    schemaName: TASTYBYTES
+    databaseName: SOUTHERN_HARVEST_DEV
+- source:
+    tableName: FoodTruck
+    schemaName: TastyBytes
+    databaseName: TastyBytesDB
+  target:
+    tableName: FOODTRUCK
+    schemaName: TASTYBYTES
+    databaseName: SOUTHERN_HARVEST_DEV
+- source:
+    tableName: Inventory
+    schemaName: TastyBytes
+    databaseName: TastyBytesDB
+  target:
+    tableName: INVENTORY
+    schemaName: TASTYBYTES
+    databaseName: SOUTHERN_HARVEST_DEV
+- source:
+    tableName: Menu
+    schemaName: TastyBytes
+    databaseName: TastyBytesDB
+  target:
+    tableName: MENU
+    schemaName: TASTYBYTES
+    databaseName: SOUTHERN_HARVEST_DEV
+- source:
+    tableName: City
+    schemaName: TastyBytes
+    databaseName: TastyBytesDB
+  target:
+    tableName: CITY
+    schemaName: TASTYBYTES
+    databaseName: SOUTHERN_HARVEST_DEV
+- source:
+    tableName: OrderHeader
+    schemaName: TastyBytes
+    databaseName: TastyBytesDB
+  target:
+    tableName: ORDERHEADER
+    schemaName: TASTYBYTES
+    databaseName: SOUTHERN_HARVEST_DEV
+- source:
+    tableName: OrderDetail
+    schemaName: TastyBytes
+    databaseName: TastyBytesDB
+  target:
+    tableName: ORDERDETAIL
+    schemaName: TASTYBYTES
+    databaseName: SOUTHERN_HARVEST_DEV
+- source:
+    tableName: EmployeeShift
+    schemaName: TastyBytes
+    databaseName: TastyBytesDB
+  target:
+    tableName: EMPLOYEESHIFT
+    schemaName: TASTYBYTES
+    databaseName: SOUTHERN_HARVEST_DEV
+- source:
+    tableName: Customer
+    schemaName: TastyBytes
+    databaseName: TastyBytesDB
+  target:
+    tableName: CUSTOMER
+    schemaName: TASTYBYTES
+    databaseName: SOUTHERN_HARVEST_DEV
+- source:
+    tableName: etl_logs
+    schemaName: etl_results
+    databaseName: TastyBytesDB
+  target:
+    tableName: ETL_LOGS
+    schemaName: ETL_RESULTS
+    databaseName: SOUTHERN_HARVEST_DEV
+defaultTableConfiguration:
+  synchronization:
+    strategy: full-replace
+  extraction:
+    strategy: regular
+affinity: tastybytes-85bb9314

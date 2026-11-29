@@ -1,0 +1,180 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {},
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/table/employeeshift"
+    },
+    "converted": {
+      "checksum": "fc5566f12da473633196e0f4b176deb6",
+      "path": "snowflake/tastybytesdb/tastybytes/table/employeeshift.sql"
+    },
+    "source": {
+      "checksum": "c41cf95ef078411e5cd7d8961615b7f6",
+      "path": "source/tastybytesdb/tastybytes/table/employeeshift.sql"
+    }
+  },
+  "id": "4bacfb78-878d-4d7a-9322-c87770673fdd",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-TS0002",
+      "count": 2
+    },
+    {
+      "code": "SSC-FDM-0012",
+      "count": 2
+    },
+    {
+      "code": "SSC-FDM-TS0186",
+      "count": 1
+    },
+    {
+      "code": "SSC-PRF-0002",
+      "count": 2
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "ShiftID",
+        "nullable": false,
+        "targetName": "ShiftID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "EmployeeName",
+        "nullable": false,
+        "targetName": "EmployeeName",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TruckID",
+        "nullable": false,
+        "targetName": "TruckID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "ShiftDate",
+        "nullable": false,
+        "targetName": "ShiftDate",
+        "targetType": "DATE",
+        "type": "DATE"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "StartTime",
+        "nullable": false,
+        "targetName": "StartTime",
+        "targetType": "",
+        "type": "DATETIME"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "EndTime",
+        "nullable": false,
+        "targetName": "EndTime",
+        "targetType": "",
+        "type": "DATETIME"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "HoursWorked",
+        "nullable": true,
+        "targetName": "HoursWorked",
+        "targetType": "NUMERIC",
+        "type": "NUMERIC"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "Role",
+        "nullable": false,
+        "targetName": "Role",
+        "targetType": "VARCHAR",
+        "type": "VARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "HourlyRate",
+        "nullable": false,
+        "targetName": "HourlyRate",
+        "targetType": "NUMBER",
+        "type": "SMALLMONEY"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CreatedAt",
+        "nullable": false,
+        "targetName": "CreatedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.EmployeeShift",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "EmployeeShift",
+    "objectType": "table",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.EmployeeShift",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "EmployeeShift",
+    "objectType": "table",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-29T21:00:18Z"
+}

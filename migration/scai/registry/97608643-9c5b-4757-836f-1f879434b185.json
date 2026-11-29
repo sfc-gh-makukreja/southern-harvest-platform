@@ -1,0 +1,162 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {},
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/table/city"
+    },
+    "converted": {
+      "checksum": "8286d1c2e90796bf92da97db1618e735",
+      "path": "snowflake/tastybytesdb/tastybytes/table/city.sql"
+    },
+    "source": {
+      "checksum": "a1e7130b6ce3c0eac0622738aabeab00",
+      "path": "source/tastybytesdb/tastybytes/table/city.sql"
+    }
+  },
+  "id": "97608643-9c5b-4757-836f-1f879434b185",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-TS0002",
+      "count": 2
+    },
+    {
+      "code": "SSC-FDM-TS0186",
+      "count": 1
+    },
+    {
+      "code": "SSC-FDM-0012",
+      "count": 1
+    },
+    {
+      "code": "SSC-PRF-0002",
+      "count": 2
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CityID",
+        "nullable": false,
+        "targetName": "CityID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CityName",
+        "nullable": false,
+        "targetName": "CityName",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CountryID",
+        "nullable": false,
+        "targetName": "CountryID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "StateProvince",
+        "nullable": true,
+        "targetName": "StateProvince",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "Latitude",
+        "nullable": true,
+        "targetName": "Latitude",
+        "targetType": "DECIMAL",
+        "type": "DECIMAL"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "Longitude",
+        "nullable": true,
+        "targetName": "Longitude",
+        "targetType": "DECIMAL",
+        "type": "DECIMAL"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "PopulationSize",
+        "nullable": true,
+        "targetName": "PopulationSize",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CreatedAt",
+        "nullable": false,
+        "targetName": "CreatedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.City",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "City",
+    "objectType": "table",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.City",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "City",
+    "objectType": "table",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-29T21:00:18Z"
+}

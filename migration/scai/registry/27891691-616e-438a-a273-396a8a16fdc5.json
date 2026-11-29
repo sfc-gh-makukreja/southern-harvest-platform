@@ -1,0 +1,128 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [
+      {
+        "id": "582d90b2-866a-4a85-b684-a99a97b2b8cc",
+        "isMissing": true,
+        "relationTypes": [
+          "SELECT - FROM"
+        ]
+      }
+    ],
+    "hasTransitiveMissingDependencies": true,
+    "requiredBy": []
+  },
+  "extensions": {},
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/sys/view/database_firewall_rules"
+    },
+    "converted": {
+      "checksum": "9a8a3371527e1e031bde92365bc1ed09",
+      "path": "snowflake/tastybytesdb/sys/view/database_firewall_rules.sql"
+    },
+    "source": {
+      "checksum": "d4ba462b3637b2af4ea26a384f3ed3f2",
+      "path": "source/tastybytesdb/sys/view/database_firewall_rules.sql"
+    }
+  },
+  "id": "27891691-616e-438a-a273-396a8a16fdc5",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-0007",
+      "count": 1
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 1
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "id",
+        "nullable": true,
+        "targetName": "id"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "name",
+        "nullable": true,
+        "targetName": "name"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "start_ip_address",
+        "nullable": true,
+        "targetName": "start_ip_address"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "end_ip_address",
+        "nullable": true,
+        "targetName": "end_ip_address"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "create_date",
+        "nullable": true,
+        "targetName": "create_date"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "modify_date",
+        "nullable": true,
+        "targetName": "modify_date"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.sys.database_firewall_rules",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "database_firewall_rules",
+    "objectType": "view",
+    "platform": "sqlServer",
+    "schema": "sys"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.sys.database_firewall_rules",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "database_firewall_rules",
+    "objectType": "view",
+    "schema": "sys"
+  },
+  "updatedAt": "2026-11-29T21:00:18Z"
+}

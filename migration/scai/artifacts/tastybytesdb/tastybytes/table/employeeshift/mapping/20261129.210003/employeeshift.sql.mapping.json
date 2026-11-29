@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/table/employeeshift.sql",
+  "source_checksum": "a5b1b1e469512b2cfd80df1dc32eac7942a5f4b9a3db06fdf90607cbcd33a5f1",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/table/employeeshift.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_CREATE_TABLE",
+      "depth": 0,
+      "offset": 21,
+      "start_line": 3,
+      "start_column": 0,
+      "end_line": 15,
+      "end_column": 2,
+      "target_tables": [
+        "tastybytes.employeeshift"
+      ],
+      "source_text": "CREATE TABLE TastyBytes.EmployeeShift (\n\n    ShiftID int IDENTITY(1,1) NOT NULL, \n    EmployeeName nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    TruckID int NOT NULL, \n    ShiftDate date NOT NULL, \n    StartTime datetime NOT NULL, \n    EndTime datetime NOT NULL, \n    HoursWorked numeric(17, 6) NULL, \n    Role varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__EmployeeSh__Role__151B244E] DEFAULT ('Cook'), \n    HourlyRate smallmoney NOT NULL, \n    CreatedAt datetime NOT NULL CONSTRAINT [DF__EmployeeS__Creat__160F4887] DEFAULT (getdate())\n)",
+      "parse_failed": false
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {},
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/table/menu"
+    },
+    "converted": {
+      "checksum": "0345a2a8dbb9cd9f00fc7e0856cf0aaf",
+      "path": "snowflake/tastybytesdb/tastybytes/table/menu.sql"
+    },
+    "source": {
+      "checksum": "9210eff7bd82b4b4602a96bd19081732",
+      "path": "source/tastybytesdb/tastybytes/table/menu.sql"
+    }
+  },
+  "id": "9b3123d3-f62f-4736-a516-4dfeac9d8ead",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-TS0002",
+      "count": 3
+    },
+    {
+      "code": "SSC-FDM-0012",
+      "count": 3
+    },
+    {
+      "code": "SSC-FDM-TS0186",
+      "count": 2
+    },
+    {
+      "code": "SSC-PRF-0002",
+      "count": 3
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "MenuID",
+        "nullable": false,
+        "targetName": "MenuID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "MenuName",
+        "nullable": false,
+        "targetName": "MenuName",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TruckID",
+        "nullable": false,
+        "targetName": "TruckID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CuisineType",
+        "nullable": false,
+        "targetName": "CuisineType",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "MenuDescription",
+        "nullable": true,
+        "targetName": "MenuDescription",
+        "targetType": "TEXT",
+        "type": "NTEXT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "BasePriceTier",
+        "nullable": false,
+        "targetName": "BasePriceTier",
+        "targetType": "NUMBER",
+        "type": "MONEY"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "IsSeasonalMenu",
+        "nullable": false,
+        "targetName": "IsSeasonalMenu",
+        "targetType": "BOOLEAN",
+        "type": "BIT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "EffectiveFrom",
+        "nullable": false,
+        "targetName": "EffectiveFrom",
+        "targetType": "DATE",
+        "type": "DATE"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "EffectiveTo",
+        "nullable": true,
+        "targetName": "EffectiveTo",
+        "targetType": "DATE",
+        "type": "DATE"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CreatedAt",
+        "nullable": false,
+        "targetName": "CreatedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.Menu",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "Menu",
+    "objectType": "table",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.Menu",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "Menu",
+    "objectType": "table",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-29T21:00:18Z"
+}

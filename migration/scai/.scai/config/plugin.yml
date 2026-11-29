@@ -1,0 +1,5 @@
+committed_setup_tasks: registerCode
+git_main_branch: sfc-gh-makukreja/SLS-20-azure-migration
+git_remote_name: origin
+git_remote_url: https://github.com/sfc-gh-makukreja/southern-harvest-platform.git
+git_use_enclosing_repo: true

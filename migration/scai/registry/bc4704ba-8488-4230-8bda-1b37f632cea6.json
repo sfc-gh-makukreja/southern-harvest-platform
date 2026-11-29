@@ -1,0 +1,200 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": [
+      "4851891f-d0a7-401b-ad2d-f26d08ff0e1f"
+    ]
+  },
+  "extensions": {},
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/table/customer"
+    },
+    "converted": {
+      "checksum": "63d7ec6bda173d625916124a095bdb97",
+      "path": "snowflake/tastybytesdb/tastybytes/table/customer.sql"
+    },
+    "source": {
+      "checksum": "1d1335e018aee34e31466cb30f9b368d",
+      "path": "source/tastybytesdb/tastybytes/table/customer.sql"
+    }
+  },
+  "id": "bc4704ba-8488-4230-8bda-1b37f632cea6",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-0012",
+      "count": 4
+    },
+    {
+      "code": "SSC-FDM-TS0002",
+      "count": 4
+    },
+    {
+      "code": "SSC-FDM-TS0186",
+      "count": 2
+    },
+    {
+      "code": "SSC-PRF-0002",
+      "count": 4
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CustomerID",
+        "nullable": false,
+        "targetName": "CustomerID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CustomerGUID",
+        "nullable": false,
+        "targetName": "CustomerGUID",
+        "targetType": "VARCHAR",
+        "type": "UNIQUEIDENTIFIER"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "FirstName",
+        "nullable": false,
+        "targetName": "FirstName",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "LastName",
+        "nullable": false,
+        "targetName": "LastName",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "Email",
+        "nullable": true,
+        "targetName": "Email",
+        "targetType": "VARCHAR",
+        "type": "VARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "PhoneNumber",
+        "nullable": true,
+        "targetName": "PhoneNumber",
+        "targetType": "VARCHAR",
+        "type": "VARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "PreferredCityID",
+        "nullable": true,
+        "targetName": "PreferredCityID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "LoyaltyPoints",
+        "nullable": false,
+        "targetName": "LoyaltyPoints",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "MemberSince",
+        "nullable": false,
+        "targetName": "MemberSince",
+        "targetType": "DATE",
+        "type": "DATE"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "IsActive",
+        "nullable": false,
+        "targetName": "IsActive",
+        "targetType": "BOOLEAN",
+        "type": "BIT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CreatedAt",
+        "nullable": false,
+        "targetName": "CreatedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "ModifiedAt",
+        "nullable": true,
+        "targetName": "ModifiedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.Customer",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "Customer",
+    "objectType": "table",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.Customer",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "Customer",
+    "objectType": "table",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-29T21:00:18Z"
+}

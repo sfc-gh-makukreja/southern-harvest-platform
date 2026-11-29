@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/table/customer.sql",
+  "source_checksum": "17e74f87727f138e88e1d7614d156722a981453b14f1b42d4a49080f2fa4dd0a",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/table/customer.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_CREATE_TABLE",
+      "depth": 0,
+      "offset": 21,
+      "start_line": 3,
+      "start_column": 0,
+      "end_line": 17,
+      "end_column": 2,
+      "target_tables": [
+        "tastybytes.customer"
+      ],
+      "source_text": "CREATE TABLE TastyBytes.Customer (\n\n    CustomerID int IDENTITY(1,1) NOT NULL, \n    CustomerGUID uniqueidentifier NOT NULL CONSTRAINT [DF__Customer__Custom__03F0984C] DEFAULT (newid()), \n    FirstName nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    LastName nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    Email varchar(255) COLLATE SQL_Latin1_General_CP1_CI_AS NULL, \n    PhoneNumber varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL, \n    PreferredCityID int NULL, \n    LoyaltyPoints int NOT NULL CONSTRAINT [DF__Customer__Loyalt__04E4BC85] DEFAULT ((0)), \n    MemberSince date NOT NULL CONSTRAINT [DF__Customer__Member__05D8E0BE] DEFAULT (getdate()), \n    IsActive bit NOT NULL CONSTRAINT [DF__Customer__IsActi__06CD04F7] DEFAULT ((1)), \n    CreatedAt datetime NOT NULL CONSTRAINT [DF__Customer__Create__07C12930] DEFAULT (getdate()), \n    ModifiedAt datetime NULL\n)",
+      "parse_failed": false
+    }
+  ]
+}

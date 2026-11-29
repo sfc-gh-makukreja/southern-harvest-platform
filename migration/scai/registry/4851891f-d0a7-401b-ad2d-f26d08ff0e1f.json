@@ -1,0 +1,94 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [
+      {
+        "id": "bc4704ba-8488-4230-8bda-1b37f632cea6",
+        "isMissing": false,
+        "relationTypes": [
+          "SELECT - FROM"
+        ]
+      }
+    ],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {},
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/function/fn_formatcustomername"
+    },
+    "converted": {
+      "checksum": "0a384102f9db221b7f55052a646b52ab",
+      "path": "snowflake/tastybytesdb/tastybytes/function/fn_formatcustomername.sql"
+    },
+    "source": {
+      "checksum": "51f62a2895b56134c8043ec6feb60c4c",
+      "path": "source/tastybytesdb/tastybytes/function/fn_formatcustomername.sql"
+    }
+  },
+  "id": "4851891f-d0a7-401b-ad2d-f26d08ff0e1f",
+  "inScope": true,
+  "isMissing": false,
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 1
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [],
+    "parameters": {
+      "arguments": [
+        {
+          "direction": "in",
+          "isCursor": false,
+          "name": "@P_CustomerID",
+          "required": true,
+          "targetName": "P_CUSTOMERID",
+          "targetType": "INT",
+          "type": "INT"
+        }
+      ],
+      "returns": [
+        {
+          "targetType": "NVARCHAR",
+          "type": "NVARCHAR"
+        }
+      ]
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.fn_FormatCustomerName(INT)",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "fn_FormatCustomerName",
+    "objectType": "function",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.fn_FormatCustomerName(INT)",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "fn_FormatCustomerName",
+    "objectType": "function",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-29T21:00:18Z"
+}

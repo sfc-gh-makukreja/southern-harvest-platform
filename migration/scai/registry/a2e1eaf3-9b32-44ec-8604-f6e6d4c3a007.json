@@ -1,0 +1,151 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": [
+      "c345cf1c-b73b-4faf-a50a-17b505ff3f43"
+    ]
+  },
+  "extensions": {},
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/table/inventory"
+    },
+    "converted": {
+      "checksum": "d58380f5034f4f06f24e52ccf6107c33",
+      "path": "snowflake/tastybytesdb/tastybytes/table/inventory.sql"
+    },
+    "source": {
+      "checksum": "3b18b2fd077f59600c16bae4d4192c40",
+      "path": "source/tastybytesdb/tastybytes/table/inventory.sql"
+    }
+  },
+  "id": "a2e1eaf3-9b32-44ec-8604-f6e6d4c3a007",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-TS0002",
+      "count": 3
+    },
+    {
+      "code": "SSC-FDM-0012",
+      "count": 2
+    },
+    {
+      "code": "SSC-PRF-0002",
+      "count": 3
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "InventoryID",
+        "nullable": false,
+        "targetName": "InventoryID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TruckID",
+        "nullable": false,
+        "targetName": "TruckID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "IngredientName",
+        "nullable": false,
+        "targetName": "IngredientName",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "QuantityOnHand",
+        "nullable": false,
+        "targetName": "QuantityOnHand",
+        "targetType": "DECIMAL",
+        "type": "DECIMAL"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "UnitOfMeasure",
+        "nullable": false,
+        "targetName": "UnitOfMeasure",
+        "targetType": "VARCHAR",
+        "type": "VARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "ReorderLevel",
+        "nullable": false,
+        "targetName": "ReorderLevel",
+        "targetType": "DECIMAL",
+        "type": "DECIMAL"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "SupplierNotes",
+        "nullable": true,
+        "targetName": "SupplierNotes",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.Inventory",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "Inventory",
+    "objectType": "table",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.Inventory",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "Inventory",
+    "objectType": "table",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-29T21:00:18Z"
+}

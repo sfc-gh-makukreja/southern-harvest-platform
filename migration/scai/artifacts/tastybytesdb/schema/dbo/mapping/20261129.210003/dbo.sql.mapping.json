@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/schema/dbo.sql",
+  "source_checksum": "585e41c67c6490008f5932a41595305887551c295ddaa243249f989d86e70222",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/schema/dbo.sql"
+    }
+  ],
+  "nodes": []
+}

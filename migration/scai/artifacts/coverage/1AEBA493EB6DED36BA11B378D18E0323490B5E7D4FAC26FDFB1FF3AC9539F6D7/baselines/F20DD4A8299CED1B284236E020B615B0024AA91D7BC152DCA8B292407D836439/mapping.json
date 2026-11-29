@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/view/vw_topsellingitems.sql",
+  "source_checksum": "74b27fda14bb593f928cecd93bb9ac7f784ec2f28804729c6c27d6f372d07150",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/view/vw_topsellingitems.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.AnsiSql.AST.SqlSelect",
+      "source_line_start": 9,
+      "source_line_end": 21,
+      "source_text": "    SELECT * FROM (\n        SELECT TOP 1 PERCENT\n            mi.MenuItemID, mi.ItemName,\n            SUM(od.Quantity)                AS TotalQuantitySold,\n            SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Quantity'                   AS RankingBasis\n        FROM TastyBytes.OrderDetail od\n        INNER JOIN TastyBytes.OrderHeader oh ON od.OrderID = oh.OrderID\n        INNER JOIN TastyBytes.MenuItem  mi ON od.MenuItemID = mi.MenuItemID\n        WHERE oh.OrderStatus = 'Completed'\n        GROUP BY mi.MenuItemID, mi.ItemName\n        ORDER BY SUM(od.Quantity) DESC, mi.MenuItemID\n    ) AS q",
+      "targets": [
+        "    SELECT\n       *\n    FROM (\n        SELECT\n        TOP 1\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim') AS ItemName,\n           SUM(od.Quantity)                AS TotalQuantitySold,\n           SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Quantity'                   AS RankingBasis\n        FROM\n           TastyBytes.OrderDetail od\n           INNER JOIN\n              TastyBytes.OrderHeader oh\n              ON od.OrderID = oh.OrderID\n           INNER JOIN\n              TastyBytes.MenuItem mi\n              ON od.MenuItemID = mi.MenuItemID\n        WHERE\n           COLLATE(oh.OrderStatus, 'en-ci-as-rtrim') = 'Completed'\n        GROUP BY\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim')\n        ORDER BY SUM(od.Quantity) DESC NULLS LAST, mi.MenuItemID NULLS FIRST\n       ) AS q"
+      ],
+      "target_file": "tastybytesdb/tastybytes/view/vw_topsellingitems.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.AnsiSql.AST.SqlSetOperation",
+      "source_line_start": 9,
+      "source_line_end": 35,
+      "source_text": "    SELECT * FROM (\n        SELECT TOP 1 PERCENT\n            mi.MenuItemID, mi.ItemName,\n            SUM(od.Quantity)                AS TotalQuantitySold,\n            SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Quantity'                   AS RankingBasis\n        FROM TastyBytes.OrderDetail od\n        INNER JOIN TastyBytes.OrderHeader oh ON od.OrderID = oh.OrderID\n        INNER JOIN TastyBytes.MenuItem  mi ON od.MenuItemID = mi.MenuItemID\n        WHERE oh.OrderStatus = 'Completed'\n        GROUP BY mi.MenuItemID, mi.ItemName\n        ORDER BY SUM(od.Quantity) DESC, mi.MenuItemID\n    ) AS q\n    UNION\n    SELECT * FROM (\n        SELECT TOP 1 PERCENT\n            mi.MenuItemID, mi.ItemName,\n            SUM(od.Quantity)                AS TotalQuantitySold,\n            SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Revenue'                    AS RankingBasis\n        FROM TastyBytes.OrderDetail od\n        INNER JOIN TastyBytes.OrderHeader oh ON od.OrderID = oh.OrderID\n        INNER JOIN TastyBytes.MenuItem  mi ON od.MenuItemID = mi.MenuItemID\n        WHERE oh.OrderStatus = 'Completed'\n        GROUP BY mi.MenuItemID, mi.ItemName\n        ORDER BY SUM(od.Quantity * od.UnitPrice) DESC, mi.MenuItemID\n    ) AS r",
+      "targets": [
+        "    SELECT\n       *\n    FROM (\n        SELECT\n        TOP 1\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim') AS ItemName,\n           SUM(od.Quantity)                AS TotalQuantitySold,\n           SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Quantity'                   AS RankingBasis\n        FROM\n           TastyBytes.OrderDetail od\n           INNER JOIN\n              TastyBytes.OrderHeader oh\n              ON od.OrderID = oh.OrderID\n           INNER JOIN\n              TastyBytes.MenuItem mi\n              ON od.MenuItemID = mi.MenuItemID\n        WHERE\n           COLLATE(oh.OrderStatus, 'en-ci-as-rtrim') = 'Completed'\n        GROUP BY\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim')\n        ORDER BY SUM(od.Quantity) DESC NULLS LAST, mi.MenuItemID NULLS FIRST\n       ) AS q\n    UNION\n    SELECT\n       *\n    FROM (\n        SELECT\n        TOP 1\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim') AS ItemName,\n           SUM(od.Quantity)                AS TotalQuantitySold,\n           SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Revenue'                    AS RankingBasis\n        FROM\n           TastyBytes.OrderDetail od\n        INNER JOIN\n              TastyBytes.OrderHeader oh\n              ON od.OrderID = oh.OrderID\n        INNER JOIN\n              TastyBytes.MenuItem mi\n              ON od.MenuItemID = mi.MenuItemID\n        WHERE\n           COLLATE(oh.OrderStatus, 'en-ci-as-rtrim') = 'Completed'\n        GROUP BY\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim')\n        ORDER BY SUM(od.Quantity * od.UnitPrice) DESC NULLS LAST, mi.MenuItemID NULLS FIRST\n    ) AS r"
+      ],
+      "target_file": "tastybytesdb/tastybytes/view/vw_topsellingitems.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.AnsiSql.AST.SqlSelect",
+      "source_line_start": 10,
+      "source_line_end": 20,
+      "source_text": "        SELECT TOP 1 PERCENT\n            mi.MenuItemID, mi.ItemName,\n            SUM(od.Quantity)                AS TotalQuantitySold,\n            SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Quantity'                   AS RankingBasis\n        FROM TastyBytes.OrderDetail od\n        INNER JOIN TastyBytes.OrderHeader oh ON od.OrderID = oh.OrderID\n        INNER JOIN TastyBytes.MenuItem  mi ON od.MenuItemID = mi.MenuItemID\n        WHERE oh.OrderStatus = 'Completed'\n        GROUP BY mi.MenuItemID, mi.ItemName\n        ORDER BY SUM(od.Quantity) DESC, mi.MenuItemID",
+      "targets": [
+        "        SELECT\n        TOP 1\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim') AS ItemName,\n           SUM(od.Quantity)                AS TotalQuantitySold,\n           SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Quantity'                   AS RankingBasis\n        FROM\n           TastyBytes.OrderDetail od\n           INNER JOIN\n              TastyBytes.OrderHeader oh\n              ON od.OrderID = oh.OrderID\n           INNER JOIN\n              TastyBytes.MenuItem mi\n              ON od.MenuItemID = mi.MenuItemID\n        WHERE\n           COLLATE(oh.OrderStatus, 'en-ci-as-rtrim') = 'Completed'\n        GROUP BY\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim')\n        ORDER BY SUM(od.Quantity) DESC NULLS LAST, mi.MenuItemID NULLS FIRST"
+      ],
+      "target_file": "tastybytesdb/tastybytes/view/vw_topsellingitems.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.AnsiSql.AST.SqlSetOperationPart",
+      "source_line_start": 22,
+      "source_line_end": 35,
+      "source_text": "    UNION\n    SELECT * FROM (\n        SELECT TOP 1 PERCENT\n            mi.MenuItemID, mi.ItemName,\n            SUM(od.Quantity)                AS TotalQuantitySold,\n            SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Revenue'                    AS RankingBasis\n        FROM TastyBytes.OrderDetail od\n        INNER JOIN TastyBytes.OrderHeader oh ON od.OrderID = oh.OrderID\n        INNER JOIN TastyBytes.MenuItem  mi ON od.MenuItemID = mi.MenuItemID\n        WHERE oh.OrderStatus = 'Completed'\n        GROUP BY mi.MenuItemID, mi.ItemName\n        ORDER BY SUM(od.Quantity * od.UnitPrice) DESC, mi.MenuItemID\n    ) AS r",
+      "targets": [
+        "    UNION\n    SELECT\n       *\n    FROM (\n        SELECT\n        TOP 1\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim') AS ItemName,\n           SUM(od.Quantity)                AS TotalQuantitySold,\n           SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Revenue'                    AS RankingBasis\n        FROM\n           TastyBytes.OrderDetail od\n           INNER JOIN\n              TastyBytes.OrderHeader oh\n              ON od.OrderID = oh.OrderID\n           INNER JOIN\n              TastyBytes.MenuItem mi\n              ON od.MenuItemID = mi.MenuItemID\n        WHERE\n           COLLATE(oh.OrderStatus, 'en-ci-as-rtrim') = 'Completed'\n        GROUP BY\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim')\n        ORDER BY SUM(od.Quantity * od.UnitPrice) DESC NULLS LAST, mi.MenuItemID NULLS FIRST\n       ) AS r"
+      ],
+      "target_file": "tastybytesdb/tastybytes/view/vw_topsellingitems.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.AnsiSql.AST.SqlSelect",
+      "source_line_start": 23,
+      "source_line_end": 35,
+      "source_text": "    SELECT * FROM (\n        SELECT TOP 1 PERCENT\n            mi.MenuItemID, mi.ItemName,\n            SUM(od.Quantity)                AS TotalQuantitySold,\n            SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Revenue'                    AS RankingBasis\n        FROM TastyBytes.OrderDetail od\n        INNER JOIN TastyBytes.OrderHeader oh ON od.OrderID = oh.OrderID\n        INNER JOIN TastyBytes.MenuItem  mi ON od.MenuItemID = mi.MenuItemID\n        WHERE oh.OrderStatus = 'Completed'\n        GROUP BY mi.MenuItemID, mi.ItemName\n        ORDER BY SUM(od.Quantity * od.UnitPrice) DESC, mi.MenuItemID\n    ) AS r",
+      "targets": [
+        "    SELECT\n       *\n    FROM (\n        SELECT\n        TOP 1\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim') AS ItemName,\n           SUM(od.Quantity)                AS TotalQuantitySold,\n           SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Revenue'                    AS RankingBasis\n        FROM\n           TastyBytes.OrderDetail od\n           INNER JOIN\n              TastyBytes.OrderHeader oh\n              ON od.OrderID = oh.OrderID\n           INNER JOIN\n              TastyBytes.MenuItem mi\n              ON od.MenuItemID = mi.MenuItemID\n        WHERE\n           COLLATE(oh.OrderStatus, 'en-ci-as-rtrim') = 'Completed'\n        GROUP BY\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim')\n        ORDER BY SUM(od.Quantity * od.UnitPrice) DESC NULLS LAST, mi.MenuItemID NULLS FIRST\n       ) AS r"
+      ],
+      "target_file": "tastybytesdb/tastybytes/view/vw_topsellingitems.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.AnsiSql.AST.SqlSelect",
+      "source_line_start": 24,
+      "source_line_end": 34,
+      "source_text": "        SELECT TOP 1 PERCENT\n            mi.MenuItemID, mi.ItemName,\n            SUM(od.Quantity)                AS TotalQuantitySold,\n            SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Revenue'                    AS RankingBasis\n        FROM TastyBytes.OrderDetail od\n        INNER JOIN TastyBytes.OrderHeader oh ON od.OrderID = oh.OrderID\n        INNER JOIN TastyBytes.MenuItem  mi ON od.MenuItemID = mi.MenuItemID\n        WHERE oh.OrderStatus = 'Completed'\n        GROUP BY mi.MenuItemID, mi.ItemName\n        ORDER BY SUM(od.Quantity * od.UnitPrice) DESC, mi.MenuItemID",
+      "targets": [
+        "        SELECT\n        TOP 1\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim') AS ItemName,\n           SUM(od.Quantity)                AS TotalQuantitySold,\n           SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Revenue'                    AS RankingBasis\n        FROM\n           TastyBytes.OrderDetail od\n           INNER JOIN\n              TastyBytes.OrderHeader oh\n              ON od.OrderID = oh.OrderID\n           INNER JOIN\n              TastyBytes.MenuItem mi\n              ON od.MenuItemID = mi.MenuItemID\n        WHERE\n           COLLATE(oh.OrderStatus, 'en-ci-as-rtrim') = 'Completed'\n        GROUP BY\n           mi.MenuItemID,\n           COLLATE(mi.ItemName, 'en-ci-as-rtrim')\n        ORDER BY SUM(od.Quantity * od.UnitPrice) DESC NULLS LAST, mi.MenuItemID NULLS FIRST"
+      ],
+      "target_file": "tastybytesdb/tastybytes/view/vw_topsellingitems.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DQL_SELECT",
+      "depth": 0,
+      "offset": 240,
+      "start_line": 9,
+      "start_column": 5,
+      "end_line": 35,
+      "end_column": 11,
+      "target_tables": [],
+      "source_text": "SELECT * FROM (\n        SELECT TOP 1 PERCENT\n            mi.MenuItemID, mi.ItemName,\n            SUM(od.Quantity)                AS TotalQuantitySold,\n            SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Quantity'                   AS RankingBasis\n        FROM TastyBytes.OrderDetail od\n        INNER JOIN TastyBytes.OrderHeader oh ON od.OrderID = oh.OrderID\n        INNER JOIN TastyBytes.MenuItem  mi ON od.MenuItemID = mi.MenuItemID\n        WHERE oh.OrderStatus = 'Completed'\n        GROUP BY mi.MenuItemID, mi.ItemName\n        ORDER BY SUM(od.Quantity) DESC, mi.MenuItemID\n    ) AS q\n    UNION\n    SELECT * FROM (\n        SELECT TOP 1 PERCENT\n            mi.MenuItemID, mi.ItemName,\n            SUM(od.Quantity)                AS TotalQuantitySold,\n            SUM(od.Quantity * od.UnitPrice) AS TotalRevenue,\n            'By Revenue'                    AS RankingBasis\n        FROM TastyBytes.OrderDetail od\n        INNER JOIN TastyBytes.OrderHeader oh ON od.OrderID = oh.OrderID\n        INNER JOIN TastyBytes.MenuItem  mi ON od.MenuItemID = mi.MenuItemID\n        WHERE oh.OrderStatus = 'Completed'\n        GROUP BY mi.MenuItemID, mi.ItemName\n        ORDER BY SUM(od.Quantity * od.UnitPrice) DESC, mi.MenuItemID\n    ) AS r",
+      "parse_failed": false
+    }
+  ]
+}

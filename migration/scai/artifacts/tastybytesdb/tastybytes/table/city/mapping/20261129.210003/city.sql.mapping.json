@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/table/city.sql",
+  "source_checksum": "67ec04f45ae7526f049bae336fd8be1c7f66c77e9e5dcdb9f4140f0883ca8a00",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/table/city.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_CREATE_TABLE",
+      "depth": 0,
+      "offset": 21,
+      "start_line": 3,
+      "start_column": 0,
+      "end_line": 13,
+      "end_column": 2,
+      "target_tables": [
+        "tastybytes.city"
+      ],
+      "source_text": "CREATE TABLE TastyBytes.City (\n\n    CityID int IDENTITY(1,1) NOT NULL, \n    CityName nvarchar(150) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    CountryID int NOT NULL, \n    StateProvince nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL, \n    Latitude decimal(9, 6) NULL, \n    Longitude decimal(9, 6) NULL, \n    PopulationSize int NULL, \n    CreatedAt datetime NOT NULL CONSTRAINT [DF__City__CreatedAt__73BA3083] DEFAULT (getdate())\n)",
+      "parse_failed": false
+    }
+  ]
+}

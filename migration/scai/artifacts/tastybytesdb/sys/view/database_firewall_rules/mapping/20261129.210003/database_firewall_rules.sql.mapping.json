@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/sys/view/database_firewall_rules.sql",
+  "source_checksum": "28413c162b7c218f6b2e819e1abf9383f253de13ff4b84a36b0de95328a1c911",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/sys/view/database_firewall_rules.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.AnsiSql.AST.SqlSelect",
+      "source_line_start": 3,
+      "source_line_end": 3,
+      "source_text": "SELECT id, name, start_ip_address, end_ip_address, create_date, modify_date FROM sys.database_firewall_rules_table",
+      "targets": [
+        "SELECT\n   id,\n   name,\n   start_ip_address,\n   end_ip_address,\n   create_date,\n   modify_date\nFROM\n   sys.database_firewall_rules_table"
+      ],
+      "target_file": "tastybytesdb/sys/view/database_firewall_rules.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DQL_SELECT",
+      "depth": 0,
+      "offset": 64,
+      "start_line": 3,
+      "start_column": 43,
+      "end_line": 3,
+      "end_column": 157,
+      "target_tables": [],
+      "source_text": "SELECT id, name, start_ip_address, end_ip_address, create_date, modify_date FROM sys.database_firewall_rules_table",
+      "parse_failed": false
+    }
+  ]
+}

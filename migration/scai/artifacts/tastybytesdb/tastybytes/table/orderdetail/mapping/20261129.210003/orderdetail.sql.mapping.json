@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/table/orderdetail.sql",
+  "source_checksum": "a8ee9dbb139c1c0da335e5ad140a06e5508ee31cf6c323d0c67ef6a0d1567eb3",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/table/orderdetail.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_CREATE_TABLE",
+      "depth": 0,
+      "offset": 21,
+      "start_line": 3,
+      "start_column": 0,
+      "end_line": 13,
+      "end_column": 2,
+      "target_tables": [
+        "tastybytes.orderdetail"
+      ],
+      "source_text": "CREATE TABLE TastyBytes.OrderDetail (\n\n    OrderID int NOT NULL, \n    LineNumber int NOT NULL, \n    MenuItemID int NOT NULL, \n    Quantity int NOT NULL CONSTRAINT [DF__OrderDeta__Quant__0F624AF8] DEFAULT ((1)), \n    UnitPrice smallmoney NOT NULL, \n    Discount smallmoney NOT NULL CONSTRAINT [DF__OrderDeta__Disco__10566F31] DEFAULT ((0.00)), \n    LineTotal decimal(10, 2) NULL, \n    SpecialRequests nvarchar(300) COLLATE SQL_Latin1_General_CP1_CI_AS NULL\n)",
+      "parse_failed": false
+    }
+  ]
+}

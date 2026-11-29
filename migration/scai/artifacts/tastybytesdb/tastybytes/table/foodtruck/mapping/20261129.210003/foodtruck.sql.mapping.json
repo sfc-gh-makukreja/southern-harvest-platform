@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/table/foodtruck.sql",
+  "source_checksum": "cf1209b4008660eead65d9c126d3758757bf6e2538ef0be708b5354772dcd48c",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/table/foodtruck.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_CREATE_TABLE",
+      "depth": 0,
+      "offset": 21,
+      "start_line": 3,
+      "start_column": 0,
+      "end_line": 16,
+      "end_column": 2,
+      "target_tables": [
+        "tastybytes.foodtruck"
+      ],
+      "source_text": "CREATE TABLE TastyBytes.FoodTruck (\n\n    TruckID int IDENTITY(1,1) NOT NULL, \n    TruckGUID uniqueidentifier NOT NULL CONSTRAINT [DF__FoodTruck__Truck__75A278F5] DEFAULT (newid()), \n    TruckName nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    LicensePlate varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    CityID int NOT NULL, \n    TruckConfig nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL, \n    YearPurchased int NULL, \n    MaxCapacity int NOT NULL CONSTRAINT [DF__FoodTruck__MaxCa__76969D2E] DEFAULT ((500)), \n    IsOperational bit NOT NULL CONSTRAINT [DF__FoodTruck__IsOpe__778AC167] DEFAULT ((1)), \n    CreatedAt datetime NOT NULL CONSTRAINT [DF__FoodTruck__Creat__787EE5A0] DEFAULT (getdate()), \n    ModifiedAt datetime NULL\n)",
+      "parse_failed": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+OBJECT_NAME,OBJECT_TYPE,STATUS,ERROR_MESSAGE,DATABASE,SCHEMA,FQN,SNOWSIGHT_URL
+SOUTHERN_HARVEST_DEV,Database,Failed,"Error: SQL access control error:
+Insufficient privileges to operate on account 'RRB70447'. Your primary role SOUTHERN_HARVEST_DEV_ROLE must have CREATE DATABASE granted on ACCOUNT RRB70447. SqlState: 42501, VendorCode: 3001, QueryId: 01c8be2e-030d-8f01-0005-12430e4dfc96",SOUTHERN_HARVEST_DEV,,SOUTHERN_HARVEST_DEV,
+SOUTHERN_HARVEST_DEV.etl_results,Schema,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE SCHEMA IF NOT EXISTS et..."" (at line 4, position 0).
+SQL access control error:
+Insufficient privileges to operate on database 'SOUTHERN_HARVEST_DEV'. Your primary role SOUTHERN_HARVEST_DEV_ROLE must have CREATE SCHEMA granted on DATABASE SOUTHERN_HARVEST_DEV. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8f01-0005-12430e4dfc9a",SOUTHERN_HARVEST_DEV,etl_results,SOUTHERN_HARVEST_DEV.etl_results,
+SOUTHERN_HARVEST_DEV.TastyBytes,Schema,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE SCHEMA IF NOT EXISTS Ta..."" (at line 4, position 0).
+SQL access control error:
+Insufficient privileges to operate on database 'SOUTHERN_HARVEST_DEV'. Your primary role SOUTHERN_HARVEST_DEV_ROLE must have CREATE SCHEMA granted on DATABASE SOUTHERN_HARVEST_DEV. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8f09-0005-12430e4f421a",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes,
+SOUTHERN_HARVEST_DEV.dbo,Schema,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE SCHEMA IF NOT EXISTS db..."" (at line 4, position 0).
+SQL access control error:
+Insufficient privileges to operate on database 'SOUTHERN_HARVEST_DEV'. Your primary role SOUTHERN_HARVEST_DEV_ROLE must have CREATE SCHEMA granted on DATABASE SOUTHERN_HARVEST_DEV. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8f09-0005-12430e4f4226",SOUTHERN_HARVEST_DEV,dbo,SOUTHERN_HARVEST_DEV.dbo,
+SOUTHERN_HARVEST_DEV.TastyBytes.Country,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE TastyB..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8f0b-0005-12430e4e57da",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.Country,
+SOUTHERN_HARVEST_DEV.TastyBytes.MenuItem,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE TastyB..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-945e-0005-12430e4dbc56",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.MenuItem,
+SOUTHERN_HARVEST_DEV.TastyBytes.Inventory,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE TastyB..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8f02-0005-12430e4eb45a",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.Inventory,
+SOUTHERN_HARVEST_DEV.TastyBytes.FoodTruck,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE TastyB..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-ad09-0005-12430e4d5f9a",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.FoodTruck,
+SOUTHERN_HARVEST_DEV.TastyBytes.City,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE TastyB..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8e4b-0005-12430e4d8e7a",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.City,
+SOUTHERN_HARVEST_DEV.TastyBytes.Menu,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE TastyB..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8e34-0005-12430e4e85aa",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.Menu,
+SOUTHERN_HARVEST_DEV.TastyBytes.OrderHeader,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE TastyB..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8eff-0005-12430e4e957e",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.OrderHeader,
+SOUTHERN_HARVEST_DEV.TastyBytes.OrderDetail,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE TastyB..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-aca6-0005-12430e4e1a5e",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.OrderDetail,
+SOUTHERN_HARVEST_DEV.TastyBytes.EmployeeShift,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE TastyB..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8f0b-0005-12430e4e57e6",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.EmployeeShift,
+SOUTHERN_HARVEST_DEV.TastyBytes.Customer,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE TastyB..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8efd-0005-12430e4ee33e",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.Customer,
+SOUTHERN_HARVEST_DEV.etl_results.etl_logs,Table,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE TABLE etl_re..."" (at line 4, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.ETL_RESULTS' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.ETL_RESULTS. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-ad09-0005-12430e4d5faa",SOUTHERN_HARVEST_DEV,etl_results,SOUTHERN_HARVEST_DEV.etl_results.etl_logs,
+SOUTHERN_HARVEST_DEV.TastyBytes.vw_TopSellingItems,View,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE VIEW TastyBy..."" (at line 7, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-945e-0005-12430e4dbc6a",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.vw_TopSellingItems,
+SOUTHERN_HARVEST_DEV.TastyBytes.fn_FormatCustomerName,Function,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE FUNCTION Tas..."" (at line 7, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8e4b-0005-12430e4d8e86",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.fn_FormatCustomerName,
+SOUTHERN_HARVEST_DEV.TastyBytes.sp_UpdateInventory,Procedure,Failed,"Error: JavaScript execution error: Uncaught Execution of multiple statements failed on statement ""CREATE OR REPLACE PROCEDURE Ta..."" (at line 7, position 0).
+SQL compilation error:
+Schema 'SOUTHERN_HARVEST_DEV.TASTYBYTES' does not exist or not authorized. Your primary role SOUTHERN_HARVEST_DEV_ROLE or one of your secondary roles must have USAGE or any other privilege granted on SCHEMA SOUTHERN_HARVEST_DEV.TASTYBYTES. in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4
+stackstrace: 
+SYSTEM$MULTISTMT line: 10 SqlState: P0000, VendorCode: 100132, QueryId: 01c8be2f-030d-8f02-0005-12430e4eb46e",SOUTHERN_HARVEST_DEV,TastyBytes,SOUTHERN_HARVEST_DEV.TastyBytes.sp_UpdateInventory,

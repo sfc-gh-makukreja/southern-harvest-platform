@@ -1,0 +1,8 @@
+Function,Count,Category,MigrationStatus
+GETDATE,11,Built_In,Transformation
+ISNULL,4,Built_In,Transformation
+LTRIM,4,Built_In,Transformation
+NEWID,2,Built_In,Transformation
+RTRIM,4,Built_In,Transformation
+SUM,6,Built_In,Transformation
+UPPER,2,Built_In,Transformation

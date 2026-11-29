@@ -65,6 +65,13 @@ jobs:
           SNOWFLAKE_ROLE: SYSADMIN
           SNOWFLAKE_WAREHOUSE: COMPUTE_WH
         run: |
+          set -e  # Exit on any error
+
+          # Write private key to temporary file
+          KEY_FILE=$(mktemp)
+          echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
           echo "Deploying platform/prod/ SQL files..."
           for sql_file in platform/prod/*.sql; do
             if [ -f "$sql_file" ]; then
@@ -72,11 +79,14 @@ jobs:
               snow sql -q "$(cat $sql_file)" \
                 --account-name "$SNOWFLAKE_ACCOUNT" \
                 --username "$SNOWFLAKE_USER" \
-                --private-key-path <(echo "$SNOWFLAKE_PRIVATE_KEY") \
+                --private-key-path "$KEY_FILE" \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi
           done
+
+          # Clean up key file
+          rm -f "$KEY_FILE"
 
       - name: Deploy migration to PROD
         if: steps.changes.outputs.deploy_migration == 'true'
@@ -87,6 +97,13 @@ jobs:
           SNOWFLAKE_ROLE: SYSADMIN
           SNOWFLAKE_WAREHOUSE: COMPUTE_WH
         run: |
+          set -e  # Exit on any error
+
+          # Write private key to temporary file
+          KEY_FILE=$(mktemp)
+          echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
           echo "Deploying migration/prod/ SQL files..."
           for sql_file in migration/prod/*.sql; do
             if [ -f "$sql_file" ]; then
@@ -94,11 +111,14 @@ jobs:
               snow sql -q "$(cat $sql_file)" \
                 --account-name "$SNOWFLAKE_ACCOUNT" \
                 --username "$SNOWFLAKE_USER" \
-                --private-key-path <(echo "$SNOWFLAKE_PRIVATE_KEY") \
+                --private-key-path "$KEY_FILE" \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi
           done
+
+          # Clean up key file
+          rm -f "$KEY_FILE"
 
       - name: Deploy SAP to PROD
         if: steps.changes.outputs.deploy_sap == 'true'
@@ -109,6 +129,13 @@ jobs:
           SNOWFLAKE_ROLE: SYSADMIN
           SNOWFLAKE_WAREHOUSE: COMPUTE_WH
         run: |
+          set -e  # Exit on any error
+
+          # Write private key to temporary file
+          KEY_FILE=$(mktemp)
+          echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
           echo "Deploying sap/prod/ SQL files..."
           for sql_file in sap/prod/*.sql; do
             if [ -f "$sql_file" ]; then
@@ -116,11 +143,14 @@ jobs:
               snow sql -q "$(cat $sql_file)" \
                 --account-name "$SNOWFLAKE_ACCOUNT" \
                 --username "$SNOWFLAKE_USER" \
-                --private-key-path <(echo "$SNOWFLAKE_PRIVATE_KEY") \
+                --private-key-path "$KEY_FILE" \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi
           done
+
+          # Clean up key file
+          rm -f "$KEY_FILE"
 
       - name: Deploy agent to PROD
         if: steps.changes.outputs.deploy_agent == 'true'
@@ -131,6 +161,13 @@ jobs:
           SNOWFLAKE_ROLE: SYSADMIN
           SNOWFLAKE_WAREHOUSE: COMPUTE_WH
         run: |
+          set -e  # Exit on any error
+
+          # Write private key to temporary file
+          KEY_FILE=$(mktemp)
+          echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
           echo "Deploying agent/prod/ SQL files..."
           for sql_file in agent/prod/*.sql; do
             if [ -f "$sql_file" ]; then
@@ -138,8 +175,11 @@ jobs:
               snow sql -q "$(cat $sql_file)" \
                 --account-name "$SNOWFLAKE_ACCOUNT" \
                 --username "$SNOWFLAKE_USER" \
-                --private-key-path <(echo "$SNOWFLAKE_PRIVATE_KEY") \
+                --private-key-path "$KEY_FILE" \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi
           done
+
+          # Clean up key file
+          rm -f "$KEY_FILE"

@@ -34,7 +34,7 @@ jobs:
 
       - name: Install Snowflake CLI
         run: |
-          pip install snowflake-cli-labs
+          pip install snowflake-cli
 
       - name: Detect changed areas
         id: changes
@@ -107,10 +107,12 @@ jobs:
           for sql_file in platform/prod/*.sql; do
             if [ -f "$sql_file" ]; then
               echo "Executing $sql_file"
-              snow sql -q "$(cat $sql_file)" \
-                --account-name "$SNOWFLAKE_ACCOUNT" \
-                --username "$SNOWFLAKE_USER" \
-                --private-key-path "$KEY_FILE" \
+              snow sql -f "$sql_file" \
+                -x \
+                --account "$SNOWFLAKE_ACCOUNT" \
+                --user "$SNOWFLAKE_USER" \
+                --private-key-file "$KEY_FILE" \
+                --authenticator SNOWFLAKE_JWT \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi
@@ -139,10 +141,12 @@ jobs:
           for sql_file in migration/prod/*.sql; do
             if [ -f "$sql_file" ]; then
               echo "Executing $sql_file"
-              snow sql -q "$(cat $sql_file)" \
-                --account-name "$SNOWFLAKE_ACCOUNT" \
-                --username "$SNOWFLAKE_USER" \
-                --private-key-path "$KEY_FILE" \
+              snow sql -f "$sql_file" \
+                -x \
+                --account "$SNOWFLAKE_ACCOUNT" \
+                --user "$SNOWFLAKE_USER" \
+                --private-key-file "$KEY_FILE" \
+                --authenticator SNOWFLAKE_JWT \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi
@@ -171,10 +175,12 @@ jobs:
           for sql_file in sap/prod/*.sql; do
             if [ -f "$sql_file" ]; then
               echo "Executing $sql_file"
-              snow sql -q "$(cat $sql_file)" \
-                --account-name "$SNOWFLAKE_ACCOUNT" \
-                --username "$SNOWFLAKE_USER" \
-                --private-key-path "$KEY_FILE" \
+              snow sql -f "$sql_file" \
+                -x \
+                --account "$SNOWFLAKE_ACCOUNT" \
+                --user "$SNOWFLAKE_USER" \
+                --private-key-file "$KEY_FILE" \
+                --authenticator SNOWFLAKE_JWT \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi
@@ -203,10 +209,12 @@ jobs:
           for sql_file in agent/prod/*.sql; do
             if [ -f "$sql_file" ]; then
               echo "Executing $sql_file"
-              snow sql -q "$(cat $sql_file)" \
-                --account-name "$SNOWFLAKE_ACCOUNT" \
-                --username "$SNOWFLAKE_USER" \
-                --private-key-path "$KEY_FILE" \
+              snow sql -f "$sql_file" \
+                -x \
+                --account "$SNOWFLAKE_ACCOUNT" \
+                --user "$SNOWFLAKE_USER" \
+                --private-key-file "$KEY_FILE" \
+                --authenticator SNOWFLAKE_JWT \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi

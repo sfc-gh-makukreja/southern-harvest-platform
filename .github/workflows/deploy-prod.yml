@@ -61,8 +61,8 @@ jobs:
         env:
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
           SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
-          SNOWFLAKE_ROLE: ACCOUNTADMIN
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_ROLE: SYSADMIN
           SNOWFLAKE_WAREHOUSE: COMPUTE_WH
         run: |
           echo "Deploying platform/prod/ SQL files..."
@@ -72,7 +72,7 @@ jobs:
               snow sql -q "$(cat $sql_file)" \
                 --account-name "$SNOWFLAKE_ACCOUNT" \
                 --username "$SNOWFLAKE_USER" \
-                --password "$SNOWFLAKE_PASSWORD" \
+                --private-key-path <(echo "$SNOWFLAKE_PRIVATE_KEY") \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi
@@ -83,8 +83,8 @@ jobs:
         env:
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
           SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
-          SNOWFLAKE_ROLE: ACCOUNTADMIN
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_ROLE: SYSADMIN
           SNOWFLAKE_WAREHOUSE: COMPUTE_WH
         run: |
           echo "Deploying migration/prod/ SQL files..."
@@ -94,7 +94,7 @@ jobs:
               snow sql -q "$(cat $sql_file)" \
                 --account-name "$SNOWFLAKE_ACCOUNT" \
                 --username "$SNOWFLAKE_USER" \
-                --password "$SNOWFLAKE_PASSWORD" \
+                --private-key-path <(echo "$SNOWFLAKE_PRIVATE_KEY") \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi
@@ -105,8 +105,8 @@ jobs:
         env:
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
           SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
-          SNOWFLAKE_ROLE: ACCOUNTADMIN
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_ROLE: SYSADMIN
           SNOWFLAKE_WAREHOUSE: COMPUTE_WH
         run: |
           echo "Deploying sap/prod/ SQL files..."
@@ -116,7 +116,7 @@ jobs:
               snow sql -q "$(cat $sql_file)" \
                 --account-name "$SNOWFLAKE_ACCOUNT" \
                 --username "$SNOWFLAKE_USER" \
-                --password "$SNOWFLAKE_PASSWORD" \
+                --private-key-path <(echo "$SNOWFLAKE_PRIVATE_KEY") \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi
@@ -127,8 +127,8 @@ jobs:
         env:
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
           SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
-          SNOWFLAKE_ROLE: ACCOUNTADMIN
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_ROLE: SYSADMIN
           SNOWFLAKE_WAREHOUSE: COMPUTE_WH
         run: |
           echo "Deploying agent/prod/ SQL files..."
@@ -138,7 +138,7 @@ jobs:
               snow sql -q "$(cat $sql_file)" \
                 --account-name "$SNOWFLAKE_ACCOUNT" \
                 --username "$SNOWFLAKE_USER" \
-                --password "$SNOWFLAKE_PASSWORD" \
+                --private-key-path <(echo "$SNOWFLAKE_PRIVATE_KEY") \
                 --role "$SNOWFLAKE_ROLE" \
                 --warehouse "$SNOWFLAKE_WAREHOUSE"
             fi

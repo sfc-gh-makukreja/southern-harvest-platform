@@ -1,0 +1,216 @@
+name: Deploy to PROD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      area:
+        description: 'Area to deploy (platform, migration, sap, agent, or all)'
+        required: true
+        type: choice
+        options:
+          - platform
+          - migration
+          - sap
+          - agent
+          - all
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # Need previous commit to detect changes
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Snowflake CLI
+        run: |
+          pip install snowflake-cli-labs
+
+      - name: Detect changed areas
+        id: changes
+        run: |
+          # Initialize all to false
+          DEPLOY_PLATFORM=false
+          DEPLOY_MIGRATION=false
+          DEPLOY_SAP=false
+          DEPLOY_AGENT=false
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            # Manual trigger: use input parameter
+            AREA="${{ github.event.inputs.area }}"
+            echo "Manual deploy requested for area: $AREA"
+
+            if [ "$AREA" = "platform" ] || [ "$AREA" = "all" ]; then
+              DEPLOY_PLATFORM=true
+            fi
+            if [ "$AREA" = "migration" ] || [ "$AREA" = "all" ]; then
+              DEPLOY_MIGRATION=true
+            fi
+            if [ "$AREA" = "sap" ] || [ "$AREA" = "all" ]; then
+              DEPLOY_SAP=true
+            fi
+            if [ "$AREA" = "agent" ] || [ "$AREA" = "all" ]; then
+              DEPLOY_AGENT=true
+            fi
+          else
+            # Automatic trigger: detect from changed files
+            CHANGED_FILES=$(git diff --name-only HEAD^ HEAD)
+            echo "Changed files:"
+            echo "$CHANGED_FILES"
+
+            if echo "$CHANGED_FILES" | grep -q "^platform/prod/"; then
+              DEPLOY_PLATFORM=true
+            fi
+            if echo "$CHANGED_FILES" | grep -q "^migration/prod/"; then
+              DEPLOY_MIGRATION=true
+            fi
+            if echo "$CHANGED_FILES" | grep -q "^sap/prod/"; then
+              DEPLOY_SAP=true
+            fi
+            if echo "$CHANGED_FILES" | grep -q "^agent/prod/"; then
+              DEPLOY_AGENT=true
+            fi
+          fi
+
+          echo "deploy_platform=$DEPLOY_PLATFORM" >> $GITHUB_OUTPUT
+          echo "deploy_migration=$DEPLOY_MIGRATION" >> $GITHUB_OUTPUT
+          echo "deploy_sap=$DEPLOY_SAP" >> $GITHUB_OUTPUT
+          echo "deploy_agent=$DEPLOY_AGENT" >> $GITHUB_OUTPUT
+
+      - name: Deploy platform to PROD
+        if: steps.changes.outputs.deploy_platform == 'true'
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_ROLE: SYSADMIN
+          SNOWFLAKE_WAREHOUSE: COMPUTE_WH
+        run: |
+          set -e  # Exit on any error
+
+          # Write private key to temporary file
+          KEY_FILE=$(mktemp)
+          echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          echo "Deploying platform/prod/ SQL files..."
+          for sql_file in platform/prod/*.sql; do
+            if [ -f "$sql_file" ]; then
+              echo "Executing $sql_file"
+              snow sql -q "$(cat $sql_file)" \
+                --account-name "$SNOWFLAKE_ACCOUNT" \
+                --username "$SNOWFLAKE_USER" \
+                --private-key-path "$KEY_FILE" \
+                --role "$SNOWFLAKE_ROLE" \
+                --warehouse "$SNOWFLAKE_WAREHOUSE"
+            fi
+          done
+
+          # Clean up key file
+          rm -f "$KEY_FILE"
+
+      - name: Deploy migration to PROD
+        if: steps.changes.outputs.deploy_migration == 'true'
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_ROLE: SYSADMIN
+          SNOWFLAKE_WAREHOUSE: COMPUTE_WH
+        run: |
+          set -e  # Exit on any error
+
+          # Write private key to temporary file
+          KEY_FILE=$(mktemp)
+          echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          echo "Deploying migration/prod/ SQL files..."
+          for sql_file in migration/prod/*.sql; do
+            if [ -f "$sql_file" ]; then
+              echo "Executing $sql_file"
+              snow sql -q "$(cat $sql_file)" \
+                --account-name "$SNOWFLAKE_ACCOUNT" \
+                --username "$SNOWFLAKE_USER" \
+                --private-key-path "$KEY_FILE" \
+                --role "$SNOWFLAKE_ROLE" \
+                --warehouse "$SNOWFLAKE_WAREHOUSE"
+            fi
+          done
+
+          # Clean up key file
+          rm -f "$KEY_FILE"
+
+      - name: Deploy SAP to PROD
+        if: steps.changes.outputs.deploy_sap == 'true'
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_ROLE: SYSADMIN
+          SNOWFLAKE_WAREHOUSE: COMPUTE_WH
+        run: |
+          set -e  # Exit on any error
+
+          # Write private key to temporary file
+          KEY_FILE=$(mktemp)
+          echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          echo "Deploying sap/prod/ SQL files..."
+          for sql_file in sap/prod/*.sql; do
+            if [ -f "$sql_file" ]; then
+              echo "Executing $sql_file"
+              snow sql -q "$(cat $sql_file)" \
+                --account-name "$SNOWFLAKE_ACCOUNT" \
+                --username "$SNOWFLAKE_USER" \
+                --private-key-path "$KEY_FILE" \
+                --role "$SNOWFLAKE_ROLE" \
+                --warehouse "$SNOWFLAKE_WAREHOUSE"
+            fi
+          done
+
+          # Clean up key file
+          rm -f "$KEY_FILE"
+
+      - name: Deploy agent to PROD
+        if: steps.changes.outputs.deploy_agent == 'true'
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_ROLE: SYSADMIN
+          SNOWFLAKE_WAREHOUSE: COMPUTE_WH
+        run: |
+          set -e  # Exit on any error
+
+          # Write private key to temporary file
+          KEY_FILE=$(mktemp)
+          echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          echo "Deploying agent/prod/ SQL files..."
+          for sql_file in agent/prod/*.sql; do
+            if [ -f "$sql_file" ]; then
+              echo "Executing $sql_file"
+              snow sql -q "$(cat $sql_file)" \
+                --account-name "$SNOWFLAKE_ACCOUNT" \
+                --username "$SNOWFLAKE_USER" \
+                --private-key-path "$KEY_FILE" \
+                --role "$SNOWFLAKE_ROLE" \
+                --warehouse "$SNOWFLAKE_WAREHOUSE"
+            fi
+          done
+
+          # Clean up key file
+          rm -f "$KEY_FILE"

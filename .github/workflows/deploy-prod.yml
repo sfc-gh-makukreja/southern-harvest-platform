@@ -1,0 +1,145 @@
+name: Deploy to PROD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # Need previous commit to detect changes
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Snowflake CLI
+        run: |
+          pip install snowflake-cli-labs
+
+      - name: Detect changed areas
+        id: changes
+        run: |
+          # Get list of changed files in this push
+          CHANGED_FILES=$(git diff --name-only HEAD^ HEAD)
+          echo "Changed files:"
+          echo "$CHANGED_FILES"
+
+          # Check which areas have prod/ changes
+          DEPLOY_PLATFORM=false
+          DEPLOY_MIGRATION=false
+          DEPLOY_SAP=false
+          DEPLOY_AGENT=false
+
+          if echo "$CHANGED_FILES" | grep -q "^platform/prod/"; then
+            DEPLOY_PLATFORM=true
+          fi
+          if echo "$CHANGED_FILES" | grep -q "^migration/prod/"; then
+            DEPLOY_MIGRATION=true
+          fi
+          if echo "$CHANGED_FILES" | grep -q "^sap/prod/"; then
+            DEPLOY_SAP=true
+          fi
+          if echo "$CHANGED_FILES" | grep -q "^agent/prod/"; then
+            DEPLOY_AGENT=true
+          fi
+
+          echo "deploy_platform=$DEPLOY_PLATFORM" >> $GITHUB_OUTPUT
+          echo "deploy_migration=$DEPLOY_MIGRATION" >> $GITHUB_OUTPUT
+          echo "deploy_sap=$DEPLOY_SAP" >> $GITHUB_OUTPUT
+          echo "deploy_agent=$DEPLOY_AGENT" >> $GITHUB_OUTPUT
+
+      - name: Deploy platform to PROD
+        if: steps.changes.outputs.deploy_platform == 'true'
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+          SNOWFLAKE_ROLE: ACCOUNTADMIN
+          SNOWFLAKE_WAREHOUSE: COMPUTE_WH
+        run: |
+          echo "Deploying platform/prod/ SQL files..."
+          for sql_file in platform/prod/*.sql; do
+            if [ -f "$sql_file" ]; then
+              echo "Executing $sql_file"
+              snow sql -q "$(cat $sql_file)" \
+                --account-name "$SNOWFLAKE_ACCOUNT" \
+                --username "$SNOWFLAKE_USER" \
+                --password "$SNOWFLAKE_PASSWORD" \
+                --role "$SNOWFLAKE_ROLE" \
+                --warehouse "$SNOWFLAKE_WAREHOUSE"
+            fi
+          done
+
+      - name: Deploy migration to PROD
+        if: steps.changes.outputs.deploy_migration == 'true'
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+          SNOWFLAKE_ROLE: ACCOUNTADMIN
+          SNOWFLAKE_WAREHOUSE: COMPUTE_WH
+        run: |
+          echo "Deploying migration/prod/ SQL files..."
+          for sql_file in migration/prod/*.sql; do
+            if [ -f "$sql_file" ]; then
+              echo "Executing $sql_file"
+              snow sql -q "$(cat $sql_file)" \
+                --account-name "$SNOWFLAKE_ACCOUNT" \
+                --username "$SNOWFLAKE_USER" \
+                --password "$SNOWFLAKE_PASSWORD" \
+                --role "$SNOWFLAKE_ROLE" \
+                --warehouse "$SNOWFLAKE_WAREHOUSE"
+            fi
+          done
+
+      - name: Deploy SAP to PROD
+        if: steps.changes.outputs.deploy_sap == 'true'
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+          SNOWFLAKE_ROLE: ACCOUNTADMIN
+          SNOWFLAKE_WAREHOUSE: COMPUTE_WH
+        run: |
+          echo "Deploying sap/prod/ SQL files..."
+          for sql_file in sap/prod/*.sql; do
+            if [ -f "$sql_file" ]; then
+              echo "Executing $sql_file"
+              snow sql -q "$(cat $sql_file)" \
+                --account-name "$SNOWFLAKE_ACCOUNT" \
+                --username "$SNOWFLAKE_USER" \
+                --password "$SNOWFLAKE_PASSWORD" \
+                --role "$SNOWFLAKE_ROLE" \
+                --warehouse "$SNOWFLAKE_WAREHOUSE"
+            fi
+          done
+
+      - name: Deploy agent to PROD
+        if: steps.changes.outputs.deploy_agent == 'true'
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+          SNOWFLAKE_ROLE: ACCOUNTADMIN
+          SNOWFLAKE_WAREHOUSE: COMPUTE_WH
+        run: |
+          echo "Deploying agent/prod/ SQL files..."
+          for sql_file in agent/prod/*.sql; do
+            if [ -f "$sql_file" ]; then
+              echo "Executing $sql_file"
+              snow sql -q "$(cat $sql_file)" \
+                --account-name "$SNOWFLAKE_ACCOUNT" \
+                --username "$SNOWFLAKE_USER" \
+                --password "$SNOWFLAKE_PASSWORD" \
+                --role "$SNOWFLAKE_ROLE" \
+                --warehouse "$SNOWFLAKE_WAREHOUSE"
+            fi
+          done

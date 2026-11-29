@@ -1,0 +1,24 @@
+-- SLS-19: Create SOUTHERN_HARVEST_PROD database
+-- Environment: PROD
+
+USE ROLE SYSADMIN;
+
+-- Create the PROD database
+CREATE DATABASE IF NOT EXISTS SOUTHERN_HARVEST_PROD
+  COMMENT = 'Southern Harvest PROD environment database';
+
+-- Create core schemas
+USE DATABASE SOUTHERN_HARVEST_PROD;
+
+CREATE SCHEMA IF NOT EXISTS RAW
+  COMMENT = 'Raw data landing zone';
+
+CREATE SCHEMA IF NOT EXISTS CURATED
+  COMMENT = 'Curated and transformed data';
+
+CREATE SCHEMA IF NOT EXISTS CONSUMPTION
+  COMMENT = 'Consumption-ready data products';
+
+-- Verification
+SHOW DATABASES LIKE 'SOUTHERN_HARVEST_PROD';
+SHOW SCHEMAS IN DATABASE SOUTHERN_HARVEST_PROD;

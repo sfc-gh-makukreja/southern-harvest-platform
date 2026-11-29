@@ -4,6 +4,18 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      area:
+        description: 'Area to deploy (platform, migration, sap, agent, or all)'
+        required: true
+        type: choice
+        options:
+          - platform
+          - migration
+          - sap
+          - agent
+          - all
 
 jobs:
   deploy:
@@ -27,28 +39,47 @@ jobs:
       - name: Detect changed areas
         id: changes
         run: |
-          # Get list of changed files in this push
-          CHANGED_FILES=$(git diff --name-only HEAD^ HEAD)
-          echo "Changed files:"
-          echo "$CHANGED_FILES"
-
-          # Check which areas have prod/ changes
+          # Initialize all to false
           DEPLOY_PLATFORM=false
           DEPLOY_MIGRATION=false
           DEPLOY_SAP=false
           DEPLOY_AGENT=false
 
-          if echo "$CHANGED_FILES" | grep -q "^platform/prod/"; then
-            DEPLOY_PLATFORM=true
-          fi
-          if echo "$CHANGED_FILES" | grep -q "^migration/prod/"; then
-            DEPLOY_MIGRATION=true
-          fi
-          if echo "$CHANGED_FILES" | grep -q "^sap/prod/"; then
-            DEPLOY_SAP=true
-          fi
-          if echo "$CHANGED_FILES" | grep -q "^agent/prod/"; then
-            DEPLOY_AGENT=true
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            # Manual trigger: use input parameter
+            AREA="${{ github.event.inputs.area }}"
+            echo "Manual deploy requested for area: $AREA"
+
+            if [ "$AREA" = "platform" ] || [ "$AREA" = "all" ]; then
+              DEPLOY_PLATFORM=true
+            fi
+            if [ "$AREA" = "migration" ] || [ "$AREA" = "all" ]; then
+              DEPLOY_MIGRATION=true
+            fi
+            if [ "$AREA" = "sap" ] || [ "$AREA" = "all" ]; then
+              DEPLOY_SAP=true
+            fi
+            if [ "$AREA" = "agent" ] || [ "$AREA" = "all" ]; then
+              DEPLOY_AGENT=true
+            fi
+          else
+            # Automatic trigger: detect from changed files
+            CHANGED_FILES=$(git diff --name-only HEAD^ HEAD)
+            echo "Changed files:"
+            echo "$CHANGED_FILES"
+
+            if echo "$CHANGED_FILES" | grep -q "^platform/prod/"; then
+              DEPLOY_PLATFORM=true
+            fi
+            if echo "$CHANGED_FILES" | grep -q "^migration/prod/"; then
+              DEPLOY_MIGRATION=true
+            fi
+            if echo "$CHANGED_FILES" | grep -q "^sap/prod/"; then
+              DEPLOY_SAP=true
+            fi
+            if echo "$CHANGED_FILES" | grep -q "^agent/prod/"; then
+              DEPLOY_AGENT=true
+            fi
           fi
 
           echo "deploy_platform=$DEPLOY_PLATFORM" >> $GITHUB_OUTPUT

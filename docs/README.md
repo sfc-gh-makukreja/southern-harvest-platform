@@ -8,7 +8,7 @@ How each area is built, promoted, and rolled back:
 
 - [Platform](runbooks/platform.md) - Databases, roles, warehouses, resource monitors (foundation)
 - Migration (not yet documented)
-- SAP (not yet documented)
+- Weather (not yet documented)
 - Agent (not yet documented)
 
 ## Playbooks
@@ -16,7 +16,7 @@ The Southern Harvest story per act:
 
 - [Act 1: Platform Foundation](playbooks/act-1.md) - Three-environment setup with Blueprint Manager (SLS-19)
 - Act 2: Azure Data Migration (not yet documented - SLS-20)
-- Act 3: SAP Zero-Copy (not yet documented - SLS-18)
+- Act 3: Marketplace Weather Data (not yet documented - SLS-18)
 - Act 4: Cortex Agent for Cold-Chain Risk (not yet documented - SLS-17)
 
 ## Lessons
@@ -28,5 +28,5 @@ See [lessons.md](lessons.md) for cross-ticket lessons learned.
 |-----|------|------|--------|----|--------------| 
 | Act 1: Platform Foundation | SLS-19 | platform | Merged | #1 | [Playbook](playbooks/act-1.md), [Runbook](runbooks/platform.md) |
 | Act 2: Azure Data Migration | SLS-20 | migration | Not started | - | - |
-| Act 3: SAP Zero-Copy | SLS-18 | sap | Not started | - | - |
+| Act 3: Marketplace Weather Data | SLS-18 | weather | Not started | - | - |
 | Act 4: Cortex Agent | SLS-17 | agent | Not started | - | - |

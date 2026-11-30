@@ -58,7 +58,7 @@ platform/
 Created `platform/dev/answer.yaml` with Southern Harvest configuration, ran Blueprint Manager's `scripts/render_journey.py` to generate SQL output (documentation and IaC). Extracted generated SQL into the numbered files for each environment.
 
 ## Result
-Platform foundation deployed to DEV and TEST (PROD pending human approval post-merge). Three-environment structure ready for Act 2 (Azure data migration), Act 3 (SAP zero-copy), and Act 4 (Cortex agent).
+Platform foundation deployed to DEV and TEST (PROD pending human approval post-merge). Three-environment structure ready for Act 2 (Azure data migration), Act 3 (Marketplace weather data), and Act 4 (Cortex agent).
 
 **Verification:**
 - DEV: All objects existed (created earlier), passed idempotency check

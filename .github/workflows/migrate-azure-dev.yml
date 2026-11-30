@@ -22,6 +22,7 @@ jobs:
       SNOWFLAKE_WAREHOUSE: SOUTHERN_HARVEST_DEV_WH
       SNOWFLAKE_DATABASE: SOUTHERN_HARVEST_DEV
       SCAI_AUTO_UPDATE: 'false'
+      CUSTOM_SNOWCONVERT_DATABASE: SOUTHERN_HARVEST_SCAI
     defaults:
       run:
         working-directory: migration/scai
@@ -85,7 +86,7 @@ jobs:
 
       - name: Load data (full-replace)
         run: |
-          scai data migrate generate-config -s tastybytes --source-language sqlserver \
+          scai data migrate generate-config \
             --database-bindings .scai/bindings/database-bindings.yaml \
             --where "source.objectType = 'table'" --sync-strategy full-replace \
             --extraction-strategy regular --output "$RUNNER_TEMP/dm-dev.yaml" --yes

@@ -1,0 +1,116 @@
+sourcePlatform: sqlserver
+targetPlatform: Snowflake
+affinity: tastybytes-85bb9314
+validationConfiguration:
+  schemaValidation: true
+  metricsValidation: false
+  rowValidation: false
+  continueOnFailure: true
+  maxFailedRowsNumber: 1000
+  earlyStopCheckIntervalMinutes: 5
+tables:
+- fullyQualifiedName: TastyBytesDB.TastyBytes.Country
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: TASTYBYTES
+  targetName: COUNTRY
+  indexColumnList:
+  - CountryID
+  columnNamesToPartitionBy:
+  - CountryID
+- fullyQualifiedName: TastyBytesDB.TastyBytes.MenuItem
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: TASTYBYTES
+  targetName: MENUITEM
+  indexColumnList:
+  - MenuItemID
+  columnNamesToPartitionBy:
+  - MenuItemID
+- fullyQualifiedName: TastyBytesDB.TastyBytes.FoodTruck
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: TASTYBYTES
+  targetName: FOODTRUCK
+  indexColumnList:
+  - TruckID
+  columnNamesToPartitionBy:
+  - TruckID
+- fullyQualifiedName: TastyBytesDB.TastyBytes.Inventory
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: TASTYBYTES
+  targetName: INVENTORY
+  indexColumnList:
+  - InventoryID
+  columnNamesToPartitionBy:
+  - InventoryID
+- fullyQualifiedName: TastyBytesDB.TastyBytes.Menu
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: TASTYBYTES
+  targetName: MENU
+  indexColumnList:
+  - MenuID
+  columnNamesToPartitionBy:
+  - MenuID
+- fullyQualifiedName: TastyBytesDB.TastyBytes.City
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: TASTYBYTES
+  targetName: CITY
+  indexColumnList:
+  - CityID
+  columnNamesToPartitionBy:
+  - CityID
+- fullyQualifiedName: TastyBytesDB.TastyBytes.OrderHeader
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: TASTYBYTES
+  targetName: ORDERHEADER
+  indexColumnList:
+  - OrderID
+  columnNamesToPartitionBy:
+  - OrderID
+- fullyQualifiedName: TastyBytesDB.TastyBytes.OrderDetail
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: TASTYBYTES
+  targetName: ORDERDETAIL
+  indexColumnList:
+  - OrderID
+  - LineNumber
+  - MenuItemID
+  - Quantity
+  - UnitPrice
+  - Discount
+  - SpecialRequests
+  columnNamesToPartitionBy:
+  - OrderID
+  - LineNumber
+  - MenuItemID
+  - Quantity
+  - UnitPrice
+  - Discount
+  - SpecialRequests
+  validationConfiguration:
+    includeLobColumnsInRowValidation: true
+- fullyQualifiedName: TastyBytesDB.TastyBytes.EmployeeShift
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: TASTYBYTES
+  targetName: EMPLOYEESHIFT
+  indexColumnList:
+  - ShiftID
+  columnNamesToPartitionBy:
+  - ShiftID
+- fullyQualifiedName: TastyBytesDB.TastyBytes.Customer
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: TASTYBYTES
+  targetName: CUSTOMER
+  indexColumnList:
+  - CustomerID
+  columnNamesToPartitionBy:
+  - CustomerID
+- fullyQualifiedName: TastyBytesDB.etl_results.etl_logs
+  targetDatabase: SOUTHERN_HARVEST_DEV
+  targetSchema: ETL_RESULTS
+  targetName: ETL_LOGS
+  indexColumnList:
+  - LogID
+  columnNamesToPartitionBy:
+  - LogID
+defaultTableConfiguration:
+  synchronization:
+    strategy: none

@@ -1,0 +1,12 @@
+TableName,Status,SchemaValidated,MetricsValidated,RowsValidated,ErrorMessage
+TastyBytesDB.TastyBytes.City,ExecutionError,True,,False,
+TastyBytesDB.TastyBytes.Country,ExecutionError,True,,False,
+TastyBytesDB.TastyBytes.Customer,ExecutionError,True,,False,
+TastyBytesDB.TastyBytes.EmployeeShift,ExecutionError,True,,False,
+TastyBytesDB.TastyBytes.FoodTruck,ExecutionError,True,,False,
+TastyBytesDB.TastyBytes.Inventory,ExecutionError,True,,False,
+TastyBytesDB.TastyBytes.Menu,ExecutionError,True,,False,
+TastyBytesDB.TastyBytes.MenuItem,ExecutionError,True,,False,
+TastyBytesDB.TastyBytes.OrderDetail,ExecutionError,True,,False,
+TastyBytesDB.TastyBytes.OrderHeader,ExecutionError,True,,False,
+TastyBytesDB.etl_results.etl_logs,Valid,True,,True,

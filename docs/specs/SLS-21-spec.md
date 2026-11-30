@@ -133,7 +133,6 @@ SHOW PARAMETERS LIKE 'RESOURCE_MONITOR' IN ACCOUNT;
 
 ## Documentation
 - Comment block in `platform/*/04_resource_monitor.sql` explains account-wide effect
-- `/docs/playbooks/act-1.md`: Updated to reflect account-level monitoring
 - `/docs/runbooks/platform.md`: Updated cost-control section
 
 ## Lessons Learned

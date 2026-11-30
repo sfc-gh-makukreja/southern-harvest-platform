@@ -127,7 +127,5 @@ SHOW RESOURCE MONITORS LIKE 'SOUTHERN_HARVEST_MONITOR';
 - SLS-16: Parent epic (90-day activation plan)
 
 ## Documentation
-- `/docs/playbooks/act-1.md`: Act 1 playbook
-- `/docs/playbooks/act1-requirements.md`: Detailed Act 1 requirements
 - `/docs/runbooks/platform.md`: Platform runbook
 - `/platform/dev/southern_harvest/output/documentation/`: Blueprint Manager generated docs

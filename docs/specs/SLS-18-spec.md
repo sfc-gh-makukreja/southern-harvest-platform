@@ -133,14 +133,13 @@ SELECT COUNT(*) FROM SOUTHERN_HARVEST_PROD.WEATHER.POINT_HISTORY_DAY;
 ## Related PRs
 - #9: Weather marketplace integration (main implementation)
 - #7: Documentation update (replaced SAP reference with Marketplace)
-- #23: Act 3 playbook
+- #23: Act 3 documentation
 
 ## Related Tickets
 - SLS-16: Parent epic (90-day activation plan)
 - SLS-19: Act 1 (prerequisite: platform foundation)
 
 ## Documentation
-- `/docs/playbooks/act-3.md`: Act 3 playbook for Marketplace integration
 - `/docs/README.md`: Updated Act 3 reference
 
 ## Future Enhancements

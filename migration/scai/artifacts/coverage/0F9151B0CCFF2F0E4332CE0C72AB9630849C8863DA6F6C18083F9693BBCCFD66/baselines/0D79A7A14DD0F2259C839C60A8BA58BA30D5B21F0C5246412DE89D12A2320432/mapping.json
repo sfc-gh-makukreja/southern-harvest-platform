@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/table/menuitem.sql",
+  "source_checksum": "57fa3bc8437231887b78717603b351e8f2bd110b19341dce195c8cbf8dead59f",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/table/menuitem.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_CREATE_TABLE",
+      "depth": 0,
+      "offset": 21,
+      "start_line": 3,
+      "start_column": 0,
+      "end_line": 17,
+      "end_column": 2,
+      "target_tables": [
+        "tastybytes.menuitem"
+      ],
+      "source_text": "CREATE TABLE TastyBytes.MenuItem (\n\n    MenuItemID int IDENTITY(1,1) NOT NULL, \n    MenuID int NOT NULL, \n    ItemName nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    ItemDescription nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL, \n    BasePrice money NOT NULL, \n    CalorieCount int NULL, \n    IsVegetarian bit NOT NULL CONSTRAINT [DF__MenuItem__IsVege__7F2BE32F] DEFAULT ((0)), \n    IsGlutenFree bit NOT NULL CONSTRAINT [DF__MenuItem__IsGlut__00200768] DEFAULT ((0)), \n    IsSpicy bit NOT NULL CONSTRAINT [DF__MenuItem__IsSpic__01142BA1] DEFAULT ((0)), \n    PriceWithTax decimal(10, 2) NULL, \n    RowVer timestamp NOT NULL, \n    CreatedAt datetime NOT NULL CONSTRAINT [DF__MenuItem__Create__02084FDA] DEFAULT (getdate())\n)",
+      "parse_failed": false
+    }
+  ]
+}

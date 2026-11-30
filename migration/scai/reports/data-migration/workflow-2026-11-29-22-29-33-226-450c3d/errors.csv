@@ -1,0 +1,56 @@
+TableName,PartitionNumber,PartitionMinValue,PartitionMaxValue,PartitionRows,TaskName,TaskStartTime,TaskEndTime,LastErrorMessage
+TASTYBYTESDB.TASTYBYTES.COUNTRY,,,,,Extract object type: TASTYBYTESDB.TASTYBYTES.COUNTRY,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '12'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."
+TASTYBYTESDB.TASTYBYTES.MENUITEM,,,,,Extract object type: TASTYBYTESDB.TASTYBYTES.MENUITEM,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '13'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."
+TASTYBYTESDB.TASTYBYTES.FOODTRUCK,,,,,Extract object type: TASTYBYTESDB.TASTYBYTES.FOODTRUCK,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '14'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."
+TASTYBYTESDB.TASTYBYTES.INVENTORY,,,,,Extract object type: TASTYBYTESDB.TASTYBYTES.INVENTORY,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '15'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."
+TASTYBYTESDB.TASTYBYTES.MENU,,,,,Extract object type: TASTYBYTESDB.TASTYBYTES.MENU,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '16'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."
+TASTYBYTESDB.TASTYBYTES.CITY,,,,,Extract object type: TASTYBYTESDB.TASTYBYTES.CITY,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '17'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."
+TASTYBYTESDB.TASTYBYTES.ORDERHEADER,,,,,Extract object type: TASTYBYTESDB.TASTYBYTES.ORDERHEADER,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '18'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."
+TASTYBYTESDB.TASTYBYTES.ORDERDETAIL,,,,,Extract object type: TASTYBYTESDB.TASTYBYTES.ORDERDETAIL,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '19'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."
+TASTYBYTESDB.TASTYBYTES.EMPLOYEESHIFT,,,,,Extract object type: TASTYBYTESDB.TASTYBYTES.EMPLOYEESHIFT,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '20'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."
+TASTYBYTESDB.TASTYBYTES.CUSTOMER,,,,,Extract object type: TASTYBYTESDB.TASTYBYTES.CUSTOMER,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '21'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."
+TASTYBYTESDB.ETL_RESULTS.ETL_LOGS,,,,,Extract object type: TASTYBYTESDB.ETL_RESULTS.ETL_LOGS,11/29/2026 22:36:59,11/29/2026 22:36:59,"Error processing the task '22'. Failed exporting data from the 'sqlserver' engine using the 'RegularExtractionStrategy' data source: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies.
+Please check the database connection and the query.
+
+Exception Type: OperationalError
+Exception Message: Driver Error: Connection operation failed; DDBC Error: Failed to load the driver. Please read the documentation (https://github.com/microsoft/mssql-python#installation) to install the required dependencies."

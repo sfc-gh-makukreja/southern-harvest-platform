@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/table/inventory.sql",
+  "source_checksum": "b42d4c1ba600ad2e84440e8cf4a0545961af5278b2773a6bbb72f26cb93280b5",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/table/inventory.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_CREATE_TABLE",
+      "depth": 0,
+      "offset": 21,
+      "start_line": 3,
+      "start_column": 0,
+      "end_line": 12,
+      "end_column": 2,
+      "target_tables": [
+        "tastybytes.inventory"
+      ],
+      "source_text": "CREATE TABLE TastyBytes.Inventory (\n\n    InventoryID int IDENTITY(1,1) NOT NULL, \n    TruckID int NOT NULL, \n    IngredientName nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    QuantityOnHand decimal(10, 2) NOT NULL CONSTRAINT [DF__Inventory__Quant__123EB7A3] DEFAULT ((0.00)), \n    UnitOfMeasure varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    ReorderLevel decimal(10, 2) NOT NULL CONSTRAINT [DF__Inventory__Reord__1332DBDC] DEFAULT ((10.00)), \n    SupplierNotes nvarchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL\n)",
+      "parse_failed": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/function/fn_formatcustomername.sql",
+  "source_checksum": "7a0ee9b38c7a62568e0d01ab02177e8bcb9a5246460760854be9d9806cebf647",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/function/fn_formatcustomername.sql"
+    },
+    {
+      "pair_kind": "absorbed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlStat",
+      "source_line_start": 14,
+      "source_line_end": 14,
+      "source_text": "    DECLARE @FullName NVARCHAR(402);",
+      "targets": [],
+      "target_file": "tastybytesdb/tastybytes/function/fn_formatcustomername.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.AnsiSql.AST.SqlSelect",
+      "source_line_start": 16,
+      "source_line_end": 23,
+      "source_text": "\n    SELECT @FullName =\n        CAST(\n            UPPER(RTRIM(LTRIM(ISNULL(LastName, '')))) +\n            ', ' +\n            RTRIM(LTRIM(ISNULL(FirstName, '')))\n        AS NVARCHAR(402))\n    FROM TastyBytes.Customer\n    WHERE CustomerID = @P_CustomerID",
+      "targets": [
+        "\n    SELECT\n           CAST(UPPER(RTRIM(LTRIM(NVL(LastName, '')))) ||\n               ', ' || RTRIM(LTRIM(NVL(FirstName, '')))\n           AS NVARCHAR(402)) AS FULLNAME\n    FROM\n           TastyBytes.Customer\n    WHERE\n           CustomerID = P_CUSTOMERID"
+      ],
+      "target_file": "tastybytesdb/tastybytes/function/fn_formatcustomername.sql"
+    },
+    {
+      "pair_kind": "absorbed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlStat",
+      "source_line_start": 25,
+      "source_line_end": 25,
+      "source_text": "\n    RETURN @FullName;",
+      "targets": [],
+      "target_file": "tastybytesdb/tastybytes/function/fn_formatcustomername.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DQL_SELECT",
+      "depth": 0,
+      "offset": 358,
+      "start_line": 16,
+      "start_column": 5,
+      "end_line": 23,
+      "end_column": 37,
+      "target_tables": [],
+      "source_text": "SELECT @FullName =\n        CAST(\n            UPPER(RTRIM(LTRIM(ISNULL(LastName, '')))) +\n            ', ' +\n            RTRIM(LTRIM(ISNULL(FirstName, '')))\n        AS NVARCHAR(402))\n    FROM TastyBytes.Customer\n    WHERE CustomerID = @P_CustomerID",
+      "parse_failed": false
+    }
+  ]
+}

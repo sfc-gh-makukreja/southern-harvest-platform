@@ -1,0 +1,175 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {
+    "isDone": true
+  },
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/table/country"
+    },
+    "converted": {
+      "checksum": "3c9e34416eb174ad6c017fc73a9fcf19",
+      "path": "snowflake/tastybytesdb/tastybytes/table/country.sql"
+    },
+    "source": {
+      "checksum": "d9e37203db9cc61c3dd34f3f84dc5a5c",
+      "path": "source/tastybytesdb/tastybytes/table/country.sql"
+    }
+  },
+  "id": "64d29821-fc3a-42ea-ab64-1e8fd4698931",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-TS0002",
+      "count": 4
+    },
+    {
+      "code": "SSC-FDM-0012",
+      "count": 2
+    },
+    {
+      "code": "SSC-FDM-TS0186",
+      "count": 1
+    },
+    {
+      "code": "SSC-PRF-0002",
+      "count": 4
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0,
+    "wave": 1,
+    "waveRank": 1
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CountryID",
+        "nullable": false,
+        "targetName": "CountryID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CountryName",
+        "nullable": false,
+        "targetName": "CountryName",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CountryCode",
+        "nullable": false,
+        "targetName": "CountryCode",
+        "targetType": "CHAR",
+        "type": "CHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CurrencyCode",
+        "nullable": false,
+        "targetName": "CurrencyCode",
+        "targetType": "CHAR",
+        "type": "CHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TaxRate",
+        "nullable": false,
+        "targetName": "TaxRate",
+        "targetType": "DECIMAL",
+        "type": "DECIMAL"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "DisplayName",
+        "nullable": false,
+        "targetName": "DisplayName",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "IsActive",
+        "nullable": false,
+        "targetName": "IsActive",
+        "targetType": "BOOLEAN",
+        "type": "BIT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CreatedAt",
+        "nullable": false,
+        "targetName": "CreatedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "ModifiedAt",
+        "nullable": true,
+        "targetName": "ModifiedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.Country",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "Country",
+    "objectType": "table",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.Country",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "Country",
+    "objectType": "table",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-30T08:10:26Z"
+}

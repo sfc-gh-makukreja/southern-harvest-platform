@@ -1,0 +1,174 @@
+{
+  "object": "TastyBytesDB.TastyBytes.sp_UpdateInventory(INT,DECIMAL,BIT)",
+  "object_type": "PROCEDURE",
+  "branches": [
+    {
+      "branch_id": 0,
+      "construct_kind": "IF",
+      "line": 15,
+      "predicate_text": "@TruckID IS NULL",
+      "columns": [],
+      "predicate": {
+        "kind": "atom",
+        "operator": "IS NULL",
+        "values": [],
+        "parameter": "@TruckID",
+        "operands": [
+          {
+            "kind": "parameter",
+            "parameter": "@TruckID",
+            "text": "@TruckID"
+          }
+        ]
+      }
+    },
+    {
+      "branch_id": 1,
+      "construct_kind": "IF",
+      "line": 18,
+      "predicate_text": "@Override = 1",
+      "columns": [],
+      "predicate": {
+        "kind": "atom",
+        "operator": "=",
+        "values": [
+          "1"
+        ],
+        "parameter": "@Override",
+        "operands": [
+          {
+            "kind": "parameter",
+            "parameter": "@Override",
+            "text": "@Override"
+          },
+          {
+            "kind": "literal",
+            "literal": "1",
+            "text": "1"
+          }
+        ]
+      }
+    },
+    {
+      "branch_id": 2,
+      "construct_kind": "ELSE",
+      "line": 22,
+      "predicate_text": "TRUE",
+      "columns": [],
+      "construct_sub_kind": "trivial"
+    }
+  ],
+  "predicates": [
+    {
+      "table": "TastyBytesDB.TastyBytes.Inventory",
+      "column": "TruckID",
+      "operator": "=",
+      "values": [
+        "@TruckID"
+      ],
+      "branch_linked": true,
+      "operands": [
+        {
+          "kind": "column",
+          "column": "TastyBytesDB.TastyBytes.Inventory.TruckID",
+          "text": "TruckID"
+        },
+        {
+          "kind": "parameter",
+          "parameter": "@TruckID",
+          "text": "@TruckID"
+        }
+      ]
+    }
+  ],
+  "edges": [],
+  "assignments": [
+    {
+      "table": "TastyBytesDB.TastyBytes.Inventory",
+      "column": "QuantityOnHand",
+      "value": "@StockCount"
+    },
+    {
+      "table": "TastyBytesDB.TastyBytes.Inventory",
+      "column": "QuantityOnHand",
+      "value": "QuantityOnHand + @StockCount"
+    }
+  ],
+  "semi_anti": [],
+  "schema_version": 1,
+  "parameters": [
+    {
+      "name": "@TruckID",
+      "type": "INT",
+      "param_kind": "business_scalar",
+      "default": "NULL",
+      "is_integer": true,
+      "is_number": true,
+      "is_string": false,
+      "is_date": false,
+      "is_boolean": false,
+      "is_binary": false,
+      "default_kind": "null"
+    },
+    {
+      "name": "@StockCount",
+      "type": "DECIMAL",
+      "param_kind": "business_scalar",
+      "default": "0",
+      "precision": 10,
+      "scale": 2,
+      "is_integer": false,
+      "is_number": true,
+      "is_string": false,
+      "is_date": false,
+      "is_boolean": false,
+      "is_binary": false,
+      "default_kind": "literal"
+    },
+    {
+      "name": "@Override",
+      "type": "BIT",
+      "param_kind": "business_scalar",
+      "default": "1",
+      "is_integer": false,
+      "is_number": false,
+      "is_string": false,
+      "is_date": false,
+      "is_boolean": true,
+      "is_binary": false,
+      "observed_values": [
+        "1"
+      ],
+      "default_kind": "literal"
+    }
+  ],
+  "parameter_bindings": [
+    {
+      "parameter": "@TruckID",
+      "bindings": [
+        {
+          "table": "TastyBytesDB.TastyBytes.Inventory",
+          "column": "TruckID",
+          "operator": "="
+        }
+      ],
+      "branch_linked": true
+    },
+    {
+      "parameter": "@StockCount",
+      "bindings": [
+        {
+          "table": "TastyBytesDB.TastyBytes.Inventory",
+          "column": "QuantityOnHand",
+          "operator": "="
+        }
+      ],
+      "branch_linked": false
+    }
+  ],
+  "parameter_coverage": {
+    "total": 2,
+    "branch_linked": 1,
+    "argument_only": 1
+  }
+}

@@ -1,0 +1,2 @@
+TableName,TotalChunks,MatchingChunks,DifferingChunks,TotalRowsCompared,RowsNotFoundInTarget,RowsNotFoundInSource,RowsWithDifferences,IsValid,CreatedAt
+TastyBytesDB.etl_results.etl_logs,0,0,0,0,0,0,0,True,11/30/2026 01:56:36

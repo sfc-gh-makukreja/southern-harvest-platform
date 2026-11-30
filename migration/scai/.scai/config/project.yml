@@ -1,0 +1,10 @@
+schema_version: 1.0
+project_id: MIGRATION_PROJECT_85bb9314_a34c_4c50_b2d2_fb5ee6bc1312
+project_name: tastybytes
+source_language: SqlServer
+created_by: root
+created_at: 2026-11-29T20:59:15.2122920Z
+cloud_project_id: MIGRATION_PROJECT_85bb9314_a34c_4c50_b2d2_fb5ee6bc1312
+default_affinity: tastybytes-85bb9314
+project_type: full_migration
+enable_cloud_status: true

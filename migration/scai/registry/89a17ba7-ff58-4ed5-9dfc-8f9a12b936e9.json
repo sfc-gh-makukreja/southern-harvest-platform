@@ -1,0 +1,169 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [
+      {
+        "id": "e84163df-47b8-4de5-a53d-dd579627ba13",
+        "isMissing": false,
+        "relationTypes": [
+          "SELECT - JOIN"
+        ]
+      },
+      {
+        "id": "c794ec88-9e2e-4911-aeab-684093bbb23f",
+        "isMissing": false,
+        "relationTypes": [
+          "SELECT - JOIN"
+        ]
+      },
+      {
+        "id": "158fdba0-24e5-4ef4-b47f-8f8b3c03d3da",
+        "isMissing": false,
+        "relationTypes": [
+          "SELECT - JOIN"
+        ]
+      }
+    ],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {
+    "isDone": true,
+    "tasks": {
+      "extractRules": {
+        "details": {
+          "error": null,
+          "reason": null,
+          "verifiedBy": "agent"
+        },
+        "error": null,
+        "status": "completed",
+        "updatedAt": "2026-11-30T07:50:03.936887559+00:00"
+      },
+      "validateView": {
+        "details": {
+          "error": null,
+          "reason": null,
+          "verifiedBy": "agent"
+        },
+        "error": null,
+        "status": "completed",
+        "updatedAt": "2026-11-30T07:49:14.416317988+00:00"
+      }
+    }
+  },
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/view/vw_topsellingitems"
+    },
+    "converted": {
+      "checksum": "6fcbf38e39e9d40994ed99cc2f8a668c",
+      "path": "snowflake/tastybytesdb/tastybytes/view/vw_topsellingitems.sql"
+    },
+    "source": {
+      "checksum": "7dc96cb1e2f38e887b0912e0ecb73761",
+      "path": "source/tastybytesdb/tastybytes/view/vw_topsellingitems.sql"
+    }
+  },
+  "id": "89a17ba7-ff58-4ed5-9dfc-8f9a12b936e9",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-EWI-0040",
+      "count": 2,
+      "severity": "low"
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 1,
+    "wave": 1,
+    "waveRank": 2
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "MenuItemID",
+        "nullable": true,
+        "targetName": "MenuItemID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "ItemName",
+        "nullable": true,
+        "targetName": "ItemName",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TotalQuantitySold",
+        "nullable": true,
+        "targetName": "TotalQuantitySold",
+        "targetType": "EXACTNUMERIC"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TotalRevenue",
+        "nullable": true,
+        "targetName": "TotalRevenue",
+        "targetType": "EXACTNUMERIC"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "RankingBasis",
+        "nullable": true,
+        "targetName": "RankingBasis",
+        "targetType": "STRING",
+        "type": "VARCHAR"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.vw_TopSellingItems",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "vw_TopSellingItems",
+    "objectType": "view",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.vw_TopSellingItems",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "vw_TopSellingItems",
+    "objectType": "view",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-30T08:10:26Z"
+}

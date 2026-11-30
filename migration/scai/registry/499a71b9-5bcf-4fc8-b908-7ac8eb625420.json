@@ -1,0 +1,89 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {
+    "isDone": true,
+    "tasks": {
+      "verify": {
+        "details": {
+          "error": null,
+          "reason": null,
+          "verifiedBy": "agent"
+        },
+        "error": null,
+        "status": "completed",
+        "updatedAt": "2026-11-30T08:10:04.531900664+00:00"
+      }
+    }
+  },
+  "files": {
+    "artifacts": {
+      "path": "artifacts/database/tastybytesdb"
+    },
+    "converted": {
+      "checksum": "72140428247c732b71b0959ca3367d08",
+      "path": "snowflake/database/tastybytesdb.sql"
+    },
+    "source": {
+      "checksum": "6bd18cf3962ba948a61044bc406efde0",
+      "path": "source/database/tastybytesdb.sql"
+    }
+  },
+  "id": "499a71b9-5bcf-4fc8-b908-7ac8eb625420",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-TS0071",
+      "count": 1
+    },
+    {
+      "code": "SSC-FDM-TS0002",
+      "count": 1
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0,
+    "wave": 1,
+    "waveRank": 1
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": []
+  },
+  "source": {
+    "canonicalName": "TastyBytesDB",
+    "format": "sql",
+    "name": "TastyBytesDB",
+    "objectType": "database",
+    "platform": "sqlServer"
+  },
+  "target": {
+    "canonicalName": "SOUTHERN_HARVEST_DEV",
+    "format": "snowflakeSQL",
+    "name": "SOUTHERN_HARVEST_DEV",
+    "objectType": "database"
+  },
+  "updatedAt": "2026-11-30T08:10:26Z"
+}

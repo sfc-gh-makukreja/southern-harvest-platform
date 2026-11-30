@@ -1,0 +1,193 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {
+    "isDone": true
+  },
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/table/foodtruck"
+    },
+    "converted": {
+      "checksum": "6ccfa9fc5589b8a52b206073441cdb64",
+      "path": "snowflake/tastybytesdb/tastybytes/table/foodtruck.sql"
+    },
+    "source": {
+      "checksum": "592144ac0e164f11200464891a171f27",
+      "path": "source/tastybytesdb/tastybytes/table/foodtruck.sql"
+    }
+  },
+  "id": "114456ed-2737-4348-827a-5c7bd0319267",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-0012",
+      "count": 3
+    },
+    {
+      "code": "SSC-FDM-TS0002",
+      "count": 3
+    },
+    {
+      "code": "SSC-FDM-TS0186",
+      "count": 1
+    },
+    {
+      "code": "SSC-PRF-0002",
+      "count": 3
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0,
+    "wave": 1,
+    "waveRank": 1
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TruckID",
+        "nullable": false,
+        "targetName": "TruckID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TruckGUID",
+        "nullable": false,
+        "targetName": "TruckGUID",
+        "targetType": "VARCHAR",
+        "type": "UNIQUEIDENTIFIER"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TruckName",
+        "nullable": false,
+        "targetName": "TruckName",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "LicensePlate",
+        "nullable": false,
+        "targetName": "LicensePlate",
+        "targetType": "VARCHAR",
+        "type": "VARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CityID",
+        "nullable": false,
+        "targetName": "CityID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TruckConfig",
+        "nullable": true,
+        "targetName": "TruckConfig",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "YearPurchased",
+        "nullable": true,
+        "targetName": "YearPurchased",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "MaxCapacity",
+        "nullable": false,
+        "targetName": "MaxCapacity",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "IsOperational",
+        "nullable": false,
+        "targetName": "IsOperational",
+        "targetType": "BOOLEAN",
+        "type": "BIT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CreatedAt",
+        "nullable": false,
+        "targetName": "CreatedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "ModifiedAt",
+        "nullable": true,
+        "targetName": "ModifiedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.FoodTruck",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "FoodTruck",
+    "objectType": "table",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.FoodTruck",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "FoodTruck",
+    "objectType": "table",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-30T08:10:26Z"
+}

@@ -1,0 +1,107 @@
+name: Migrate Azure SQL to DEV
+
+# SLS-20: re-runs the TastyBytesDB migration into SOUTHERN_HARVEST_DEV with the
+# SnowConvert AI CLI (scai), using the project committed under migration/scai.
+# Steps: deploy converted DDL, load data (full-replace), validate, check row counts.
+# DEV only. TEST and PROD are promoted from migration/test and migration/prod.
+
+on:
+  workflow_dispatch:
+    inputs:
+      reconvert:
+        description: 'Re-extract and re-convert from Azure before deploying'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  migrate-dev:
+    runs-on: ubuntu-latest
+    env:
+      SNOWFLAKE_ROLE: SOUTHERN_HARVEST_CREW
+      SNOWFLAKE_WAREHOUSE: SOUTHERN_HARVEST_DEV_WH
+      SNOWFLAKE_DATABASE: SOUTHERN_HARVEST_DEV
+      SCAI_AUTO_UPDATE: 'false'
+      CUSTOM_SNOWCONVERT_DATABASE: SOUTHERN_HARVEST_SCAI
+    defaults:
+      run:
+        working-directory: migration/scai
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install Snowflake CLI, scai and ODBC prerequisites
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unixodbc libodbc2 libltdl7 libicu-dev
+          pip install snowflake-cli
+          curl -fsSL https://sfc-repo.snowflakecomputing.com/snowconvert/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Configure Snowflake and Azure SQL connections
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          AZURE_SQL_SERVER_NAME: ${{ secrets.AZURE_SQL_SERVER_NAME }}
+          AZURE_SQL_SERVER_PORT: ${{ secrets.AZURE_SQL_SERVER_PORT }}
+          AZURE_SQL_LOGIN_USER_NAME: ${{ secrets.AZURE_SQL_LOGIN_USER_NAME }}
+          AZURE_SQL_LOGIN_PASSWORD: ${{ secrets.AZURE_SQL_LOGIN_PASSWORD }}
+        run: |
+          set -e
+          KEY_FILE="$RUNNER_TEMP/sf_key.p8"
+          echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+          snow connection add --connection-name ci --account "$SNOWFLAKE_ACCOUNT" \
+            --user "$SNOWFLAKE_USER" --authenticator SNOWFLAKE_JWT \
+            --private-key-file "$KEY_FILE" --role "$SNOWFLAKE_ROLE" \
+            --warehouse "$SNOWFLAKE_WAREHOUSE" --database "$SNOWFLAKE_DATABASE" \
+            --default --no-interactive
+          scai terms accept
+          scai connection add-sql-server --source-connection tastybytes \
+            --server-url "$AZURE_SQL_SERVER_NAME" --port "$AZURE_SQL_SERVER_PORT" \
+            --database TastyBytesDB --auth standard \
+            --user "$AZURE_SQL_LOGIN_USER_NAME" --password-env AZURE_SQL_LOGIN_PASSWORD \
+            --encrypt --replace
+          scai connection set-default -l sqlserver -s tastybytes
+          scai connection test -l sqlserver -s tastybytes -c ci
+
+      - name: Re-extract and convert (optional)
+        if: inputs.reconvert
+        run: |
+          scai code extract --source-connection tastybytes --overwrite
+          scai code convert -c ci
+
+      - name: Deploy converted objects to SOUTHERN_HARVEST_DEV
+        run: |
+          scai code deploy -c ci --database-bindings .scai/bindings/database-bindings.yaml \
+            --role "$SNOWFLAKE_ROLE"
+
+      - name: Load data (full-replace)
+        run: |
+          scai data migrate generate-config \
+            --database-bindings .scai/bindings/database-bindings.yaml \
+            --where "source.objectType = 'table'" --sync-strategy full-replace \
+            --extraction-strategy regular --output "$RUNNER_TEMP/dm-dev.yaml" --yes
+          scai data migrate start --direct --config "$RUNNER_TEMP/dm-dev.yaml" -c ci
+
+      - name: Validate data (schema and metrics)
+        run: |
+          scai data validate start --direct \
+            --config artifacts/data_validation/workflows/where-356a4695b0da179e.yaml -c ci
+
+      - name: Check row counts against Azure source counts
+        working-directory: .
+        run: |
+          snow sql -c ci -f migration/dev/04_validate_row_counts.sql --format json > "$RUNNER_TEMP/counts.json"
+          cat "$RUNNER_TEMP/counts.json"
+          if grep -q '"FAIL"' "$RUNNER_TEMP/counts.json"; then
+            echo "Row count mismatch"; exit 1
+          fi

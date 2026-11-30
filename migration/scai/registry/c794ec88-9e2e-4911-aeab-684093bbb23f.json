@@ -1,0 +1,204 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": [
+      "89a17ba7-ff58-4ed5-9dfc-8f9a12b936e9"
+    ]
+  },
+  "extensions": {
+    "isDone": true
+  },
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/table/orderheader"
+    },
+    "converted": {
+      "checksum": "8f501461627df65dbd15e013c1230837",
+      "path": "snowflake/tastybytesdb/tastybytes/table/orderheader.sql"
+    },
+    "source": {
+      "checksum": "9504e80fa071d42f963ffaa8afb22259",
+      "path": "source/tastybytesdb/tastybytes/table/orderheader.sql"
+    }
+  },
+  "id": "c794ec88-9e2e-4911-aeab-684093bbb23f",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-TS0186",
+      "count": 2
+    },
+    {
+      "code": "SSC-FDM-0012",
+      "count": 5
+    },
+    {
+      "code": "SSC-FDM-TS0002",
+      "count": 3
+    },
+    {
+      "code": "SSC-PRF-0002",
+      "count": 3
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0,
+    "wave": 1,
+    "waveRank": 1
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "OrderID",
+        "nullable": false,
+        "targetName": "OrderID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CustomerID",
+        "nullable": false,
+        "targetName": "CustomerID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TruckID",
+        "nullable": false,
+        "targetName": "TruckID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "OrderDate",
+        "nullable": false,
+        "targetName": "OrderDate",
+        "targetType": "",
+        "type": "DATETIME"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CompletedAt",
+        "nullable": true,
+        "targetName": "CompletedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "OrderStatus",
+        "nullable": false,
+        "targetName": "OrderStatus",
+        "targetType": "VARCHAR",
+        "type": "VARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TotalAmount",
+        "nullable": false,
+        "targetName": "TotalAmount",
+        "targetType": "NUMBER",
+        "type": "MONEY"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "TipAmount",
+        "nullable": true,
+        "targetName": "TipAmount",
+        "targetType": "NUMBER",
+        "type": "MONEY"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "PaymentMethod",
+        "nullable": true,
+        "targetName": "PaymentMethod",
+        "targetType": "VARCHAR",
+        "type": "VARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "OrderNotes",
+        "nullable": true,
+        "targetName": "OrderNotes",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CreatedAt",
+        "nullable": false,
+        "targetName": "CreatedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "ModifiedAt",
+        "nullable": true,
+        "targetName": "ModifiedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.OrderHeader",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "OrderHeader",
+    "objectType": "table",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.OrderHeader",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "OrderHeader",
+    "objectType": "table",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-30T08:10:26Z"
+}

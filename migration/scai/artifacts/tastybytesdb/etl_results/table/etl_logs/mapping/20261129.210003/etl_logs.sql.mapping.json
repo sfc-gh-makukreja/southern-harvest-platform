@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/etl_results/table/etl_logs.sql",
+  "source_checksum": "fd86ff7fb1e75e2ab82794a3a673843a3f9fe0e4cbcdbadd22c9688d6ea8780e",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/etl_results/table/etl_logs.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_CREATE_TABLE",
+      "depth": 0,
+      "offset": 21,
+      "start_line": 3,
+      "start_column": 0,
+      "end_line": 8,
+      "end_column": 2,
+      "target_tables": [
+        "etl_results.etl_logs"
+      ],
+      "source_text": "CREATE TABLE etl_results.etl_logs (\n\n    LogID int IDENTITY(1,1) NOT NULL, \n    name nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    execution_date datetime NOT NULL\n)",
+      "parse_failed": false
+    }
+  ]
+}

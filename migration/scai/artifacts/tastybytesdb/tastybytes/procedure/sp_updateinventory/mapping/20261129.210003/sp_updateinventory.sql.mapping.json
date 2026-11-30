@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/procedure/sp_updateinventory.sql",
+  "source_checksum": "248babfd1bffd6dfcd05cb24a98c0d201cf8e5f07361674f9857a1fc61c15b78",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/procedure/sp_updateinventory.sql"
+    },
+    {
+      "pair_kind": "absorbed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlStat",
+      "source_line_start": 12,
+      "source_line_end": 26,
+      "source_text": "BEGIN\n--    SET NOCOUNT ON;\n\n    IF @TruckID IS NULL\n        RETURN;\n\n    IF @Override = 1\n        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = @StockCount\n        WHERE TruckID = @TruckID;\n    ELSE\n        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = QuantityOnHand + @StockCount\n        WHERE TruckID = @TruckID;\nEND;",
+      "targets": [],
+      "target_file": "tastybytesdb/tastybytes/procedure/sp_updateinventory.sql"
+    },
+    {
+      "pair_kind": "unsupported",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlStat",
+      "source_line_start": 13,
+      "source_line_end": 13,
+      "source_text": "--    SET NOCOUNT ON;",
+      "targets": [
+        "--    SET NOCOUNT ON;"
+      ],
+      "target_file": "tastybytesdb/tastybytes/procedure/sp_updateinventory.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlStat",
+      "source_line_start": 15,
+      "source_line_end": 16,
+      "source_text": "\n    IF @TruckID IS NULL\n        RETURN;",
+      "targets": [
+        "IF (:TRUCKID IS NULL) THEN\n   RETURN 0;\nEND IF;"
+      ],
+      "target_file": "tastybytesdb/tastybytes/procedure/sp_updateinventory.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlStat",
+      "source_line_start": 16,
+      "source_line_end": 16,
+      "source_text": "        RETURN;",
+      "targets": [
+        "        RETURN 0;"
+      ],
+      "target_file": "tastybytesdb/tastybytes/procedure/sp_updateinventory.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlStat",
+      "source_line_start": 18,
+      "source_line_end": 25,
+      "source_text": "\n    IF @Override = 1\n        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = @StockCount\n        WHERE TruckID = @TruckID;\n    ELSE\n        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = QuantityOnHand + @StockCount\n        WHERE TruckID = @TruckID;",
+      "targets": [
+        "IF (:OVERRIDE = 1) THEN\n   UPDATE <%tastybytesdb%>.TastyBytes.Inventory\n   SET\n      QuantityOnHand = :STOCKCOUNT\n   WHERE\n      TruckID = :TRUCKID;\nELSE\n   UPDATE <%tastybytesdb%>.TastyBytes.Inventory\n   SET\n      QuantityOnHand = QuantityOnHand + :STOCKCOUNT\n   WHERE\n      TruckID = :TRUCKID;\nEND IF;"
+      ],
+      "target_file": "tastybytesdb/tastybytes/procedure/sp_updateinventory.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlStat",
+      "source_line_start": 19,
+      "source_line_end": 21,
+      "source_text": "        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = @StockCount\n        WHERE TruckID = @TruckID;",
+      "targets": [
+        "        UPDATE <%tastybytesdb%>.TastyBytes.Inventory\n           SET\n              QuantityOnHand = :STOCKCOUNT\n        WHERE\n              TruckID = :TRUCKID;"
+      ],
+      "target_file": "tastybytesdb/tastybytes/procedure/sp_updateinventory.sql"
+    },
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlStat",
+      "source_line_start": 23,
+      "source_line_end": 25,
+      "source_text": "        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = QuantityOnHand + @StockCount\n        WHERE TruckID = @TruckID;",
+      "targets": [
+        "        UPDATE <%tastybytesdb%>.TastyBytes.Inventory\n           SET\n              QuantityOnHand = QuantityOnHand + :STOCKCOUNT\n        WHERE\n              TruckID = :TRUCKID;"
+      ],
+      "target_file": "tastybytesdb/tastybytes/procedure/sp_updateinventory.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_PROCEDURE",
+      "depth": 0,
+      "offset": 203,
+      "start_line": 7,
+      "start_column": 0,
+      "end_line": 26,
+      "end_column": 5,
+      "target_tables": [],
+      "source_text": "CREATE PROCEDURE TastyBytes.sp_UpdateInventory\n    @TruckID     INT            = NULL,\n    @StockCount  DECIMAL(10, 2) = 0,\n    @Override    BIT            = 1\nAS\nBEGIN\n    SET NOCOUNT ON;\n\n    IF @TruckID IS NULL\n        RETURN;\n\n    IF @Override = 1\n        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = @StockCount\n        WHERE TruckID = @TruckID;\n    ELSE\n        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = QuantityOnHand + @StockCount\n        WHERE TruckID = @TruckID;\nEND;",
+      "parse_failed": false
+    },
+    {
+      "node_type": "IF_THEN",
+      "parent_index": 0,
+      "depth": 1,
+      "offset": 397,
+      "start_line": 15,
+      "start_column": 5,
+      "end_line": 16,
+      "end_column": 16,
+      "predicate": "@TruckID IS NULL",
+      "target_tables": [],
+      "source_text": "IF @TruckID IS NULL\n        RETURN;",
+      "parse_failed": false
+    },
+    {
+      "node_type": "IF_THEN",
+      "parent_index": 0,
+      "depth": 1,
+      "offset": 438,
+      "start_line": 18,
+      "start_column": 5,
+      "end_line": 25,
+      "end_column": 34,
+      "predicate": "@Override = 1",
+      "target_tables": [],
+      "source_text": "IF @Override = 1\n        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = @StockCount\n        WHERE TruckID = @TruckID;\n    ELSE\n        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = QuantityOnHand + @StockCount\n        WHERE TruckID = @TruckID;",
+      "parse_failed": false
+    },
+    {
+      "node_type": "DML_UPDATE",
+      "parent_index": 2,
+      "depth": 2,
+      "offset": 463,
+      "start_line": 19,
+      "start_column": 9,
+      "end_line": 21,
+      "end_column": 33,
+      "target_tables": [
+        "tastybytes.inventory"
+      ],
+      "source_text": "UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = @StockCount\n        WHERE TruckID = @TruckID",
+      "parse_failed": false
+    },
+    {
+      "node_type": "IF_ELSE",
+      "parent_index": 0,
+      "depth": 1,
+      "offset": 570,
+      "start_line": 22,
+      "start_column": 5,
+      "end_line": 25,
+      "end_column": 34,
+      "target_tables": [],
+      "source_text": "ELSE\n        UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = QuantityOnHand + @StockCount\n        WHERE TruckID = @TruckID;",
+      "parse_failed": false
+    },
+    {
+      "node_type": "DML_UPDATE",
+      "parent_index": 4,
+      "depth": 2,
+      "offset": 583,
+      "start_line": 23,
+      "start_column": 9,
+      "end_line": 25,
+      "end_column": 33,
+      "target_tables": [
+        "tastybytes.inventory"
+      ],
+      "source_text": "UPDATE TastyBytes.Inventory\n        SET QuantityOnHand = QuantityOnHand + @StockCount\n        WHERE TruckID = @TruckID",
+      "parse_failed": false
+    }
+  ]
+}

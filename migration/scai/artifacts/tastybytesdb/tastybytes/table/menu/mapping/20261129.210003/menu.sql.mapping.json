@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/table/menu.sql",
+  "source_checksum": "5ad4b10fc40d52d726e06520312088d793434e1bd09563551e01ab571567c4dd",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/table/menu.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_CREATE_TABLE",
+      "depth": 0,
+      "offset": 21,
+      "start_line": 3,
+      "start_column": 0,
+      "end_line": 15,
+      "end_column": 2,
+      "target_tables": [
+        "tastybytes.menu"
+      ],
+      "source_text": "CREATE TABLE TastyBytes.Menu (\n\n    MenuID int IDENTITY(1,1) NOT NULL, \n    MenuName nvarchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    TruckID int NOT NULL, \n    CuisineType nvarchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL, \n    MenuDescription ntext COLLATE SQL_Latin1_General_CP1_CI_AS NULL, \n    BasePriceTier money NOT NULL CONSTRAINT [DF__Menu__BasePriceT__7A672E12] DEFAULT ((0.00)), \n    IsSeasonalMenu bit NOT NULL CONSTRAINT [DF__Menu__IsSeasonal__7B5B524B] DEFAULT ((0)), \n    EffectiveFrom date NOT NULL CONSTRAINT [DF__Menu__EffectiveF__7C4F7684] DEFAULT (getdate()), \n    EffectiveTo date NULL, \n    CreatedAt datetime NOT NULL CONSTRAINT [DF__Menu__CreatedAt__7D439ABD] DEFAULT (getdate())\n)",
+      "parse_failed": false
+    }
+  ]
+}

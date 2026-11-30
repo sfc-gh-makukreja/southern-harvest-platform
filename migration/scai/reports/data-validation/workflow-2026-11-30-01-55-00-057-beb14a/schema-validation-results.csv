@@ -1,0 +1,754 @@
+ValidationType,TableName,ColumnValidated,EvaluationCriteria,SourceValue,SnowflakeValue,Status,Comments,CreatedAt
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,(table),ROW_COUNT,26,26,SUCCESS,"Values match: source(26), Snowflake(26)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,BasePrice,ORDINAL_POSITION,5,5,SUCCESS,"Values match: source(5), Snowflake(5)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,BasePrice,NUMERIC_SCALE,4.0,4.0,SUCCESS,"Values match: source(4.0), Snowflake(4.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,BasePrice,DATA_TYPE,money,NUMBER,SUCCESS,Values match: source(money).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,BasePrice,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,BasePrice,NUMERIC_PRECISION,19.0,38.0,WARNING,"Source value is lower than target value: source(19.0), target(38.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,BasePrice,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,BasePrice,COLUMN_VALIDATED,BasePrice,BasePrice,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CalorieCount,ORDINAL_POSITION,6,6,SUCCESS,"Values match: source(6), Snowflake(6)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CalorieCount,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CalorieCount,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CalorieCount,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CalorieCount,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CalorieCount,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CalorieCount,COLUMN_VALIDATED,CalorieCount,CalorieCount,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CreatedAt,ORDINAL_POSITION,12,12,SUCCESS,"Values match: source(12), Snowflake(12)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CreatedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CreatedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CreatedAt,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CreatedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CreatedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CreatedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,CreatedAt,COLUMN_VALIDATED,CreatedAt,CreatedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsGlutenFree,ORDINAL_POSITION,8,8,SUCCESS,"Values match: source(8), Snowflake(8)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsGlutenFree,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsGlutenFree,DATA_TYPE,bit,BOOLEAN,SUCCESS,Values match: source(bit).has a mapping to Snowflake(BOOLEAN),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsGlutenFree,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsGlutenFree,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsGlutenFree,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsGlutenFree,COLUMN_VALIDATED,IsGlutenFree,IsGlutenFree,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsSpicy,ORDINAL_POSITION,9,9,SUCCESS,"Values match: source(9), Snowflake(9)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsSpicy,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsSpicy,DATA_TYPE,bit,BOOLEAN,SUCCESS,Values match: source(bit).has a mapping to Snowflake(BOOLEAN),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsSpicy,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsSpicy,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsSpicy,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsSpicy,COLUMN_VALIDATED,IsSpicy,IsSpicy,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsVegetarian,ORDINAL_POSITION,7,7,SUCCESS,"Values match: source(7), Snowflake(7)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsVegetarian,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsVegetarian,DATA_TYPE,bit,BOOLEAN,SUCCESS,Values match: source(bit).has a mapping to Snowflake(BOOLEAN),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsVegetarian,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsVegetarian,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsVegetarian,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,IsVegetarian,COLUMN_VALIDATED,IsVegetarian,IsVegetarian,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemDescription,ORDINAL_POSITION,4,4,SUCCESS,"Values match: source(4), Snowflake(4)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemDescription,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemDescription,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemDescription,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemDescription,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemDescription,CHARACTER_MAXIMUM_LENGTH,1073741823.0,16777216.0,WARNING,"Source character capacity exceeds Snowflake: source(1073741823.0), Snowflake(16777216.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemDescription,COLUMN_VALIDATED,ItemDescription,ItemDescription,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemName,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemName,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemName,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemName,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemName,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemName,CHARACTER_MAXIMUM_LENGTH,200.0,200.0,SUCCESS,"Values match: source(200.0), Snowflake(200.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,ItemName,COLUMN_VALIDATED,ItemName,ItemName,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuID,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuID,COLUMN_VALIDATED,MenuID,MenuID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuItemID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuItemID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuItemID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuItemID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuItemID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuItemID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,MenuItemID,COLUMN_VALIDATED,MenuItemID,MenuItemID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,PriceWithTax,ORDINAL_POSITION,10,10,SUCCESS,"Values match: source(10), Snowflake(10)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,PriceWithTax,NUMERIC_SCALE,2.0,2.0,SUCCESS,"Values match: source(2.0), Snowflake(2.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,PriceWithTax,DATA_TYPE,decimal,NUMBER,SUCCESS,Values match: source(decimal).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,PriceWithTax,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,PriceWithTax,NUMERIC_PRECISION,10.0,10.0,SUCCESS,"Values match: source(10.0), Snowflake(10.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,PriceWithTax,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,PriceWithTax,COLUMN_VALIDATED,PriceWithTax,PriceWithTax,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,RowVer,ORDINAL_POSITION,11,11,SUCCESS,"Values match: source(11), Snowflake(11)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,RowVer,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,RowVer,DATA_TYPE,timestamp,BINARY,SUCCESS,Values match: source(timestamp).has a mapping to Snowflake(BINARY),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,RowVer,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,RowVer,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,RowVer,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,RowVer,COLUMN_VALIDATED,RowVer,RowVer,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.MenuItem,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,(table),ROW_COUNT,16,16,SUCCESS,"Values match: source(16), Snowflake(16)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,IngredientName,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,IngredientName,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,IngredientName,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,IngredientName,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,IngredientName,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,IngredientName,CHARACTER_MAXIMUM_LENGTH,200.0,200.0,SUCCESS,"Values match: source(200.0), Snowflake(200.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,IngredientName,COLUMN_VALIDATED,IngredientName,IngredientName,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,InventoryID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,InventoryID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,InventoryID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,InventoryID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,InventoryID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,InventoryID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,InventoryID,COLUMN_VALIDATED,InventoryID,InventoryID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,QuantityOnHand,ORDINAL_POSITION,4,4,SUCCESS,"Values match: source(4), Snowflake(4)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,QuantityOnHand,NUMERIC_SCALE,2.0,2.0,SUCCESS,"Values match: source(2.0), Snowflake(2.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,QuantityOnHand,DATA_TYPE,decimal,NUMBER,SUCCESS,Values match: source(decimal).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,QuantityOnHand,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,QuantityOnHand,NUMERIC_PRECISION,10.0,10.0,SUCCESS,"Values match: source(10.0), Snowflake(10.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,QuantityOnHand,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,QuantityOnHand,COLUMN_VALIDATED,QuantityOnHand,QuantityOnHand,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,ReorderLevel,ORDINAL_POSITION,6,6,SUCCESS,"Values match: source(6), Snowflake(6)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,ReorderLevel,NUMERIC_SCALE,2.0,2.0,SUCCESS,"Values match: source(2.0), Snowflake(2.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,ReorderLevel,DATA_TYPE,decimal,NUMBER,SUCCESS,Values match: source(decimal).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,ReorderLevel,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,ReorderLevel,NUMERIC_PRECISION,10.0,10.0,SUCCESS,"Values match: source(10.0), Snowflake(10.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,ReorderLevel,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,ReorderLevel,COLUMN_VALIDATED,ReorderLevel,ReorderLevel,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,SupplierNotes,ORDINAL_POSITION,7,7,SUCCESS,"Values match: source(7), Snowflake(7)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,SupplierNotes,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,SupplierNotes,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,SupplierNotes,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,SupplierNotes,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,SupplierNotes,CHARACTER_MAXIMUM_LENGTH,500.0,500.0,SUCCESS,"Values match: source(500.0), Snowflake(500.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,SupplierNotes,COLUMN_VALIDATED,SupplierNotes,SupplierNotes,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,TruckID,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,TruckID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,TruckID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,TruckID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,TruckID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,TruckID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,TruckID,COLUMN_VALIDATED,TruckID,TruckID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,UnitOfMeasure,ORDINAL_POSITION,5,5,SUCCESS,"Values match: source(5), Snowflake(5)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,UnitOfMeasure,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,UnitOfMeasure,DATA_TYPE,varchar,TEXT,SUCCESS,Values match: source(varchar).has a mapping to Snowflake(TEXT),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,UnitOfMeasure,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,UnitOfMeasure,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,UnitOfMeasure,CHARACTER_MAXIMUM_LENGTH,20.0,20.0,SUCCESS,"Values match: source(20.0), Snowflake(20.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,UnitOfMeasure,COLUMN_VALIDATED,UnitOfMeasure,UnitOfMeasure,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Inventory,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,(table),ROW_COUNT,15,15,SUCCESS,"Values match: source(15), Snowflake(15)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CreatedAt,ORDINAL_POSITION,11,11,SUCCESS,"Values match: source(11), Snowflake(11)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CreatedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CreatedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CreatedAt,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CreatedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CreatedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CreatedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CreatedAt,COLUMN_VALIDATED,CreatedAt,CreatedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerGUID,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerGUID,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerGUID,DATA_TYPE,uniqueidentifier,TEXT,SUCCESS,Values match: source(uniqueidentifier).has a mapping to Snowflake(TEXT),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerGUID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerGUID,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerGUID,CHARACTER_MAXIMUM_LENGTH,16777216.0,16777216.0,SUCCESS,"Values match: source(16777216.0), Snowflake(16777216.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerGUID,COLUMN_VALIDATED,CustomerGUID,CustomerGUID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,CustomerID,COLUMN_VALIDATED,CustomerID,CustomerID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,Email,ORDINAL_POSITION,5,5,SUCCESS,"Values match: source(5), Snowflake(5)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,Email,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,Email,DATA_TYPE,varchar,TEXT,SUCCESS,Values match: source(varchar).has a mapping to Snowflake(TEXT),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,Email,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,Email,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,Email,CHARACTER_MAXIMUM_LENGTH,255.0,255.0,SUCCESS,"Values match: source(255.0), Snowflake(255.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,Email,COLUMN_VALIDATED,Email,Email,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,FirstName,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,FirstName,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,FirstName,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,FirstName,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,FirstName,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,FirstName,CHARACTER_MAXIMUM_LENGTH,100.0,100.0,SUCCESS,"Values match: source(100.0), Snowflake(100.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,FirstName,COLUMN_VALIDATED,FirstName,FirstName,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,IsActive,ORDINAL_POSITION,10,10,SUCCESS,"Values match: source(10), Snowflake(10)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,IsActive,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,IsActive,DATA_TYPE,bit,BOOLEAN,SUCCESS,Values match: source(bit).has a mapping to Snowflake(BOOLEAN),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,IsActive,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,IsActive,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,IsActive,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,IsActive,COLUMN_VALIDATED,IsActive,IsActive,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LastName,ORDINAL_POSITION,4,4,SUCCESS,"Values match: source(4), Snowflake(4)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LastName,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LastName,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LastName,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LastName,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LastName,CHARACTER_MAXIMUM_LENGTH,100.0,100.0,SUCCESS,"Values match: source(100.0), Snowflake(100.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LastName,COLUMN_VALIDATED,LastName,LastName,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LoyaltyPoints,ORDINAL_POSITION,8,8,SUCCESS,"Values match: source(8), Snowflake(8)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LoyaltyPoints,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LoyaltyPoints,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LoyaltyPoints,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LoyaltyPoints,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LoyaltyPoints,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,LoyaltyPoints,COLUMN_VALIDATED,LoyaltyPoints,LoyaltyPoints,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,MemberSince,ORDINAL_POSITION,9,9,SUCCESS,"Values match: source(9), Snowflake(9)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,MemberSince,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,MemberSince,DATA_TYPE,date,DATE,SUCCESS,Values match: source(date).has a mapping to Snowflake(DATE),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,MemberSince,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,MemberSince,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,MemberSince,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,MemberSince,COLUMN_VALIDATED,MemberSince,MemberSince,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,ModifiedAt,ORDINAL_POSITION,12,12,SUCCESS,"Values match: source(12), Snowflake(12)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,ModifiedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,ModifiedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,ModifiedAt,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,ModifiedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,ModifiedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,ModifiedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,ModifiedAt,COLUMN_VALIDATED,ModifiedAt,ModifiedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PhoneNumber,ORDINAL_POSITION,6,6,SUCCESS,"Values match: source(6), Snowflake(6)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PhoneNumber,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PhoneNumber,DATA_TYPE,varchar,TEXT,SUCCESS,Values match: source(varchar).has a mapping to Snowflake(TEXT),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PhoneNumber,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PhoneNumber,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PhoneNumber,CHARACTER_MAXIMUM_LENGTH,20.0,20.0,SUCCESS,"Values match: source(20.0), Snowflake(20.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PhoneNumber,COLUMN_VALIDATED,PhoneNumber,PhoneNumber,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PreferredCityID,ORDINAL_POSITION,7,7,SUCCESS,"Values match: source(7), Snowflake(7)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PreferredCityID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PreferredCityID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PreferredCityID,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PreferredCityID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PreferredCityID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,PreferredCityID,COLUMN_VALIDATED,PreferredCityID,PreferredCityID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Customer,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:55:56
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,(table),ROW_COUNT,12,12,SUCCESS,"Values match: source(12), Snowflake(12)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CityID,ORDINAL_POSITION,5,5,SUCCESS,"Values match: source(5), Snowflake(5)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CityID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CityID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CityID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CityID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CityID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CityID,COLUMN_VALIDATED,CityID,CityID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CreatedAt,ORDINAL_POSITION,10,10,SUCCESS,"Values match: source(10), Snowflake(10)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CreatedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CreatedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CreatedAt,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CreatedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CreatedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CreatedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,CreatedAt,COLUMN_VALIDATED,CreatedAt,CreatedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,IsOperational,ORDINAL_POSITION,9,9,SUCCESS,"Values match: source(9), Snowflake(9)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,IsOperational,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,IsOperational,DATA_TYPE,bit,BOOLEAN,SUCCESS,Values match: source(bit).has a mapping to Snowflake(BOOLEAN),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,IsOperational,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,IsOperational,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,IsOperational,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,IsOperational,COLUMN_VALIDATED,IsOperational,IsOperational,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,LicensePlate,ORDINAL_POSITION,4,4,SUCCESS,"Values match: source(4), Snowflake(4)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,LicensePlate,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,LicensePlate,DATA_TYPE,varchar,TEXT,SUCCESS,Values match: source(varchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,LicensePlate,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,LicensePlate,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,LicensePlate,CHARACTER_MAXIMUM_LENGTH,20.0,20.0,SUCCESS,"Values match: source(20.0), Snowflake(20.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,LicensePlate,COLUMN_VALIDATED,LicensePlate,LicensePlate,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,MaxCapacity,ORDINAL_POSITION,8,8,SUCCESS,"Values match: source(8), Snowflake(8)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,MaxCapacity,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,MaxCapacity,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,MaxCapacity,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,MaxCapacity,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,MaxCapacity,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,MaxCapacity,COLUMN_VALIDATED,MaxCapacity,MaxCapacity,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,ModifiedAt,ORDINAL_POSITION,11,11,SUCCESS,"Values match: source(11), Snowflake(11)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,ModifiedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,ModifiedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,ModifiedAt,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,ModifiedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,ModifiedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,ModifiedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,ModifiedAt,COLUMN_VALIDATED,ModifiedAt,ModifiedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckConfig,ORDINAL_POSITION,6,6,SUCCESS,"Values match: source(6), Snowflake(6)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckConfig,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckConfig,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckConfig,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckConfig,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckConfig,CHARACTER_MAXIMUM_LENGTH,1073741823.0,16777216.0,WARNING,"Source character capacity exceeds Snowflake: source(1073741823.0), Snowflake(16777216.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckConfig,COLUMN_VALIDATED,TruckConfig,TruckConfig,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckGUID,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckGUID,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckGUID,DATA_TYPE,uniqueidentifier,TEXT,SUCCESS,Values match: source(uniqueidentifier).has a mapping to Snowflake(TEXT),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckGUID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckGUID,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckGUID,CHARACTER_MAXIMUM_LENGTH,16777216.0,16777216.0,SUCCESS,"Values match: source(16777216.0), Snowflake(16777216.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckGUID,COLUMN_VALIDATED,TruckGUID,TruckGUID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckID,COLUMN_VALIDATED,TruckID,TruckID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckName,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckName,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckName,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckName,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckName,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckName,CHARACTER_MAXIMUM_LENGTH,200.0,200.0,SUCCESS,"Values match: source(200.0), Snowflake(200.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,TruckName,COLUMN_VALIDATED,TruckName,TruckName,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,YearPurchased,ORDINAL_POSITION,7,7,SUCCESS,"Values match: source(7), Snowflake(7)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,YearPurchased,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,YearPurchased,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,YearPurchased,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,YearPurchased,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,YearPurchased,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,YearPurchased,COLUMN_VALIDATED,YearPurchased,YearPurchased,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.FoodTruck,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:56:02
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,(table),ROW_COUNT,25,25,SUCCESS,"Values match: source(25), Snowflake(25)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CompletedAt,ORDINAL_POSITION,5,5,SUCCESS,"Values match: source(5), Snowflake(5)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CompletedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CompletedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CompletedAt,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CompletedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CompletedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CompletedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CompletedAt,COLUMN_VALIDATED,CompletedAt,CompletedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CreatedAt,ORDINAL_POSITION,11,11,SUCCESS,"Values match: source(11), Snowflake(11)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CreatedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CreatedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CreatedAt,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CreatedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CreatedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CreatedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CreatedAt,COLUMN_VALIDATED,CreatedAt,CreatedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CustomerID,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CustomerID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CustomerID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CustomerID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CustomerID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CustomerID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,CustomerID,COLUMN_VALIDATED,CustomerID,CustomerID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,ModifiedAt,ORDINAL_POSITION,12,12,SUCCESS,"Values match: source(12), Snowflake(12)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,ModifiedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,ModifiedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,ModifiedAt,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,ModifiedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,ModifiedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,ModifiedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,ModifiedAt,COLUMN_VALIDATED,ModifiedAt,ModifiedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderDate,ORDINAL_POSITION,4,4,SUCCESS,"Values match: source(4), Snowflake(4)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderDate,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderDate,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderDate,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderDate,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderDate,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderDate,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderDate,COLUMN_VALIDATED,OrderDate,OrderDate,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderID,COLUMN_VALIDATED,OrderID,OrderID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderNotes,ORDINAL_POSITION,10,10,SUCCESS,"Values match: source(10), Snowflake(10)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderNotes,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderNotes,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderNotes,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderNotes,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderNotes,CHARACTER_MAXIMUM_LENGTH,500.0,500.0,SUCCESS,"Values match: source(500.0), Snowflake(500.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderNotes,COLUMN_VALIDATED,OrderNotes,OrderNotes,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderStatus,ORDINAL_POSITION,6,6,SUCCESS,"Values match: source(6), Snowflake(6)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderStatus,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderStatus,DATA_TYPE,varchar,TEXT,SUCCESS,Values match: source(varchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderStatus,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderStatus,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderStatus,CHARACTER_MAXIMUM_LENGTH,20.0,20.0,SUCCESS,"Values match: source(20.0), Snowflake(20.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,OrderStatus,COLUMN_VALIDATED,OrderStatus,OrderStatus,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,PaymentMethod,ORDINAL_POSITION,9,9,SUCCESS,"Values match: source(9), Snowflake(9)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,PaymentMethod,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,PaymentMethod,DATA_TYPE,varchar,TEXT,SUCCESS,Values match: source(varchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,PaymentMethod,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,PaymentMethod,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,PaymentMethod,CHARACTER_MAXIMUM_LENGTH,30.0,30.0,SUCCESS,"Values match: source(30.0), Snowflake(30.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,PaymentMethod,COLUMN_VALIDATED,PaymentMethod,PaymentMethod,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TipAmount,ORDINAL_POSITION,8,8,SUCCESS,"Values match: source(8), Snowflake(8)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TipAmount,NUMERIC_SCALE,4.0,4.0,SUCCESS,"Values match: source(4.0), Snowflake(4.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TipAmount,DATA_TYPE,money,NUMBER,SUCCESS,Values match: source(money).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TipAmount,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TipAmount,NUMERIC_PRECISION,19.0,38.0,WARNING,"Source value is lower than target value: source(19.0), target(38.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TipAmount,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TipAmount,COLUMN_VALIDATED,TipAmount,TipAmount,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TotalAmount,ORDINAL_POSITION,7,7,SUCCESS,"Values match: source(7), Snowflake(7)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TotalAmount,NUMERIC_SCALE,4.0,4.0,SUCCESS,"Values match: source(4.0), Snowflake(4.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TotalAmount,DATA_TYPE,money,NUMBER,SUCCESS,Values match: source(money).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TotalAmount,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TotalAmount,NUMERIC_PRECISION,19.0,38.0,WARNING,"Source value is lower than target value: source(19.0), target(38.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TotalAmount,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TotalAmount,COLUMN_VALIDATED,TotalAmount,TotalAmount,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TruckID,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TruckID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TruckID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TruckID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TruckID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TruckID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,TruckID,COLUMN_VALIDATED,TruckID,TruckID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderHeader,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:56:09
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,(table),ROW_COUNT,8,8,SUCCESS,"Values match: source(8), Snowflake(8)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryCode,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryCode,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryCode,DATA_TYPE,char,TEXT,SUCCESS,Values match: source(char).has a mapping to Snowflake(TEXT),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryCode,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryCode,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryCode,CHARACTER_MAXIMUM_LENGTH,3.0,3.0,SUCCESS,"Values match: source(3.0), Snowflake(3.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryCode,COLUMN_VALIDATED,CountryCode,CountryCode,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryID,COLUMN_VALIDATED,CountryID,CountryID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryName,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryName,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryName,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryName,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryName,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryName,CHARACTER_MAXIMUM_LENGTH,100.0,100.0,SUCCESS,"Values match: source(100.0), Snowflake(100.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CountryName,COLUMN_VALIDATED,CountryName,CountryName,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CreatedAt,ORDINAL_POSITION,8,8,SUCCESS,"Values match: source(8), Snowflake(8)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CreatedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CreatedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CreatedAt,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CreatedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CreatedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CreatedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CreatedAt,COLUMN_VALIDATED,CreatedAt,CreatedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CurrencyCode,ORDINAL_POSITION,4,4,SUCCESS,"Values match: source(4), Snowflake(4)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CurrencyCode,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CurrencyCode,DATA_TYPE,char,TEXT,SUCCESS,Values match: source(char).has a mapping to Snowflake(TEXT),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CurrencyCode,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CurrencyCode,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CurrencyCode,CHARACTER_MAXIMUM_LENGTH,3.0,3.0,SUCCESS,"Values match: source(3.0), Snowflake(3.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,CurrencyCode,COLUMN_VALIDATED,CurrencyCode,CurrencyCode,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,DisplayName,ORDINAL_POSITION,6,6,SUCCESS,"Values match: source(6), Snowflake(6)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,DisplayName,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,DisplayName,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,DisplayName,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,DisplayName,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,DisplayName,CHARACTER_MAXIMUM_LENGTH,9.0,9.0,SUCCESS,"Values match: source(9.0), Snowflake(9.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,DisplayName,COLUMN_VALIDATED,DisplayName,DisplayName,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,IsActive,ORDINAL_POSITION,7,7,SUCCESS,"Values match: source(7), Snowflake(7)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,IsActive,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,IsActive,DATA_TYPE,bit,BOOLEAN,SUCCESS,Values match: source(bit).has a mapping to Snowflake(BOOLEAN),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,IsActive,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,IsActive,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,IsActive,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,IsActive,COLUMN_VALIDATED,IsActive,IsActive,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,ModifiedAt,ORDINAL_POSITION,9,9,SUCCESS,"Values match: source(9), Snowflake(9)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,ModifiedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,ModifiedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,ModifiedAt,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,ModifiedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,ModifiedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,ModifiedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,ModifiedAt,COLUMN_VALIDATED,ModifiedAt,ModifiedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,TaxRate,ORDINAL_POSITION,5,5,SUCCESS,"Values match: source(5), Snowflake(5)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,TaxRate,NUMERIC_SCALE,2.0,2.0,SUCCESS,"Values match: source(2.0), Snowflake(2.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,TaxRate,DATA_TYPE,decimal,NUMBER,SUCCESS,Values match: source(decimal).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,TaxRate,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,TaxRate,NUMERIC_PRECISION,5.0,5.0,SUCCESS,"Values match: source(5.0), Snowflake(5.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,TaxRate,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,TaxRate,COLUMN_VALIDATED,TaxRate,TaxRate,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Country,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,(table),ROW_COUNT,39,39,SUCCESS,"Values match: source(39), Snowflake(39)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Discount,ORDINAL_POSITION,6,6,SUCCESS,"Values match: source(6), Snowflake(6)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Discount,NUMERIC_SCALE,4.0,4.0,SUCCESS,"Values match: source(4.0), Snowflake(4.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Discount,DATA_TYPE,smallmoney,NUMBER,SUCCESS,Values match: source(smallmoney).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Discount,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Discount,NUMERIC_PRECISION,10.0,38.0,WARNING,"Source value is lower than target value: source(10.0), target(38.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Discount,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Discount,COLUMN_VALIDATED,Discount,Discount,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineNumber,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineNumber,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineNumber,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineNumber,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineNumber,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineNumber,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineNumber,COLUMN_VALIDATED,LineNumber,LineNumber,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineTotal,ORDINAL_POSITION,7,7,SUCCESS,"Values match: source(7), Snowflake(7)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineTotal,NUMERIC_SCALE,2.0,2.0,SUCCESS,"Values match: source(2.0), Snowflake(2.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineTotal,DATA_TYPE,decimal,NUMBER,SUCCESS,Values match: source(decimal).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineTotal,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineTotal,NUMERIC_PRECISION,10.0,10.0,SUCCESS,"Values match: source(10.0), Snowflake(10.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineTotal,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,LineTotal,COLUMN_VALIDATED,LineTotal,LineTotal,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,MenuItemID,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,MenuItemID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,MenuItemID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,MenuItemID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,MenuItemID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,MenuItemID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,MenuItemID,COLUMN_VALIDATED,MenuItemID,MenuItemID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,OrderID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,OrderID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,OrderID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,OrderID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,OrderID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,OrderID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,OrderID,COLUMN_VALIDATED,OrderID,OrderID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Quantity,ORDINAL_POSITION,4,4,SUCCESS,"Values match: source(4), Snowflake(4)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Quantity,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Quantity,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Quantity,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Quantity,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Quantity,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,Quantity,COLUMN_VALIDATED,Quantity,Quantity,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,SpecialRequests,ORDINAL_POSITION,8,8,SUCCESS,"Values match: source(8), Snowflake(8)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,SpecialRequests,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,SpecialRequests,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,SpecialRequests,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,SpecialRequests,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,SpecialRequests,CHARACTER_MAXIMUM_LENGTH,300.0,300.0,SUCCESS,"Values match: source(300.0), Snowflake(300.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,SpecialRequests,COLUMN_VALIDATED,SpecialRequests,SpecialRequests,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,UnitPrice,ORDINAL_POSITION,5,5,SUCCESS,"Values match: source(5), Snowflake(5)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,UnitPrice,NUMERIC_SCALE,4.0,4.0,SUCCESS,"Values match: source(4.0), Snowflake(4.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,UnitPrice,DATA_TYPE,smallmoney,NUMBER,SUCCESS,Values match: source(smallmoney).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,UnitPrice,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,UnitPrice,NUMERIC_PRECISION,10.0,38.0,WARNING,"Source value is lower than target value: source(10.0), target(38.0)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,UnitPrice,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,UnitPrice,COLUMN_VALIDATED,UnitPrice,UnitPrice,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.OrderDetail,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:56:15
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,(table),ROW_COUNT,0,0,SUCCESS,"Values match: source(0), Snowflake(0)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,LogID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,LogID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,LogID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,LogID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,LogID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,LogID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,LogID,COLUMN_VALIDATED,LogID,LogID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,EXECUTION_DATE,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,EXECUTION_DATE,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,EXECUTION_DATE,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,EXECUTION_DATE,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,EXECUTION_DATE,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,EXECUTION_DATE,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,EXECUTION_DATE,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,EXECUTION_DATE,COLUMN_VALIDATED,EXECUTION_DATE,EXECUTION_DATE,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,NAME,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,NAME,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,NAME,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,NAME,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,NAME,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,NAME,CHARACTER_MAXIMUM_LENGTH,200.0,200.0,SUCCESS,"Values match: source(200.0), Snowflake(200.0)",11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,NAME,COLUMN_VALIDATED,NAME,NAME,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.etl_results.etl_logs,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:56:16
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,(table),ROW_COUNT,12,12,SUCCESS,"Values match: source(12), Snowflake(12)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,BasePriceTier,ORDINAL_POSITION,6,6,SUCCESS,"Values match: source(6), Snowflake(6)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,BasePriceTier,NUMERIC_SCALE,4.0,4.0,SUCCESS,"Values match: source(4.0), Snowflake(4.0)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,BasePriceTier,DATA_TYPE,money,NUMBER,SUCCESS,Values match: source(money).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,BasePriceTier,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,BasePriceTier,NUMERIC_PRECISION,19.0,38.0,WARNING,"Source value is lower than target value: source(19.0), target(38.0)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,BasePriceTier,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,BasePriceTier,COLUMN_VALIDATED,BasePriceTier,BasePriceTier,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CreatedAt,ORDINAL_POSITION,10,10,SUCCESS,"Values match: source(10), Snowflake(10)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CreatedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CreatedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CreatedAt,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CreatedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CreatedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CreatedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CreatedAt,COLUMN_VALIDATED,CreatedAt,CreatedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CuisineType,ORDINAL_POSITION,4,4,SUCCESS,"Values match: source(4), Snowflake(4)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CuisineType,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CuisineType,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CuisineType,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CuisineType,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CuisineType,CHARACTER_MAXIMUM_LENGTH,100.0,100.0,SUCCESS,"Values match: source(100.0), Snowflake(100.0)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,CuisineType,COLUMN_VALIDATED,CuisineType,CuisineType,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveFrom,ORDINAL_POSITION,8,8,SUCCESS,"Values match: source(8), Snowflake(8)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveFrom,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveFrom,DATA_TYPE,date,DATE,SUCCESS,Values match: source(date).has a mapping to Snowflake(DATE),11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveFrom,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveFrom,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveFrom,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveFrom,COLUMN_VALIDATED,EffectiveFrom,EffectiveFrom,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveTo,ORDINAL_POSITION,9,9,SUCCESS,"Values match: source(9), Snowflake(9)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveTo,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveTo,DATA_TYPE,date,DATE,SUCCESS,Values match: source(date).has a mapping to Snowflake(DATE),11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveTo,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveTo,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveTo,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,EffectiveTo,COLUMN_VALIDATED,EffectiveTo,EffectiveTo,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,IsSeasonalMenu,ORDINAL_POSITION,7,7,SUCCESS,"Values match: source(7), Snowflake(7)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,IsSeasonalMenu,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,IsSeasonalMenu,DATA_TYPE,bit,BOOLEAN,SUCCESS,Values match: source(bit).has a mapping to Snowflake(BOOLEAN),11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,IsSeasonalMenu,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,IsSeasonalMenu,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,IsSeasonalMenu,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,IsSeasonalMenu,COLUMN_VALIDATED,IsSeasonalMenu,IsSeasonalMenu,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuDescription,ORDINAL_POSITION,5,5,SUCCESS,"Values match: source(5), Snowflake(5)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuDescription,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuDescription,DATA_TYPE,ntext,TEXT,SUCCESS,Values match: source(ntext).has a mapping to Snowflake(TEXT),11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuDescription,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuDescription,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuDescription,CHARACTER_MAXIMUM_LENGTH,1073741823.0,16777216.0,WARNING,"Source character capacity exceeds Snowflake: source(1073741823.0), Snowflake(16777216.0)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuDescription,COLUMN_VALIDATED,MenuDescription,MenuDescription,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuID,COLUMN_VALIDATED,MenuID,MenuID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuName,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuName,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuName,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuName,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuName,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuName,CHARACTER_MAXIMUM_LENGTH,200.0,200.0,SUCCESS,"Values match: source(200.0), Snowflake(200.0)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,MenuName,COLUMN_VALIDATED,MenuName,MenuName,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,TruckID,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,TruckID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,TruckID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,TruckID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,TruckID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,TruckID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,TruckID,COLUMN_VALIDATED,TruckID,TruckID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.Menu,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:56:28
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,(table),ROW_COUNT,20,20,SUCCESS,"Values match: source(20), Snowflake(20)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,CreatedAt,ORDINAL_POSITION,10,10,SUCCESS,"Values match: source(10), Snowflake(10)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,CreatedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,CreatedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,CreatedAt,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,CreatedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,CreatedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,CreatedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,CreatedAt,COLUMN_VALIDATED,CreatedAt,CreatedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EmployeeName,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EmployeeName,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EmployeeName,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EmployeeName,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EmployeeName,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EmployeeName,CHARACTER_MAXIMUM_LENGTH,200.0,200.0,SUCCESS,"Values match: source(200.0), Snowflake(200.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EmployeeName,COLUMN_VALIDATED,EmployeeName,EmployeeName,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EndTime,ORDINAL_POSITION,6,6,SUCCESS,"Values match: source(6), Snowflake(6)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EndTime,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EndTime,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EndTime,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EndTime,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EndTime,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EndTime,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,EndTime,COLUMN_VALIDATED,EndTime,EndTime,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HourlyRate,ORDINAL_POSITION,9,9,SUCCESS,"Values match: source(9), Snowflake(9)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HourlyRate,NUMERIC_SCALE,4.0,4.0,SUCCESS,"Values match: source(4.0), Snowflake(4.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HourlyRate,DATA_TYPE,smallmoney,NUMBER,SUCCESS,Values match: source(smallmoney).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HourlyRate,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HourlyRate,NUMERIC_PRECISION,10.0,38.0,WARNING,"Source value is lower than target value: source(10.0), target(38.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HourlyRate,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HourlyRate,COLUMN_VALIDATED,HourlyRate,HourlyRate,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HoursWorked,ORDINAL_POSITION,7,7,SUCCESS,"Values match: source(7), Snowflake(7)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HoursWorked,NUMERIC_SCALE,6.0,6.0,SUCCESS,"Values match: source(6.0), Snowflake(6.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HoursWorked,DATA_TYPE,numeric,NUMBER,SUCCESS,Values match: source(numeric).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HoursWorked,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HoursWorked,NUMERIC_PRECISION,17.0,17.0,SUCCESS,"Values match: source(17.0), Snowflake(17.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HoursWorked,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,HoursWorked,COLUMN_VALIDATED,HoursWorked,HoursWorked,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,Role,ORDINAL_POSITION,8,8,SUCCESS,"Values match: source(8), Snowflake(8)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,Role,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,Role,DATA_TYPE,varchar,TEXT,SUCCESS,Values match: source(varchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,Role,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,Role,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,Role,CHARACTER_MAXIMUM_LENGTH,50.0,50.0,SUCCESS,"Values match: source(50.0), Snowflake(50.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,Role,COLUMN_VALIDATED,Role,Role,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftDate,ORDINAL_POSITION,4,4,SUCCESS,"Values match: source(4), Snowflake(4)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftDate,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftDate,DATA_TYPE,date,DATE,SUCCESS,Values match: source(date).has a mapping to Snowflake(DATE),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftDate,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftDate,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftDate,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftDate,COLUMN_VALIDATED,ShiftDate,ShiftDate,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,ShiftID,COLUMN_VALIDATED,ShiftID,ShiftID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,StartTime,ORDINAL_POSITION,5,5,SUCCESS,"Values match: source(5), Snowflake(5)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,StartTime,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,StartTime,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,StartTime,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,StartTime,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,StartTime,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,StartTime,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,StartTime,COLUMN_VALIDATED,StartTime,StartTime,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,TruckID,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,TruckID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,TruckID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,TruckID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,TruckID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,TruckID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,TruckID,COLUMN_VALIDATED,TruckID,TruckID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.EmployeeShift,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,(table),ROW_COUNT,12,12,SUCCESS,"Values match: source(12), Snowflake(12)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityID,ORDINAL_POSITION,1,1,SUCCESS,"Values match: source(1), Snowflake(1)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityID,COLUMN_VALIDATED,CityID,CityID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityName,ORDINAL_POSITION,2,2,SUCCESS,"Values match: source(2), Snowflake(2)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityName,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityName,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityName,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityName,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityName,CHARACTER_MAXIMUM_LENGTH,150.0,150.0,SUCCESS,"Values match: source(150.0), Snowflake(150.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CityName,COLUMN_VALIDATED,CityName,CityName,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CountryID,ORDINAL_POSITION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CountryID,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CountryID,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CountryID,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CountryID,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CountryID,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CountryID,COLUMN_VALIDATED,CountryID,CountryID,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CreatedAt,ORDINAL_POSITION,8,8,SUCCESS,"Values match: source(8), Snowflake(8)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CreatedAt,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CreatedAt,DATA_TYPE,datetime,TIMESTAMP_NTZ,SUCCESS,Values match: source(datetime).has a mapping to Snowflake(TIMESTAMP_NTZ),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CreatedAt,IS_NULLABLE,NO,NO,SUCCESS,"Values match: source(NO), Snowflake(NO)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CreatedAt,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CreatedAt,DATETIME_PRECISION,3,3,SUCCESS,"Values match: source(3), Snowflake(3)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CreatedAt,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,CreatedAt,COLUMN_VALIDATED,CreatedAt,CreatedAt,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Latitude,ORDINAL_POSITION,5,5,SUCCESS,"Values match: source(5), Snowflake(5)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Latitude,NUMERIC_SCALE,6.0,6.0,SUCCESS,"Values match: source(6.0), Snowflake(6.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Latitude,DATA_TYPE,decimal,NUMBER,SUCCESS,Values match: source(decimal).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Latitude,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Latitude,NUMERIC_PRECISION,9.0,9.0,SUCCESS,"Values match: source(9.0), Snowflake(9.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Latitude,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Latitude,COLUMN_VALIDATED,Latitude,Latitude,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Longitude,ORDINAL_POSITION,6,6,SUCCESS,"Values match: source(6), Snowflake(6)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Longitude,NUMERIC_SCALE,6.0,6.0,SUCCESS,"Values match: source(6.0), Snowflake(6.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Longitude,DATA_TYPE,decimal,NUMBER,SUCCESS,Values match: source(decimal).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Longitude,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Longitude,NUMERIC_PRECISION,9.0,9.0,SUCCESS,"Values match: source(9.0), Snowflake(9.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Longitude,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,Longitude,COLUMN_VALIDATED,Longitude,Longitude,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,PopulationSize,ORDINAL_POSITION,7,7,SUCCESS,"Values match: source(7), Snowflake(7)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,PopulationSize,NUMERIC_SCALE,0.0,0.0,SUCCESS,"Values match: source(0.0), Snowflake(0.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,PopulationSize,DATA_TYPE,int,NUMBER,SUCCESS,Values match: source(int).has a mapping to Snowflake(NUMBER),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,PopulationSize,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,PopulationSize,NUMERIC_PRECISION,10.0,38.0,SUCCESS,"Integer widens losslessly to a larger Snowflake NUMBER: source(10.0), Snowflake(38.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,PopulationSize,CHARACTER_MAXIMUM_LENGTH,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,PopulationSize,COLUMN_VALIDATED,PopulationSize,PopulationSize,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,StateProvince,ORDINAL_POSITION,4,4,SUCCESS,"Values match: source(4), Snowflake(4)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,StateProvince,NUMERIC_SCALE,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,StateProvince,DATA_TYPE,nvarchar,TEXT,SUCCESS,Values match: source(nvarchar).has a mapping to Snowflake(TEXT),11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,StateProvince,IS_NULLABLE,YES,YES,SUCCESS,"Values match: source(YES), Snowflake(YES)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,StateProvince,NUMERIC_PRECISION,N/A,N/A,SUCCESS,"Values match: source(N/A), Snowflake(N/A)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,StateProvince,CHARACTER_MAXIMUM_LENGTH,100.0,100.0,SUCCESS,"Values match: source(100.0), Snowflake(100.0)",11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,StateProvince,COLUMN_VALIDATED,StateProvince,StateProvince,SUCCESS,Values match: Column exists in target table and all metadata matches,11/30/2026 01:56:53
+SCHEMA VALIDATION,TastyBytesDB.TastyBytes.City,(object type),OBJECT_TYPE,TABLE,TABLE,SUCCESS,Source and target object types match.,11/30/2026 01:56:53

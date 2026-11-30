@@ -1,0 +1,63 @@
+{
+  "object": "TastyBytesDB.TastyBytes.fn_FormatCustomerName(INT)",
+  "object_type": "FUNCTION",
+  "branches": [],
+  "predicates": [
+    {
+      "table": "TastyBytesDB.TastyBytes.Customer",
+      "column": "CustomerID",
+      "operator": "=",
+      "values": [
+        "@P_CustomerID"
+      ],
+      "branch_linked": false,
+      "operands": [
+        {
+          "kind": "column",
+          "column": "TastyBytesDB.TastyBytes.Customer.CustomerID",
+          "text": "CustomerID"
+        },
+        {
+          "kind": "parameter",
+          "parameter": "@P_CustomerID",
+          "text": "@P_CustomerID"
+        }
+      ]
+    }
+  ],
+  "edges": [],
+  "assignments": [],
+  "semi_anti": [],
+  "schema_version": 1,
+  "parameters": [
+    {
+      "name": "@P_CustomerID",
+      "type": "INT",
+      "param_kind": "business_scalar",
+      "is_integer": true,
+      "is_number": true,
+      "is_string": false,
+      "is_date": false,
+      "is_boolean": false,
+      "is_binary": false
+    }
+  ],
+  "parameter_bindings": [
+    {
+      "parameter": "@P_CustomerID",
+      "bindings": [
+        {
+          "table": "TastyBytesDB.TastyBytes.Customer",
+          "column": "CustomerID",
+          "operator": "="
+        }
+      ],
+      "branch_linked": false
+    }
+  ],
+  "parameter_coverage": {
+    "total": 1,
+    "branch_linked": 0,
+    "argument_only": 1
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": [
+      "89a17ba7-ff58-4ed5-9dfc-8f9a12b936e9"
+    ]
+  },
+  "extensions": {
+    "isDone": true
+  },
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/table/menuitem"
+    },
+    "converted": {
+      "checksum": "b49a0e44884107db740c63d45cefe84b",
+      "path": "snowflake/tastybytesdb/tastybytes/table/menuitem.sql"
+    },
+    "source": {
+      "checksum": "bcdd074445a0b1fa00bbe8d834e5ed81",
+      "path": "source/tastybytesdb/tastybytes/table/menuitem.sql"
+    }
+  },
+  "id": "e84163df-47b8-4de5-a53d-dd579627ba13",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-TS0002",
+      "count": 2
+    },
+    {
+      "code": "SSC-FDM-TS0046",
+      "count": 1
+    },
+    {
+      "code": "SSC-FDM-TS0186",
+      "count": 1
+    },
+    {
+      "code": "SSC-FDM-0012",
+      "count": 1
+    },
+    {
+      "code": "SSC-PRF-0002",
+      "count": 2
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0,
+    "wave": 1,
+    "waveRank": 1
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "MenuItemID",
+        "nullable": false,
+        "targetName": "MenuItemID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "MenuID",
+        "nullable": false,
+        "targetName": "MenuID",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "ItemName",
+        "nullable": false,
+        "targetName": "ItemName",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "ItemDescription",
+        "nullable": true,
+        "targetName": "ItemDescription",
+        "targetType": "NVARCHAR",
+        "type": "NVARCHAR"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "BasePrice",
+        "nullable": false,
+        "targetName": "BasePrice",
+        "targetType": "NUMBER",
+        "type": "MONEY"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CalorieCount",
+        "nullable": true,
+        "targetName": "CalorieCount",
+        "targetType": "INT",
+        "type": "INT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "IsVegetarian",
+        "nullable": false,
+        "targetName": "IsVegetarian",
+        "targetType": "BOOLEAN",
+        "type": "BIT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "IsGlutenFree",
+        "nullable": false,
+        "targetName": "IsGlutenFree",
+        "targetType": "BOOLEAN",
+        "type": "BIT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "IsSpicy",
+        "nullable": false,
+        "targetName": "IsSpicy",
+        "targetType": "BOOLEAN",
+        "type": "BIT"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "PriceWithTax",
+        "nullable": true,
+        "targetName": "PriceWithTax",
+        "targetType": "DECIMAL",
+        "type": "DECIMAL"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "RowVer",
+        "nullable": false,
+        "targetName": "RowVer",
+        "targetType": "BINARY",
+        "type": "TIMESTAMP"
+      },
+      {
+        "isCaseSpecific": false,
+        "isPrimaryKey": false,
+        "name": "CreatedAt",
+        "nullable": false,
+        "targetName": "CreatedAt",
+        "targetType": "",
+        "type": "DATETIME"
+      }
+    ],
+    "parameters": {
+      "arguments": [],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.MenuItem",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "MenuItem",
+    "objectType": "table",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.MenuItem",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "MenuItem",
+    "objectType": "table",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-30T08:10:26Z"
+}

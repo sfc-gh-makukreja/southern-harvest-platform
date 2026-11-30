@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.1",
+  "source_system": "sql",
+  "engine_version": "2.54.2",
+  "source_file": "tastybytesdb/tastybytes/table/orderheader.sql",
+  "source_checksum": "260b3172ee41d641f342809e4877c39945908918d2c3417644d93a9adb6ad9da",
+  "pairs": [
+    {
+      "pair_kind": "transformed",
+      "source_kind": "Mobilize.Transact.Sql.Ast.TSqlUseStatement",
+      "source_line_start": 1,
+      "source_line_end": 1,
+      "source_text": "USE TastyBytesDB",
+      "targets": [
+        "USE DATABASE <%tastybytesdb%>"
+      ],
+      "target_file": "tastybytesdb/tastybytes/table/orderheader.sql"
+    }
+  ],
+  "nodes": [
+    {
+      "node_type": "DDL_CREATE_TABLE",
+      "depth": 0,
+      "offset": 21,
+      "start_line": 3,
+      "start_column": 0,
+      "end_line": 17,
+      "end_column": 2,
+      "target_tables": [
+        "tastybytes.orderheader"
+      ],
+      "source_text": "CREATE TABLE TastyBytes.OrderHeader (\n\n    OrderID int IDENTITY(1,1) NOT NULL, \n    CustomerID int NOT NULL, \n    TruckID int NOT NULL, \n    OrderDate datetime NOT NULL CONSTRAINT [DF__OrderHead__Order__09A971A2] DEFAULT (getdate()), \n    CompletedAt datetime NULL, \n    OrderStatus varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL CONSTRAINT [DF__OrderHead__Order__0A9D95DB] DEFAULT ('Pending'), \n    TotalAmount money NOT NULL CONSTRAINT [DF__OrderHead__Total__0B91BA14] DEFAULT ((0.00)), \n    TipAmount money NULL CONSTRAINT [DF__OrderHead__TipAm__0C85DE4D] DEFAULT ((0.00)), \n    PaymentMethod varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL, \n    OrderNotes nvarchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL, \n    CreatedAt datetime NOT NULL CONSTRAINT [DF__OrderHead__Creat__0D7A0286] DEFAULT (getdate()), \n    ModifiedAt datetime NULL\n)",
+      "parse_failed": false
+    }
+  ]
+}

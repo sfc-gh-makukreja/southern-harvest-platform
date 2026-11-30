@@ -1,0 +1,121 @@
+{
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [
+      {
+        "id": "a2e1eaf3-9b32-44ec-8604-f6e6d4c3a007",
+        "isMissing": false,
+        "relationTypes": [
+          "UPDATE"
+        ]
+      }
+    ],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {
+    "isDone": true
+  },
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/tastybytes/procedure/sp_updateinventory"
+    },
+    "converted": {
+      "checksum": "f90fa1c81c897f4483c732f46a0a2e9b",
+      "path": "snowflake/tastybytesdb/tastybytes/procedure/sp_updateinventory.sql"
+    },
+    "source": {
+      "checksum": "cb951934d7da660c6bcbc0dc3be116c1",
+      "path": "source/tastybytesdb/tastybytes/procedure/sp_updateinventory.sql"
+    }
+  },
+  "id": "c345cf1c-b73b-4faf-a50a-17b505ff3f43",
+  "inScope": true,
+  "isMissing": false,
+  "issues": [
+    {
+      "code": "SSC-FDM-TS0029",
+      "count": 1
+    },
+    {
+      "code": "SSC-FDM-TS0209",
+      "count": 1
+    }
+  ],
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 1,
+    "wave": 1,
+    "waveRank": 2
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": [],
+    "parameters": {
+      "arguments": [
+        {
+          "direction": "in",
+          "isCursor": false,
+          "name": "@TruckID",
+          "required": false,
+          "targetName": "TRUCKID",
+          "targetType": "INT",
+          "type": "INT"
+        },
+        {
+          "direction": "in",
+          "isCursor": false,
+          "name": "@StockCount",
+          "required": false,
+          "targetName": "STOCKCOUNT",
+          "targetType": "DECIMAL",
+          "type": "DECIMAL"
+        },
+        {
+          "direction": "in",
+          "isCursor": false,
+          "name": "@Override",
+          "required": false,
+          "targetName": "OVERRIDE",
+          "targetType": "BOOLEAN",
+          "type": "BIT"
+        }
+      ],
+      "returns": []
+    }
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.TastyBytes.sp_UpdateInventory(INT,DECIMAL,BIT)",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "sp_UpdateInventory",
+    "objectType": "procedure",
+    "platform": "sqlServer",
+    "schema": "TastyBytes"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.TastyBytes.sp_UpdateInventory(INT,DECIMAL,BOOLEAN)",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "sp_UpdateInventory",
+    "objectType": "procedure",
+    "schema": "TastyBytes"
+  },
+  "updatedAt": "2026-11-30T08:10:26Z"
+}

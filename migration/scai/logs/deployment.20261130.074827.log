@@ -1,0 +1,20 @@
+[11/30/2026 7:48:24 AM] Info: ========================================
+[11/30/2026 7:48:24 AM] Info: Starting Code Deployment
+[11/30/2026 7:48:24 AM] Info: ========================================
+[11/30/2026 7:48:24 AM] Info: Target Database: SOUTHERN_HARVEST_DEV
+[11/30/2026 7:48:24 AM] Info: Connection ID: mkukreja
+[11/30/2026 7:48:24 AM] Info: Retry Attempts: 1
+[11/30/2026 7:48:24 AM] Info: Where Filter: id IN ('81b37ae3-d51e-4532-953e-a22c431c5c8c', '6e732546-efb3-4d89-8918-4b56f116b523', 'c4b18b5d-f4a4-4125-9633-734252599c53')
+[11/30/2026 7:48:24 AM] Info: Continue On Error: True
+[11/30/2026 7:48:24 AM] Info: ========================================
+[11/30/2026 7:48:24 AM] Info: Deploying Schema SOUTHERN_HARVEST_DEV.TastyBytes -> Deployed
+[11/30/2026 7:48:24 AM] Info: Deploying Schema SOUTHERN_HARVEST_DEV.etl_results -> Deployed
+[11/30/2026 7:48:24 AM] Info: Deploying Schema SOUTHERN_HARVEST_DEV.dbo -> Deployed
+[11/30/2026 7:48:27 AM] Info: ========================================
+[11/30/2026 7:48:27 AM] Info: Code Deployment Completed Successfully
+[11/30/2026 7:48:27 AM] Info: Total Objects: 3
+[11/30/2026 7:48:27 AM] Info: Successful: 3
+[11/30/2026 7:48:27 AM] Info: Failed: 0
+[11/30/2026 7:48:27 AM] Info: Average Time per Object: 0.87s
+[11/30/2026 7:48:27 AM] Info: Execution Time: 00:00:02
+[11/30/2026 7:48:27 AM] Info: ========================================

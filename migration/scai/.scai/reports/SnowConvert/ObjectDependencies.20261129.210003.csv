@@ -1,0 +1,11 @@
+caller_id,referenced_id,is_missing
+TastyBytesDB.TastyBytes.fn_FormatCustomerName(INT),TastyBytesDB.TastyBytes.Customer,False
+"TastyBytesDB.TastyBytes.sp_UpdateInventory(INT,DECIMAL,BIT)",TastyBytesDB.TastyBytes.Inventory,False
+"TastyBytesDB.TastyBytes.sp_UpdateInventory(INT,DECIMAL,BIT)",TastyBytesDB.TastyBytes.Inventory,False
+TastyBytesDB.TastyBytes.vw_TopSellingItems,TastyBytesDB.TastyBytes.MenuItem,False
+TastyBytesDB.TastyBytes.vw_TopSellingItems,TastyBytesDB.TastyBytes.MenuItem,False
+TastyBytesDB.TastyBytes.vw_TopSellingItems,TastyBytesDB.TastyBytes.OrderDetail,False
+TastyBytesDB.TastyBytes.vw_TopSellingItems,TastyBytesDB.TastyBytes.OrderDetail,False
+TastyBytesDB.TastyBytes.vw_TopSellingItems,TastyBytesDB.TastyBytes.OrderHeader,False
+TastyBytesDB.TastyBytes.vw_TopSellingItems,TastyBytesDB.TastyBytes.OrderHeader,False
+TastyBytesDB.sys.database_firewall_rules,TastyBytesDB.sys.database_firewall_rules_table,True

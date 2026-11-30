@@ -1,0 +1,81 @@
+{
+  "cloudStatus": {
+    "deployment": {
+      "deployedTo": "SOUTHERN_HARVEST_DEV",
+      "details": {
+        "error": null,
+        "reason": null,
+        "verifiedBy": "status"
+      },
+      "status": "completed",
+      "updatedAt": "2026-11-30T07:48:37Z"
+    }
+  },
+  "codeStatus": {
+    "assessment": {
+      "containsCommit": false,
+      "exclusion": [],
+      "status": "inProgress"
+    },
+    "conversion": {
+      "converterVersion": "2.54.2",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    },
+    "registration": {
+      "sourceId": "",
+      "status": "completed",
+      "updatedAt": "2026-11-29T21:00:18Z"
+    }
+  },
+  "dependencies": {
+    "dependsOn": [],
+    "hasTransitiveMissingDependencies": false,
+    "requiredBy": []
+  },
+  "extensions": {
+    "isDone": true
+  },
+  "files": {
+    "artifacts": {
+      "path": "artifacts/tastybytesdb/schema/etl_results"
+    },
+    "converted": {
+      "checksum": "9ac953531a773e51b4676585dbc403ca",
+      "path": "snowflake/tastybytesdb/schema/etl_results.sql"
+    },
+    "source": {
+      "checksum": "b39d026500b77687603df685a7c984d4",
+      "path": "source/tastybytesdb/schema/etl_results.sql"
+    }
+  },
+  "id": "81b37ae3-d51e-4532-953e-a22c431c5c8c",
+  "inScope": true,
+  "isMissing": false,
+  "kind": "databaseObject",
+  "planning": {
+    "topologicalRank": 0,
+    "wave": 1,
+    "waveRank": 1
+  },
+  "schemaVersion": 1,
+  "signature": {
+    "columns": []
+  },
+  "source": {
+    "canonicalName": "${tastybytesdb}.etl_results",
+    "database": "${tastybytesdb}",
+    "format": "sql",
+    "name": "etl_results",
+    "objectType": "schema",
+    "platform": "sqlServer"
+  },
+  "target": {
+    "canonicalName": "<%tastybytesdb%>.etl_results",
+    "database": "<%tastybytesdb%>",
+    "format": "snowflakeSQL",
+    "name": "etl_results",
+    "objectType": "schema"
+  },
+  "updatedAt": "2026-11-30T08:10:26Z"
+}

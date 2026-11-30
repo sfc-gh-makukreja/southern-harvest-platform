@@ -1,0 +1,143 @@
+{
+  "object": "TastyBytesDB.TastyBytes.vw_TopSellingItems",
+  "object_type": "VIEW",
+  "branches": [
+    {
+      "branch_id": 0,
+      "construct_kind": "WHERE_FILTER",
+      "line": 18,
+      "predicate_text": "oh.OrderStatus = 'Completed'",
+      "columns": [
+        {
+          "column": "OrderStatus",
+          "table": "TastyBytesDB.TastyBytes.OrderHeader",
+          "type": "VARCHAR(20)",
+          "is_integer": false,
+          "is_number": false,
+          "is_string": true,
+          "is_date": false,
+          "is_datetime": false,
+          "is_boolean": false,
+          "is_binary": false,
+          "precision": 20
+        }
+      ],
+      "predicate": {
+        "kind": "atom",
+        "columns": [
+          "TastyBytesDB.TastyBytes.OrderHeader.OrderStatus"
+        ],
+        "operator": "=",
+        "values": [
+          "Completed"
+        ],
+        "operands": [
+          {
+            "kind": "column",
+            "column": "TastyBytesDB.TastyBytes.OrderHeader.OrderStatus",
+            "text": "oh.OrderStatus"
+          },
+          {
+            "kind": "literal",
+            "literal": "Completed",
+            "text": "'Completed'"
+          }
+        ]
+      }
+    },
+    {
+      "branch_id": 1,
+      "construct_kind": "WHERE_FILTER",
+      "line": 32,
+      "predicate_text": "oh.OrderStatus = 'Completed'",
+      "columns": [
+        {
+          "column": "OrderStatus",
+          "table": "TastyBytesDB.TastyBytes.OrderHeader",
+          "type": "VARCHAR(20)",
+          "is_integer": false,
+          "is_number": false,
+          "is_string": true,
+          "is_date": false,
+          "is_datetime": false,
+          "is_boolean": false,
+          "is_binary": false,
+          "precision": 20
+        }
+      ],
+      "predicate": {
+        "kind": "atom",
+        "columns": [
+          "TastyBytesDB.TastyBytes.OrderHeader.OrderStatus"
+        ],
+        "operator": "=",
+        "values": [
+          "Completed"
+        ],
+        "operands": [
+          {
+            "kind": "column",
+            "column": "TastyBytesDB.TastyBytes.OrderHeader.OrderStatus",
+            "text": "oh.OrderStatus"
+          },
+          {
+            "kind": "literal",
+            "literal": "Completed",
+            "text": "'Completed'"
+          }
+        ]
+      }
+    }
+  ],
+  "predicates": [
+    {
+      "table": "TastyBytesDB.TastyBytes.OrderHeader",
+      "column": "OrderStatus",
+      "operator": "=",
+      "values": [
+        "Completed"
+      ],
+      "operands": [
+        {
+          "kind": "column",
+          "column": "TastyBytesDB.TastyBytes.OrderHeader.OrderStatus",
+          "text": "oh.OrderStatus"
+        },
+        {
+          "kind": "literal",
+          "literal": "Completed",
+          "text": "'Completed'"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "left_table": "TastyBytesDB.TastyBytes.MenuItem",
+      "left_columns": [
+        "MenuItemID"
+      ],
+      "right_table": "TastyBytesDB.TastyBytes.OrderDetail",
+      "right_columns": [
+        "MenuItemID"
+      ],
+      "join_type": "inner",
+      "is_anti": false
+    },
+    {
+      "left_table": "TastyBytesDB.TastyBytes.OrderDetail",
+      "left_columns": [
+        "OrderID"
+      ],
+      "right_table": "TastyBytesDB.TastyBytes.OrderHeader",
+      "right_columns": [
+        "OrderID"
+      ],
+      "join_type": "inner",
+      "is_anti": false
+    }
+  ],
+  "assignments": [],
+  "semi_anti": [],
+  "schema_version": 1
+}

@@ -1,0 +1,103 @@
+name: Migrate Azure SQL data to PROD
+
+# SLS-20: loads TastyBytesDB rows from Azure SQL into SOUTHERN_HARVEST_PROD and
+# checks row counts. The PROD schema is created by deploy-prod.yml when
+# migration/prod/*.sql changes on main; this workflow only moves data.
+# Manual only. Re-runs are safe: the load is full-replace, so rows are not duplicated.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type PROD to load data into SOUTHERN_HARVEST_PROD'
+        required: true
+        type: string
+
+jobs:
+  migrate-prod:
+    if: inputs.confirm == 'PROD'
+    runs-on: ubuntu-latest
+    env:
+      SNOWFLAKE_ROLE: SYSADMIN
+      SNOWFLAKE_WAREHOUSE: COMPUTE_WH
+      SNOWFLAKE_DATABASE: SOUTHERN_HARVEST_PROD
+      SCAI_AUTO_UPDATE: 'false'
+      # scai's run metadata for PROD loads, kept apart from the crew-owned DEV/TEST store
+      CUSTOM_SNOWCONVERT_DATABASE: SOUTHERN_HARVEST_SCAI_PROD
+    defaults:
+      run:
+        working-directory: migration/scai
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install Snowflake CLI, scai and ODBC prerequisites
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unixodbc libodbc2 libltdl7 libicu-dev
+          pip install snowflake-cli
+          curl -fsSL https://sfc-repo.snowflakecomputing.com/snowconvert/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Configure Snowflake and Azure SQL connections
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          AZURE_SQL_SERVER_NAME: ${{ secrets.AZURE_SQL_SERVER_NAME }}
+          AZURE_SQL_SERVER_PORT: ${{ secrets.AZURE_SQL_SERVER_PORT }}
+          AZURE_SQL_LOGIN_USER_NAME: ${{ secrets.AZURE_SQL_LOGIN_USER_NAME }}
+          AZURE_SQL_LOGIN_PASSWORD: ${{ secrets.AZURE_SQL_LOGIN_PASSWORD }}
+        run: |
+          set -e
+          KEY_FILE="$RUNNER_TEMP/sf_key.p8"
+          echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+          snow connection add --connection-name ci --account "$SNOWFLAKE_ACCOUNT" \
+            --user "$SNOWFLAKE_USER" --authenticator SNOWFLAKE_JWT \
+            --private-key-file "$KEY_FILE" --role "$SNOWFLAKE_ROLE" \
+            --warehouse "$SNOWFLAKE_WAREHOUSE" --database "$SNOWFLAKE_DATABASE" \
+            --default --no-interactive
+          scai terms accept
+          scai connection add-sql-server --source-connection tastybytes \
+            --server-url "$AZURE_SQL_SERVER_NAME" --port "$AZURE_SQL_SERVER_PORT" \
+            --database TastyBytesDB --auth standard \
+            --user "$AZURE_SQL_LOGIN_USER_NAME" --password-env AZURE_SQL_LOGIN_PASSWORD \
+            --encrypt --replace
+          scai connection set-default -l sqlserver -s tastybytes
+          # Fails here if the Azure SQL firewall does not allow this runner
+          scai connection test -l sqlserver -s tastybytes -c ci
+
+      - name: Check PROD schema exists
+        working-directory: .
+        run: |
+          snow sql -c ci -q "SELECT COUNT(*) FROM SOUTHERN_HARVEST_PROD.INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA IN ('TASTYBYTES','ETL_RESULTS') AND TABLE_TYPE = 'BASE TABLE'" --format json | tee "$RUNNER_TEMP/tables.json"
+          grep -q '11' "$RUNNER_TEMP/tables.json" || { echo "Expected 11 tables in SOUTHERN_HARVEST_PROD; run deploy-prod.yml for migration first"; exit 1; }
+
+      - name: Load data into SOUTHERN_HARVEST_PROD (full-replace)
+        run: |
+          printf 'source:\n  tastybytesdb: TastyBytesDB\nsnow:\n  tastybytesdb: SOUTHERN_HARVEST_PROD\n' > "$RUNNER_TEMP/prod-bindings.yaml"
+          scai data migrate generate-config \
+            --database-bindings "$RUNNER_TEMP/prod-bindings.yaml" \
+            --where "source.objectType = 'table'" --sync-strategy full-replace \
+            --extraction-strategy regular --output "$RUNNER_TEMP/dm-prod.yaml" --yes
+          if grep -q 'SOUTHERN_HARVEST_DEV\|SOUTHERN_HARVEST_TEST' "$RUNNER_TEMP/dm-prod.yaml"; then
+            echo "Generated config targets a non-PROD database"; exit 1
+          fi
+          scai data migrate start --direct --config "$RUNNER_TEMP/dm-prod.yaml" -c ci
+
+      - name: Check row counts against Azure source counts
+        working-directory: .
+        run: |
+          snow sql -c ci -f migration/prod/04_validate_row_counts.sql --format json > "$RUNNER_TEMP/counts.json"
+          cat "$RUNNER_TEMP/counts.json"
+          if grep -q '"FAIL"' "$RUNNER_TEMP/counts.json"; then
+            echo "Row count mismatch"; exit 1
+          fi

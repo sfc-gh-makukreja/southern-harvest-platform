@@ -1,0 +1,33 @@
+{
+  "SchemaVersion": 1,
+  "Metadata": {
+    "GeneratedAt": "2026-11-30T01:05:37.199034Z",
+    "Tool": {
+      "Name": "scai",
+      "Command": "assessment data-lineage"
+    },
+    "Inputs": {
+      "RegistryUsed": true,
+      "SnowConvertReportsUsed": false,
+      "ScanRoots": [
+        "source"
+      ]
+    }
+  },
+  "Summary": {
+    "Systems": 0,
+    "Pipelines": 0,
+    "Reports": 0,
+    "CodeUnits": 20,
+    "Edges": 6,
+    "UnresolvedSource": 0,
+    "UnresolvedTarget": 0
+  },
+  "Canvas": {
+    "Nodes": [],
+    "Edges": []
+  },
+  "MissingInputs": [],
+  "Narrative": null,
+  "Findings": []
+}

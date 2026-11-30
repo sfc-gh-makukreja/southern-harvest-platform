@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "report_directory": "/workspace/southern-harvest-factory/tmp-SLS-20/code/migration/scai",
+    "total_objects_found": 19,
+    "temp_staging_objects_count": 0,
+    "deprecated_legacy_objects_count": 0,
+    "testing_objects_count": 0,
+    "duplicate_objects_count": 0,
+    "unique_duplicate_objects_count": 0,
+    "objects_by_schema": [
+      {
+        "schema": "TastyBytes",
+        "object_count": 13
+      },
+      {
+        "schema": "",
+        "object_count": 4
+      },
+      {
+        "schema": "sys",
+        "object_count": 1
+      },
+      {
+        "schema": "etl_results",
+        "object_count": 1
+      }
+    ],
+    "objects_with_multiple_versions": 0,
+    "potentially_normal_objects_count": 0,
+    "has_dependency_data": true
+  },
+  "detail_location": "registry",
+  "potentially_misclassified_objects": {},
+  "has_dependency_data": true
+}

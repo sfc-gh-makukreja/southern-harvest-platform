@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-30T01:05:14.329046Z",
+  "project_name": "scai",
+  "source_dialect": "sql_server",
+  "summary": {
+    "total_code_units_scanned": 20,
+    "code_units_with_findings": 11,
+    "total_flags_detected": 1,
+    "total_occurrences": 28,
+    "by_bucket": [
+      {
+        "bucket": "performance_risks",
+        "label": "Performance Risks",
+        "code_units_affected": 11,
+        "total_occurrences": 28,
+        "distinct_flags": 1
+      },
+      {
+        "bucket": "architecture_security",
+        "label": "Architecture \u0026 Security Blockers",
+        "code_units_affected": 0,
+        "total_occurrences": 0,
+        "distinct_flags": 0
+      },
+      {
+        "bucket": "behavior_semantic",
+        "label": "Behavior \u0026 Semantic Risks",
+        "code_units_affected": 0,
+        "total_occurrences": 0,
+        "distinct_flags": 0
+      }
+    ],
+    "by_priority": [
+      {
+        "priority": "critical",
+        "label": "Critical",
+        "code_units_affected": 0,
+        "total_occurrences": 0,
+        "distinct_flags": 0
+      },
+      {
+        "priority": "high",
+        "label": "High",
+        "code_units_affected": 0,
+        "total_occurrences": 0,
+        "distinct_flags": 0
+      },
+      {
+        "priority": "medium",
+        "label": "Medium",
+        "code_units_affected": 11,
+        "total_occurrences": 28,
+        "distinct_flags": 1
+      },
+      {
+        "priority": "low",
+        "label": "Low",
+        "code_units_affected": 0,
+        "total_occurrences": 0,
+        "distinct_flags": 0
+      }
+    ]
+  },
+  "flags": [
+    {
+      "code": "SSC-PRF-0002",
+      "title": "Case-insensitive columns slow queries",
+      "bucket": "performance_risks",
+      "priority": "medium",
+      "what_it_is": "A column is defined with a case-insensitive collation, so string comparisons ignore letter case.",
+      "why_flagged": "Case-insensitive collation forces Snowflake to normalize text on every comparison, which can slow filters, joins and grouping on high-volume columns.",
+      "snowflake_recommendation": "Confirm case-insensitive behavior is actually required. Where it is not, use the default collation; where it is, apply it narrowly (per column, or per comparison via UPPER()/LOWER()) rather than broadly.",
+      "doc_url": "https://docs.snowflake.com/en/migrations/snowconvert-docs/general/technical-documentation/issues-and-troubleshooting/performance-review/generalPRF#ssc-prf-0002",
+      "code_units_affected": 11,
+      "total_occurrences": 28
+    }
+  ],
+  "code_units": [
+    {
+      "id": "64d29821-fc3a-42ea-ab64-1e8fd4698931",
+      "name": "Country",
+      "schema": "TastyBytes",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 4,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 4,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "bc4704ba-8488-4230-8bda-1b37f632cea6",
+      "name": "Customer",
+      "schema": "TastyBytes",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 4,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 4,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "114456ed-2737-4348-827a-5c7bd0319267",
+      "name": "FoodTruck",
+      "schema": "TastyBytes",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 3,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 3,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "a2e1eaf3-9b32-44ec-8604-f6e6d4c3a007",
+      "name": "Inventory",
+      "schema": "TastyBytes",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 3,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 3,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "9b3123d3-f62f-4736-a516-4dfeac9d8ead",
+      "name": "Menu",
+      "schema": "TastyBytes",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 3,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 3,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "c794ec88-9e2e-4911-aeab-684093bbb23f",
+      "name": "OrderHeader",
+      "schema": "TastyBytes",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 3,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 3,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "97608643-9c5b-4757-836f-1f879434b185",
+      "name": "City",
+      "schema": "TastyBytes",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 2,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 2,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "4bacfb78-878d-4d7a-9322-c87770673fdd",
+      "name": "EmployeeShift",
+      "schema": "TastyBytes",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 2,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 2,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "e84163df-47b8-4de5-a53d-dd579627ba13",
+      "name": "MenuItem",
+      "schema": "TastyBytes",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 2,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 2,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "4b3a607e-8af0-4d93-93cc-7c95b9b3cad4",
+      "name": "etl_logs",
+      "schema": "etl_results",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 1,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 1,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "id": "158fdba0-24e5-4ef4-b47f-8f8b3c03d3da",
+      "name": "OrderDetail",
+      "schema": "TastyBytes",
+      "object_type": "Table",
+      "kind": "DatabaseObject",
+      "total_occurrences": 1,
+      "distinct_flags": 1,
+      "flags": [
+        {
+          "code": "SSC-PRF-0002",
+          "count": 1,
+          "bucket": "performance_risks",
+          "priority": "medium"
+        }
+      ]
+    }
+  ]
+}

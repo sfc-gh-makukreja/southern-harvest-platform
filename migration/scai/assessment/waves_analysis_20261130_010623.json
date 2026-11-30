@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "generatedAt": "2026-11-30T01:06:23.422450Z",
+    "tool": {
+      "version": "2.54.2.0",
+      "subcommand": "assessment waves"
+    },
+    "parameters": {
+      "minSize": 50,
+      "maxSize": 100,
+      "prioritizePatterns": [],
+      "categoryWavesEnabled": false
+    }
+  },
+  "graphSummary": {
+    "nodes": 20,
+    "edges": 6,
+    "averageDependenciesPerNode": 0.3,
+    "connectivity": {
+      "weaklyConnectedCodeUnits": 14,
+      "stronglyConnectedCodeUnits": 20,
+      "cyclicDependenciesCount": 0
+    },
+    "statistics": {
+      "codeUnitsWithoutDependencies": 16,
+      "codeUnitsWithoutDependents": 14,
+      "maxDependenciesPerCodeUnit": 3,
+      "maxDependentsPerCodeUnit": 1
+    }
+  },
+  "cycles": [],
+  "objects": [
+    {
+      "id": "114456ed-2737-4348-827a-5c7bd0319267",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": true,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 0,
+      "totalDependencies": 0,
+      "totalDependents": 0
+    },
+    {
+      "id": "158fdba0-24e5-4ef4-b47f-8f8b3c03d3da",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 1,
+      "totalDependencies": 0,
+      "totalDependents": 1
+    },
+    {
+      "id": "27891691-616e-438a-a273-396a8a16fdc5",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 2,
+      "totalDirectDependencies": 1,
+      "totalDirectDependents": 0,
+      "totalDependencies": 1,
+      "totalDependents": 0
+    },
+    {
+      "id": "4851891f-d0a7-401b-ad2d-f26d08ff0e1f",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 2,
+      "totalDirectDependencies": 1,
+      "totalDirectDependents": 0,
+      "totalDependencies": 1,
+      "totalDependents": 0
+    },
+    {
+      "id": "499a71b9-5bcf-4fc8-b908-7ac8eb625420",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 0,
+      "totalDependencies": 0,
+      "totalDependents": 0
+    },
+    {
+      "id": "4b3a607e-8af0-4d93-93cc-7c95b9b3cad4",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 0,
+      "totalDependencies": 0,
+      "totalDependents": 0
+    },
+    {
+      "id": "4bacfb78-878d-4d7a-9322-c87770673fdd",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 0,
+      "totalDependencies": 0,
+      "totalDependents": 0
+    },
+    {
+      "id": "582d90b2-866a-4a85-b684-a99a97b2b8cc",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 1,
+      "totalDependencies": 0,
+      "totalDependents": 1
+    },
+    {
+      "id": "64d29821-fc3a-42ea-ab64-1e8fd4698931",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 0,
+      "totalDependencies": 0,
+      "totalDependents": 0
+    },
+    {
+      "id": "6e732546-efb3-4d89-8918-4b56f116b523",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 0,
+      "totalDependencies": 0,
+      "totalDependents": 0
+    },
+    {
+      "id": "81b37ae3-d51e-4532-953e-a22c431c5c8c",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 0,
+      "totalDependencies": 0,
+      "totalDependents": 0
+    },
+    {
+      "id": "89a17ba7-ff58-4ed5-9dfc-8f9a12b936e9",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": true,
+      "rank": 2,
+      "totalDirectDependencies": 3,
+      "totalDirectDependents": 0,
+      "totalDependencies": 3,
+      "totalDependents": 0
+    },
+    {
+      "id": "97608643-9c5b-4757-836f-1f879434b185",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 0,
+      "totalDependencies": 0,
+      "totalDependents": 0
+    },
+    {
+      "id": "9b3123d3-f62f-4736-a516-4dfeac9d8ead",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 0,
+      "totalDependencies": 0,
+      "totalDependents": 0
+    },
+    {
+      "id": "a2e1eaf3-9b32-44ec-8604-f6e6d4c3a007",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 1,
+      "totalDependencies": 0,
+      "totalDependents": 1
+    },
+    {
+      "id": "bc4704ba-8488-4230-8bda-1b37f632cea6",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 1,
+      "totalDependencies": 0,
+      "totalDependents": 1
+    },
+    {
+      "id": "c345cf1c-b73b-4faf-a50a-17b505ff3f43",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 2,
+      "totalDirectDependencies": 1,
+      "totalDirectDependents": 0,
+      "totalDependencies": 1,
+      "totalDependents": 0
+    },
+    {
+      "id": "c4b18b5d-f4a4-4125-9633-734252599c53",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 0,
+      "totalDependencies": 0,
+      "totalDependents": 0
+    },
+    {
+      "id": "c794ec88-9e2e-4911-aeab-684093bbb23f",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 1,
+      "totalDependencies": 0,
+      "totalDependents": 1
+    },
+    {
+      "id": "e84163df-47b8-4de5-a53d-dd579627ba13",
+      "partitionNumber": 1,
+      "partitionType": "regular",
+      "isWaveSeed": false,
+      "rank": 1,
+      "totalDirectDependencies": 0,
+      "totalDirectDependents": 1,
+      "totalDependencies": 0,
+      "totalDependents": 1
+    }
+  ],
+  "partitions": [
+    {
+      "partitionNumber": 1,
+      "size": 20,
+      "deploymentOrder": [
+        "114456ed-2737-4348-827a-5c7bd0319267",
+        "158fdba0-24e5-4ef4-b47f-8f8b3c03d3da",
+        "499a71b9-5bcf-4fc8-b908-7ac8eb625420",
+        "4b3a607e-8af0-4d93-93cc-7c95b9b3cad4",
+        "4bacfb78-878d-4d7a-9322-c87770673fdd",
+        "582d90b2-866a-4a85-b684-a99a97b2b8cc",
+        "64d29821-fc3a-42ea-ab64-1e8fd4698931",
+        "6e732546-efb3-4d89-8918-4b56f116b523",
+        "81b37ae3-d51e-4532-953e-a22c431c5c8c",
+        "97608643-9c5b-4757-836f-1f879434b185",
+        "9b3123d3-f62f-4736-a516-4dfeac9d8ead",
+        "a2e1eaf3-9b32-44ec-8604-f6e6d4c3a007",
+        "bc4704ba-8488-4230-8bda-1b37f632cea6",
+        "c4b18b5d-f4a4-4125-9633-734252599c53",
+        "c794ec88-9e2e-4911-aeab-684093bbb23f",
+        "e84163df-47b8-4de5-a53d-dd579627ba13",
+        "27891691-616e-438a-a273-396a8a16fdc5",
+        "4851891f-d0a7-401b-ad2d-f26d08ff0e1f",
+        "89a17ba7-ff58-4ed5-9dfc-8f9a12b936e9",
+        "c345cf1c-b73b-4faf-a50a-17b505ff3f43"
+      ]
+    }
+  ],
+  "missingCodeUnits": {
+    "totalCount": 1,
+    "totalReferences": 1,
+    "relationTypes": {
+      "SELECT - FROM": 1
+    },
+    "codeUnits": [
+      {
+        "id": "582d90b2-866a-4a85-b684-a99a97b2b8cc",
+        "canonicalName": "TastyBytesDB.sys.database_firewall_rules_table",
+        "requiredByCount": 1,
+        "relationTypes": {
+          "SELECT - FROM": 1
+        }
+      }
+    ]
+  },
+  "emptySchemas": {
+    "totalCount": 1,
+    "codeUnits": [
+      {
+        "id": "c4b18b5d-f4a4-4125-9633-734252599c53",
+        "canonicalName": "${tastybytesdb}.dbo"
+      }
+    ]
+  }
+}

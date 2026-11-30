@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "customer": "tastybytes",
+  "source_language": "SQL Server",
+  "share_url": "https://docs.google.com/forms/d/e/1FAIpQLSepvYNbuCp-sE-PCeqG2kWFuGNZjNUHGGI5WW6SLlo8B9_W6w/viewform?usp=dialog",
+  "total_instances": 0,
+  "distinct_pairs": 0,
+  "units_missing_converted": 0,
+  "count_mismatches": [
+    {
+      "code_unit_id": "89a17ba7-ff58-4ed5-9dfc-8f9a12b936e9",
+      "code": "SSC-EWI-0040",
+      "registry_count": 2,
+      "marker_count": 0
+    }
+  ],
+  "panels": [
+    {
+      "id": "summary",
+      "label": "Summary",
+      "instance_count": 0,
+      "distinct_pairs": 0,
+      "rows": []
+    }
+  ]
+}

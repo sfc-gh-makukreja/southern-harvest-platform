@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       area:
-        description: 'Area to deploy (platform, migration, sap, agent, or all)'
+        description: 'Area to deploy (platform, migration, weather, agent, or all)'
         required: true
         type: choice
         options:
           - platform
           - migration
-          - sap
+          - weather
           - agent
           - all
 
@@ -42,7 +42,7 @@ jobs:
           # Initialize all to false
           DEPLOY_PLATFORM=false
           DEPLOY_MIGRATION=false
-          DEPLOY_SAP=false
+          DEPLOY_WEATHER=false
           DEPLOY_AGENT=false
 
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
@@ -56,8 +56,8 @@ jobs:
             if [ "$AREA" = "migration" ] || [ "$AREA" = "all" ]; then
               DEPLOY_MIGRATION=true
             fi
-            if [ "$AREA" = "sap" ] || [ "$AREA" = "all" ]; then
-              DEPLOY_SAP=true
+            if [ "$AREA" = "weather" ] || [ "$AREA" = "all" ]; then
+              DEPLOY_WEATHER=true
             fi
             if [ "$AREA" = "agent" ] || [ "$AREA" = "all" ]; then
               DEPLOY_AGENT=true
@@ -74,8 +74,8 @@ jobs:
             if echo "$CHANGED_FILES" | grep -q "^migration/prod/"; then
               DEPLOY_MIGRATION=true
             fi
-            if echo "$CHANGED_FILES" | grep -q "^sap/prod/"; then
-              DEPLOY_SAP=true
+            if echo "$CHANGED_FILES" | grep -q "^weather/prod/"; then
+              DEPLOY_WEATHER=true
             fi
             if echo "$CHANGED_FILES" | grep -q "^agent/prod/"; then
               DEPLOY_AGENT=true
@@ -84,7 +84,7 @@ jobs:
 
           echo "deploy_platform=$DEPLOY_PLATFORM" >> $GITHUB_OUTPUT
           echo "deploy_migration=$DEPLOY_MIGRATION" >> $GITHUB_OUTPUT
-          echo "deploy_sap=$DEPLOY_SAP" >> $GITHUB_OUTPUT
+          echo "deploy_weather=$DEPLOY_WEATHER" >> $GITHUB_OUTPUT
           echo "deploy_agent=$DEPLOY_AGENT" >> $GITHUB_OUTPUT
 
       - name: Deploy platform to PROD
@@ -155,8 +155,8 @@ jobs:
           # Clean up key file
           rm -f "$KEY_FILE"
 
-      - name: Deploy SAP to PROD
-        if: steps.changes.outputs.deploy_sap == 'true'
+      - name: Deploy weather to PROD
+        if: steps.changes.outputs.deploy_weather == 'true'
         env:
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
           SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
@@ -171,8 +171,8 @@ jobs:
           echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
           chmod 600 "$KEY_FILE"
 
-          echo "Deploying sap/prod/ SQL files..."
-          for sql_file in sap/prod/*.sql; do
+          echo "Deploying weather/prod/ SQL files..."
+          for sql_file in weather/prod/*.sql; do
             if [ -f "$sql_file" ]; then
               echo "Executing $sql_file"
               snow sql -f "$sql_file" \

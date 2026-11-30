@@ -1,0 +1,16 @@
+-- SLS-18: Marketplace weather listing access for PROD role
+-- Environment: PROD
+-- Listing GZSOZ1LLD8: Global Weather & Climate Data by The Weather Network For Business
+--
+-- CI runs this file as SYSADMIN, which cannot mount a listing or grant IMPORTED PRIVILEGES.
+-- One-time, run by a human as ACCOUNTADMIN BEFORE merging (mount already exists in RRB70447):
+--   USE ROLE ACCOUNTADMIN;
+--   CREATE DATABASE IF NOT EXISTS SOUTHERN_HARVEST_WEATHER FROM LISTING 'GZSOZ1LLD8';
+--   GRANT IMPORTED PRIVILEGES ON DATABASE SOUTHERN_HARVEST_WEATHER TO ROLE SOUTHERN_HARVEST_PROD_ROLE;
+--   GRANT IMPORTED PRIVILEGES ON DATABASE SOUTHERN_HARVEST_WEATHER TO ROLE SYSADMIN;
+
+USE ROLE SYSADMIN;
+
+-- Verification: fails fast if the one-time grant was not done
+SHOW GRANTS ON DATABASE SOUTHERN_HARVEST_WEATHER;
+SELECT COUNT(*) AS shared_history_rows FROM SOUTHERN_HARVEST_WEATHER.PWS_BI_SAMPLE.POINT_HISTORY_DAY;

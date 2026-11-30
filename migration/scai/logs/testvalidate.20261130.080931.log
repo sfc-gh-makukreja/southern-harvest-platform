@@ -1,0 +1,16 @@
+[11/30/2026 8:07:30 AM] Info: ========================================
+[11/30/2026 8:07:30 AM] Info: Starting Test Validate
+[11/30/2026 8:07:30 AM] Info: ========================================
+[11/30/2026 8:07:30 AM] Info: Mode: Validate
+[11/30/2026 8:07:30 AM] Info: Project Root: /workspace/southern-harvest-factory/tmp-SLS-20/code/migration/scai
+[11/30/2026 8:07:30 AM] Info: Create Schema: False
+[11/30/2026 8:07:30 AM] Info: Where Filter: id IN ('4851891f-d0a7-401b-ad2d-f26d08ff0e1f', 'c345cf1c-b73b-4faf-a50a-17b505ff3f43')
+[11/30/2026 8:07:30 AM] Info: ========================================
+[11/30/2026 8:09:31 AM] Info: ========================================
+[11/30/2026 8:09:31 AM] Info: Test Validate Completed Successfully
+[11/30/2026 8:09:31 AM] Info: Total Test Cases: 24
+[11/30/2026 8:09:31 AM] Info: Passed: 24
+[11/30/2026 8:09:31 AM] Info: Failed: 0
+[11/30/2026 8:09:31 AM] Info: Errors: 0
+[11/30/2026 8:09:31 AM] Info: Execution Time: 00:02:00
+[11/30/2026 8:09:31 AM] Info: ========================================

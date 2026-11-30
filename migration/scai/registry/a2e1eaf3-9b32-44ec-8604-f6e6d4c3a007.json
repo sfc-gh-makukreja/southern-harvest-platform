@@ -23,7 +23,9 @@
       "c345cf1c-b73b-4faf-a50a-17b505ff3f43"
     ]
   },
-  "extensions": {},
+  "extensions": {
+    "isDone": true
+  },
   "files": {
     "artifacts": {
       "path": "artifacts/tastybytesdb/tastybytes/table/inventory"
@@ -149,5 +151,5 @@
     "objectType": "table",
     "schema": "TastyBytes"
   },
-  "updatedAt": "2026-11-30T01:06:08Z"
+  "updatedAt": "2026-11-30T08:10:26Z"
 }

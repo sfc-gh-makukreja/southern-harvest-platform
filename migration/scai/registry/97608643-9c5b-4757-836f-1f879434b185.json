@@ -21,7 +21,9 @@
     "hasTransitiveMissingDependencies": false,
     "requiredBy": []
   },
-  "extensions": {},
+  "extensions": {
+    "isDone": true
+  },
   "files": {
     "artifacts": {
       "path": "artifacts/tastybytesdb/tastybytes/table/city"
@@ -160,5 +162,5 @@
     "objectType": "table",
     "schema": "TastyBytes"
   },
-  "updatedAt": "2026-11-30T01:06:08Z"
+  "updatedAt": "2026-11-30T08:10:26Z"
 }

@@ -79,8 +79,9 @@ jobs:
       - name: Check PROD schema exists
         working-directory: .
         run: |
-          snow sql -c ci -q "SELECT COUNT(*) FROM SOUTHERN_HARVEST_PROD.INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA IN ('TASTYBYTES','ETL_RESULTS') AND TABLE_TYPE = 'BASE TABLE'" --format json | tee "$RUNNER_TEMP/tables.json"
-          grep -q '11' "$RUNNER_TEMP/tables.json" || { echo "Expected 11 tables in SOUTHERN_HARVEST_PROD; run deploy-prod.yml for migration first"; exit 1; }
+          snow sql -c ci -q "SELECT COUNT(*) AS N FROM SOUTHERN_HARVEST_PROD.INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA IN ('TASTYBYTES','ETL_RESULTS') AND TABLE_TYPE = 'BASE TABLE'" --format json | tee "$RUNNER_TEMP/tables.json"
+          N=$(python3 -c "import json;print(json.load(open('$RUNNER_TEMP/tables.json'))[0]['N'])")
+          [ "$N" = "11" ] || { echo "Expected 11 tables in SOUTHERN_HARVEST_PROD, found $N; run deploy-prod.yml for migration first"; exit 1; }
 
       - name: Load data into SOUTHERN_HARVEST_PROD (full-replace)
         run: |

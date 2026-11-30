@@ -97,9 +97,6 @@ jobs:
 
       - name: Load data (full-replace)
         run: |
-          # generate-config has no -c; it takes the Snowflake connection from the
-          # project's gitignored project.local.yml, absent on a fresh runner (run 46394861243)
-          printf 'snowflake_connection: ci\nsource_connection: tastybytes\n' > .scai/config/project.local.yml
           scai data migrate generate-config \
             --database-bindings .scai/bindings/database-bindings.yaml \
             --where "source.objectType = 'table'" --sync-strategy full-replace \

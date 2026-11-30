@@ -3,8 +3,6 @@
 ## Overview
 Documentation for the Southern Harvest Group Snowflake platform: technical specifications, operational runbooks, and lessons learned.
 
-**For reusable playbooks** (patterns for the next customer engagement), see the [southern-harvest-factory](https://github.com/sfc-gh-makukreja/southern-harvest-factory/tree/main/docs/playbooks) repo.
-
 ## Documentation Structure
 
 This folder contains Southern Harvest-specific documentation:
@@ -43,7 +41,7 @@ See [lessons.md](lessons.md) for cross-ticket lessons learned.
 
 | Act | Jira | Area | Status | PR | Documentation |
 |-----|------|------|--------|----|--------------| 
-| Act 1: Platform Foundation | SLS-19 | platform | Done | #1 | [Spec](specs/SLS-19-spec.md), [Runbook](runbooks/platform.md), [Playbook](https://github.com/sfc-gh-makukreja/southern-harvest-factory/blob/main/docs/playbooks/act-1.md) |
-| Act 2: Azure Data Migration | SLS-20 | migration | Done | #6, #13-22 | [Spec](specs/SLS-20-spec.md), [Runbook](runbooks/migration.md), [Playbook](https://github.com/sfc-gh-makukreja/southern-harvest-factory/blob/main/docs/playbooks/act-2.md) |
-| Act 3: Marketplace Weather Data | SLS-18 | weather | Done | #9 | [Spec](specs/SLS-18-spec.md), [Playbook](https://github.com/sfc-gh-makukreja/southern-harvest-factory/blob/main/docs/playbooks/act-3.md) |
+| Act 1: Platform Foundation | SLS-19 | platform | Done | #1 | [Spec](specs/SLS-19-spec.md), [Runbook](runbooks/platform.md) |
+| Act 2: Azure Data Migration | SLS-20 | migration | Done | #6, #13-22 | [Spec](specs/SLS-20-spec.md), [Runbook](runbooks/migration.md) |
+| Act 3: Marketplace Weather Data | SLS-18 | weather | Done | #9 | [Spec](specs/SLS-18-spec.md) |
 | Act 4: Cortex Agent | SLS-17 | agent | Not started | - | - |

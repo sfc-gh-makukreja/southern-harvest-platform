@@ -17,7 +17,6 @@ Each folder has `dev/`, `test/` and `prod/`.
 
 - **Specs** - [docs/specs/](docs/specs/) - Technical blueprints written before implementation
 - **Runbooks** - [docs/runbooks/](docs/runbooks/) - Post-deployment guides for this customer
-- **Playbooks** - [southern-harvest-factory](https://github.com/sfc-gh-makukreja/southern-harvest-factory) - Reusable crew patterns (moved to factory repo)
 
 ## Promotion
 

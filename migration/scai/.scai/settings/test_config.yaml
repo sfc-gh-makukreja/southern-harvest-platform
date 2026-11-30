@@ -2,7 +2,7 @@ source_platform: SqlServer
 target_platform: snowflake
 output_directory_path: ./.scai/test/reports
 validation_database: SOUTHERN_HARVEST_DEV
-testing_results_database: SNOWCONVERT_AI
+testing_results_database: SOUTHERN_HARVEST_SCAI
 validation_configuration:
   schema_validation: false
   metrics_validation: true

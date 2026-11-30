@@ -2,7 +2,7 @@ assessment_conversion_issues: yes
 assessment_mode: full
 assessment_name: SLS-20 TastyBytesDB
 assessment_options: none
-committed_setup_tasks: registerCode,convertCode,runAssessment,configureSandboxProfile
+committed_setup_tasks: registerCode,convertCode,runAssessment,configureSandboxProfile,configureTesting
 continue_to_migration: 'true'
 cortex_safe_tools_acknowledged: 'true'
 dashboard_port: 7878
@@ -12,8 +12,10 @@ git_main_branch: sfc-gh-makukreja/SLS-20-azure-migration
 git_remote_name: origin
 git_remote_url: https://github.com/sfc-gh-makukreja/southern-harvest-platform.git
 git_use_enclosing_repo: true
+metadata_database: SOUTHERN_HARVEST_SCAI
 project_dir_confirmed: 'true'
 run_mode: manual
 run_mode_confirmed: 'true'
 sandbox_profile: sandbox
+testing_data_source: source_database
 wave: '1'

@@ -67,13 +67,12 @@ jobs:
             --private-key-file "$KEY_FILE" --role "$SNOWFLAKE_ROLE" \
             --warehouse "$SNOWFLAKE_WAREHOUSE" --database "$SNOWFLAKE_DATABASE" \
             --default --no-interactive
-          # scai commands without -c (generate-config) read default_connection_name
-          # from config.toml; make sure it is set wherever snow/scai look (run 46392884412)
-          for d in "$HOME/.snowflake" "$HOME/.config/snowflake"; do
-            mkdir -p "$d"; touch "$d/config.toml"
-            grep -q '^default_connection_name' "$d/config.toml" || sed -i '1i default_connection_name = "ci"' "$d/config.toml"
-            [ -s "$d/config.toml" ] || echo 'default_connection_name = "ci"' > "$d/config.toml"
-          done
+          # snow writes the connection to ~/.config/snowflake/config.toml; scai's
+          # generate-config has no -c and needs default_connection_name in that same
+          # file. A second config.toml in ~/.snowflake hides the connection (run 46394508213).
+          CFG="$HOME/.config/snowflake/config.toml"
+          test -f "$CFG"
+          grep -q '^default_connection_name' "$CFG" || sed -i '1i default_connection_name = "ci"' "$CFG"
           scai connection add-sql-server --source-connection tastybytes \
             --server-url "$AZURE_SQL_SERVER_NAME" --port "$AZURE_SQL_SERVER_PORT" \
             --database TastyBytesDB --auth standard \

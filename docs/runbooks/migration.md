@@ -122,15 +122,17 @@ To reload data (after bad data load or to refresh from source):
 
 ## GitHub Actions Workflows
 
-### Schema Deployment: `deploy-{dev,test,prod}.yml`
-- **Trigger:** Push to main (dev/test) or manual dispatch (prod)
+### Schema Deployment: `deploy-prod.yml`
+- **Trigger:** Push to main, or manual dispatch with an area choice
 - **Connection:** Uses Snowflake CLI with connection secrets
-- **Role:** SYSADMIN (for PROD)
-- **Files run:** 01_schemas.sql → 02_tables.sql → 03_code.sql (numbered order)
-- **Result:** Schema and empty tables created
+- **Role:** SYSADMIN on COMPUTE_WH
+- **Files run:** `migration/prod/*.sql` in numbered order (01_schemas.sql → 02_tables.sql → 03_code.sql)
+- **Result:** Schema and empty tables created in SOUTHERN_HARVEST_PROD
+- **DEV/TEST:** There is no deploy workflow; the crew applies `migration/{dev,test}/*.sql` as SOUTHERN_HARVEST_CREW
 
 ### Data Load: `migrate-azure-{dev,prod}.yml`
-- **Trigger:** Manual only (requires typing environment name)
+- **Trigger:** Manual only. PROD requires typing `PROD` in the `confirm` input; DEV has an optional `reconvert` input
+- **Role:** DEV runs as SOUTHERN_HARVEST_CREW on SOUTHERN_HARVEST_DEV_WH; PROD runs as SYSADMIN on COMPUTE_WH
 - **Tools:** scai CLI, Snowflake CLI
 - **Key steps:**
   1. Install scai from official source
@@ -152,19 +154,20 @@ To reload data (after bad data load or to refresh from source):
 - **Metadata database:** Must exist before first `scai data migrate start` - create it and run `scai data migrate-schema` first
 
 ### Workflow Configuration
-- **Database bindings:** Map source catalog tokens (`${tastybytesdb}`) to Snowflake databases in generate-config
-- **project.local.yml:** Needed for generate-config to find connection names, but never committed to git
+- **Database bindings:** Map the `tastybytesdb` token (`${tastybytesdb}` on the source, `<%tastybytesdb%>` on Snowflake) to a target database in generate-config
+- **No `-c` on generate-config:** It uses the default connection, which is why SNOWFLAKE_HOME and `default_connection_name` matter. A `project.local.yml` workaround (PR #20) was removed in PR #22; it isn't needed
 - **Sync strategy:** Full-replace prevents row duplication on reruns
 - **Direct mode:** SQL Server sources use in-process direct mode (no orchestrator needed)
 
 ### Azure SQL Source
-- **Firewall rules:** GitHub Actions runner IPs must be allowed in Azure SQL firewall
+- **Firewall rules:** GitHub-hosted runners reached the Azure SQL server in run 46396307613. If the firewall changes, the connection test step fails before PROD is touched
+- **Cold start:** The first login can time out ("post-login phase") while the Azure database wakes up; re-running the workflow passes (DEV run 46510304422)
 - **Connection secrets:** Stored in GitHub repo secrets, not hardcoded
 - **Connection test:** Workflow tests connection before data load to fail fast
 
 ### PROD Deployment
 - **Two-step process:** Schema deployment happens on PR merge, data load happens separately via manual workflow
-- **Role:** Both workflows run as SYSADMIN to match PROD object ownership
+- **Role:** Both PROD workflows (`deploy-prod.yml`, `migrate-azure-prod.yml`) run as SYSADMIN to match PROD object ownership
 - **Confirmation required:** Manual workflow requires typing "PROD" to prevent accidental runs
 - **Field Engineer sign-off:** Required before marking migration complete in Jira
 

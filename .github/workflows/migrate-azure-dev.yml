@@ -42,8 +42,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y unixodbc libodbc2 libltdl7 libicu-dev
           pip install snowflake-cli
-          curl -fsSL https://sfc-repo.snowflakecomputing.com/snowconvert/install.sh | bash
+          curl -fsSL https://snowconvert.snowflake.com/storage/linux/prod/cli/install.sh | bash
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/scai" --version
 
       - name: Configure Snowflake and Azure SQL connections
         env:

@@ -49,15 +49,15 @@ Each environment database contains three migration schemas:
 ## Promotion Path
 
 ### Schema Promotion
-1. **DEV:** Merge PR → `deploy-dev.yml` runs automatically → deploys `migration/dev/01_schemas.sql`, `02_tables.sql`, `03_code.sql`
-2. **TEST:** Same PR merge triggers `deploy-test.yml` → deploys `migration/test/*.sql`
-3. **PROD:** Same PR merge triggers `deploy-prod.yml` (runs as SYSADMIN) → deploys `migration/prod/*.sql`
+1. **DEV:** No workflow. Deployed by the crew as SOUTHERN_HARVEST_CREW, via the migration plugin (`scai code deploy`) or by running `migration/dev/01_schemas.sql`, `02_tables.sql`, `03_code.sql` in order
+2. **TEST:** No workflow. The crew runs `migration/test/*.sql` in order as SOUTHERN_HARVEST_CREW
+3. **PROD:** Merging to main triggers `deploy-prod.yml` (runs as SYSADMIN) → deploys `migration/prod/*.sql`
 
 Schema deployment creates tables with 0 rows - data loads separately.
 
 ### Data Promotion
 1. **DEV:** Manual trigger of `migrate-azure-dev.yml` → scai loads data from Azure SQL → validates row counts
-2. **TEST:** Typically loaded locally via scai CLI (not automated in Act 2)
+2. **TEST:** Loaded by the crew with `scai data migrate start --direct` against SOUTHERN_HARVEST_TEST (no workflow in Act 2)
 3. **PROD:** Manual trigger of `migrate-azure-prod.yml` → requires typing "PROD" to confirm → scai loads data → validates row counts → Field Engineer verifies
 
 ## Verification Checks

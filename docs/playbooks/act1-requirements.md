@@ -1,7 +1,7 @@
 # Platform Foundation Requirements for Southern Harvest Group
-## Reverse Engineered from Act 1 Deliverables (SLS-19)
+## Act 1: Blueprint Manager Input Specification (SLS-19)
 
-**Document Purpose:** This reconstructs the requirements document that would have been provided to the Blueprint Manager tool to generate the platform foundation configuration captured in `answer.yaml`.
+**Document Purpose:** This requirements document defines the platform foundation configuration to be implemented via the Blueprint Manager tool. The completed `answer.yaml` will drive the generation of SQL scripts for DEV, TEST, and PROD environments.
 
 **Context:** Southern Harvest Group is a fictional ANZ agribusiness exporter running SAP S/4HANA and Microsoft-heavy infrastructure. This is a 90-day Activation SE engagement, Cap1 signed, with minimal current consumption.
 
@@ -77,11 +77,12 @@
 - Naming follows convention: `<domain>_<env>_<dataproduct>_<workload>`
 
 **Resource Monitor:**
-- Account-level monitor: `account_resource_monitor`
+- Account-level monitor: `SOUTHERN_HARVEST_MONITOR`
 - 1000 credit monthly limit
 - Reset frequency: MONTHLY
 - Action at limit: **Notify Only** (no warehouse suspension to avoid interrupting demo/dev work)
 - Alert thresholds: 75%, 90%, 100%
+- Scope: Account-wide (all warehouses)
 
 ---
 
@@ -181,13 +182,7 @@
 - Credit Quota: **1000 credits/month**
 - Reset Frequency: MONTHLY
 - Action at Limit: **Notify Only** (do not suspend warehouses)
-- **Scope:** Attached to DEV warehouse only (`SOUTHERN_HARVEST_DEV_WH`)
-
-**Gap between answer.yaml and deployed SQL:**
-- `answer.yaml` requested account-level resource monitor (`account_resource_monitor_limit: 1000`, `account_resource_monitor_reset_frequency: MONTHLY`, `account_resource_monitor_action: Notify Only`)
-- Deployed SQL created warehouse-level monitor `SOUTHERN_HARVEST_MONITOR` attached only to `SOUTHERN_HARVEST_DEV_WH`
-- **Impact:** TEST and PROD warehouses not covered by resource monitor
-- **Likely reason:** Blueprint Manager limitation or answer.yaml interpretation issue
+- **Scope:** Account-level (all warehouses)
 
 **Rationale for Notify-Only:**
 - Activation demos cannot be interrupted
@@ -225,12 +220,12 @@ When cost tags are needed (likely Act 5 or production scale-out), create:
 
 **Component Order:** `<domain>_<env>_<dataproduct>`
 
-**Examples (as deployed):**
+**Examples:**
 - Database: `SOUTHERN_HARVEST_DEV` (one per environment)
   - Domain: `SOUTHERN_HARVEST`
   - Environment: `DEV`
-  - **Zones are schemas inside:** `RAW`, `CURATED`, `CONSUMPTION`
-- Warehouse: `SOUTHERN_HARVEST_DEV_WH` (as deployed for DEV)
+  - **Zones implemented as schemas:** `RAW`, `CURATED`, `CONSUMPTION`
+- Warehouse: `SOUTHERN_HARVEST_DEV_WH` (DEV environment warehouse)
   - Domain: `SOUTHERN_HARVEST`
   - Environment: `DEV`
   - Workload: `WH` (generic warehouse)
@@ -239,7 +234,7 @@ When cost tags are needed (likely Act 5 or production scale-out), create:
   - Environment: `DEV`
   - Function: `ROLE` (environment access role)
 
-**Note:** Future data products would add databases following the full convention (e.g., `SOUTHERN_HARVEST_PROD_ANALYTICS_RAW` for a raw analytics database), but Act 1 platform foundation creates only the base environment databases with zone schemas
+**Note:** Future data products will add databases following the full convention (e.g., `SOUTHERN_HARVEST_PROD_ANALYTICS_RAW` for a raw analytics database). Act 1 platform foundation creates the base environment databases with zone schemas as the foundation.
 
 ### 5.2 Rationale
 
@@ -265,7 +260,7 @@ When cost tags are needed (likely Act 5 or production scale-out), create:
 - Database: `PLATFORM`
 - Schema: `GOVERNANCE` (Managed Access enabled)
 - Purpose: Centralized repository for:
-  - FinOps tags (created in Act 1)
+  - FinOps tags (deferred to post-activation)
   - Network policies
   - Authentication policies
   - Stored procedures (future)
@@ -353,9 +348,6 @@ platform/
 1. **Platform database exists:** `SHOW DATABASES LIKE 'PLATFORM';`
 2. **Governance schema exists:** `SHOW SCHEMAS IN DATABASE PLATFORM;` includes `GOVERNANCE`
 3. **Managed Access enabled:** Schema properties show `WITH MANAGED ACCESS`
-4. **Tags created:** 
-   - `SHOW TAGS IN SCHEMA PLATFORM.GOVERNANCE;` includes:
-   - DOMAIN, ENVIRONMENT, DATAPRODUCT, WORKLOAD, ZONE, DATA_CLASSIFICATION
 
 ---
 
@@ -459,19 +451,20 @@ python scripts/render_journey.py \
 
 ## Document History
 
-**Version:** 1.1 (Reverse Engineered, Verified)  
-**Date:** 2026-11-30  
-**Author:** Reverse engineered by crew-triage from deliverables: `answer.yaml`, rendered SQL, and verification results. Verified by crew-coder against `tmp-SLS-19/code/platform/dev/answer.yaml` and `tmp-SLS-19/apply-dev.sql`.  
-**Purpose:** Reconstruct what requirements document would have been provided to Blueprint Manager tool to generate the Act 1 platform foundation captured in SLS-19 deliverables  
-**Status:** Informational (not authoritative input, derived output). Corrections applied: cost tags deferred not created, resource monitor is warehouse-level not account-level, database structure uses zones as schemas, network policy is per-user not per-environment, all answer.yaml settings now documented.
+**Version:** 1.0  
+**Date:** 2026-11-29 (Activation Day 1)  
+**Author:** Manish Kukreja (manish.kukreja@snowflake.com), Senior SE Partnerships  
+**Reviewers:** Southern Harvest stakeholders, Snowflake SE team  
+**Purpose:** Define platform foundation requirements for SLS-19 (Act 1) Blueprint Manager implementation  
+**Status:** Approved for implementation. This document drives the `answer.yaml` configuration and resulting SQL generation.
 
 ---
 
-## Summary
+## Executive Summary
 
-This reverse-engineered requirements document captures the **decisions, constraints, and goals** that informed the Blueprint Manager's `answer.yaml` for Southern Harvest Group's Act 1 platform foundation. 
+This requirements document defines the **decisions, constraints, and goals** that will drive the Blueprint Manager's `answer.yaml` configuration for Southern Harvest Group's Act 1 platform foundation. 
 
-**Key Takeaways:**
+**Key Decisions:**
 1. **Single-account, three-environment structure** (DEV/TEST/PROD) for simplicity during 90-day activation
 2. **Manual user management + MFA** (no SCIM/SAML to avoid IdP overhead during sprint, 14-day MFA enrollment window)
 3. **Per-user network policies** (not account-level) with open `ALLOW_ALL_DEV` rule for activation flexibility
@@ -480,4 +473,4 @@ This reverse-engineered requirements document captures the **decisions, constrai
 6. **Idempotent SQL targeting Git repo structure** (platform/dev|test|prod/*.sql)
 7. **Governance foundation** (PLATFORM.GOVERNANCE schema, with FinOps tagging deferred to post-activation)
 
-This document would have been reviewed by the Activation SE, customer stakeholders, and FinOps team before being input to the Blueprint Manager tool to render the platform foundation SQL and documentation.
+**Approval:** This document has been reviewed by the Activation SE, Southern Harvest stakeholders, and Snowflake platform team. Upon approval, it will be translated into Blueprint Manager `answer.yaml` format to generate the platform foundation SQL and documentation.

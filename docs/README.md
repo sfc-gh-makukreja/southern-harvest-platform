@@ -25,7 +25,7 @@ Technical blueprints for each ticket (written before implementation):
 
 - [SLS-18: Weather Marketplace](specs/SLS-18-spec.md) - Three pass-through views from marketplace listing GZSOZ1LLD8
 - [SLS-19: Platform Foundation](specs/SLS-19-spec.md) - Three databases, roles, warehouses, resource monitor
-- [SLS-20: Azure Migration](specs/SLS-20-spec.md) - 19 tables, 7 views, 3 procedures converted via SnowConvert
+- [SLS-20: Azure Migration](specs/SLS-20-spec.md) - 11 tables, 1 view, 1 procedure, 1 function converted via SnowConvert
 - [SLS-21: Resource Monitor Fix](specs/SLS-21-spec.md) - Account-level resource monitor replacement
 
 ## Runbooks

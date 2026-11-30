@@ -93,8 +93,11 @@ jobs:
       - name: Load data into SOUTHERN_HARVEST_PROD (full-replace)
         run: |
           printf 'source:\n  tastybytesdb: TastyBytesDB\nsnow:\n  tastybytesdb: SOUTHERN_HARVEST_PROD\n' > "$RUNNER_TEMP/prod-bindings.yaml"
-          scai data migrate generate-config \
-            --database-bindings "$RUNNER_TEMP/prod-bindings.yaml" \
+          # generate-config has no -c flag; without a profile it fails SFA0004
+          # "A Snowflake account is required" (run 46392884412)
+          scai profile create ci-prod --snowflake-connection ci \
+            --source-connection tastybytes --database-bindings "$RUNNER_TEMP/prod-bindings.yaml"
+          scai data migrate generate-config --profile ci-prod \
             --where "source.objectType = 'table'" --sync-strategy full-replace \
             --extraction-strategy regular --output "$RUNNER_TEMP/dm-prod.yaml" --yes
           if grep -q 'SOUTHERN_HARVEST_DEV\|SOUTHERN_HARVEST_TEST' "$RUNNER_TEMP/dm-prod.yaml"; then

@@ -25,6 +25,9 @@ jobs:
       # scai's run metadata for PROD loads, kept apart from the crew-owned DEV/TEST store
       CUSTOM_SNOWCONVERT_DATABASE: SOUTHERN_HARVEST_SCAI_PROD
       SCAI_ACCEPT_TERMS: "true"
+      # one home for snow and scai: scai logs to ~/.snowflake and then reads config
+      # only there, while snow wrote to ~/.config/snowflake (run 46395722357)
+      SNOWFLAKE_HOME: /home/runner/.snowflake
     defaults:
       run:
         working-directory: migration/scai
@@ -62,6 +65,7 @@ jobs:
           KEY_FILE="$RUNNER_TEMP/sf_key.p8"
           echo "$SNOWFLAKE_PRIVATE_KEY" > "$KEY_FILE"
           chmod 600 "$KEY_FILE"
+          mkdir -p "$SNOWFLAKE_HOME"
           snow connection add --connection-name ci --account "$SNOWFLAKE_ACCOUNT" \
             --user "$SNOWFLAKE_USER" --authenticator SNOWFLAKE_JWT \
             --private-key-file "$KEY_FILE" --role "$SNOWFLAKE_ROLE" \
@@ -70,7 +74,7 @@ jobs:
           # snow writes the connection to ~/.config/snowflake/config.toml; scai's
           # generate-config has no -c and needs default_connection_name in that same
           # file. A second config.toml in ~/.snowflake hides the connection (run 46394508213).
-          CFG="$HOME/.config/snowflake/config.toml"
+          CFG="$SNOWFLAKE_HOME/config.toml"
           test -f "$CFG"
           grep -q '^default_connection_name' "$CFG" || sed -i '1i default_connection_name = "ci"' "$CFG"
           scai connection add-sql-server --source-connection tastybytes \
@@ -119,3 +123,11 @@ jobs:
           if grep -q '"FAIL"' "$RUNNER_TEMP/counts.json"; then
             echo "Row count mismatch"; exit 1
           fi
+
+      - name: Upload scai logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scai-logs
+          path: /home/runner/.snowflake/scai/logs
+          if-no-files-found: ignore

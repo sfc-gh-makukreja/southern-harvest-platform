@@ -2,7 +2,7 @@ assessment_conversion_issues: yes
 assessment_mode: full
 assessment_name: SLS-20 TastyBytesDB
 assessment_options: none
-committed_setup_tasks: registerCode,convertCode,runAssessment
+committed_setup_tasks: registerCode,convertCode,runAssessment,configureSandboxProfile
 continue_to_migration: 'true'
 cortex_safe_tools_acknowledged: 'true'
 dashboard_port: 7878
@@ -13,4 +13,7 @@ git_remote_name: origin
 git_remote_url: https://github.com/sfc-gh-makukreja/southern-harvest-platform.git
 git_use_enclosing_repo: true
 project_dir_confirmed: 'true'
+run_mode: manual
+run_mode_confirmed: 'true'
+sandbox_profile: sandbox
 wave: '1'

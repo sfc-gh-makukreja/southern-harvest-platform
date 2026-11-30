@@ -31,7 +31,7 @@ How each area is built, promoted, and rolled back:
 
 - [Platform](runbooks/platform.md) - Databases, roles, warehouses, resource monitors (foundation)
 - [Migration](runbooks/migration.md) - Azure SQL to Snowflake data migration with scai CLI
-- [Weather](runbooks/weather.md) - Marketplace weather data (not yet documented)
+- [Marketplace](runbooks/marketplace.md) - Weather data from Snowflake Marketplace
 - Agent (not yet documented)
 
 ## Lessons

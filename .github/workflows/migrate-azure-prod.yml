@@ -83,6 +83,13 @@ jobs:
           N=$(python3 -c "import json;print(json.load(open('$RUNNER_TEMP/tables.json'))[0]['N'])")
           [ "$N" = "11" ] || { echo "Expected 11 tables in SOUTHERN_HARVEST_PROD, found $N; run deploy-prod.yml for migration first"; exit 1; }
 
+      # scai needs its metadata schema deployed before migrate start; otherwise it
+      # waits on "orchestrator schema migrations" and times out (run 46391001635)
+      - name: Prepare scai metadata database
+        run: |
+          snow sql -c ci -q "CREATE DATABASE IF NOT EXISTS SOUTHERN_HARVEST_SCAI_PROD"
+          scai data migrate-schema -c ci
+
       - name: Load data into SOUTHERN_HARVEST_PROD (full-replace)
         run: |
           printf 'source:\n  tastybytesdb: TastyBytesDB\nsnow:\n  tastybytesdb: SOUTHERN_HARVEST_PROD\n' > "$RUNNER_TEMP/prod-bindings.yaml"

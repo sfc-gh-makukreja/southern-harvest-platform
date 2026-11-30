@@ -1,6 +1,6 @@
 # Southern Harvest platform
 
-Mono repo for Southern Harvest Group (fictional ANZ agribusiness exporter), worked by the 12-persona SnowBots crew in `southern-harvest-factory`.
+Customer-specific implementation for Southern Harvest Group (fictional ANZ agribusiness exporter), worked by the 12-persona SnowBots crew.
 
 ## Layout
 
@@ -15,8 +15,9 @@ Each folder has `dev/`, `test/` and `prod/`.
 
 ## Documentation
 
-- [Act 1 Requirements](docs/playbooks/act1-requirements.md) - Platform foundation specification
-- [Documentation Index](docs/README.md) - Full playbooks, runbooks, and lessons
+- **Specs** - [docs/specs/](docs/specs/) - Technical blueprints written before implementation
+- **Runbooks** - [docs/runbooks/](docs/runbooks/) - Post-deployment guides for this customer
+- **Playbooks** - [southern-harvest-factory](https://github.com/sfc-gh-makukreja/southern-harvest-factory) - Reusable crew patterns (moved to factory repo)
 
 ## Promotion
 

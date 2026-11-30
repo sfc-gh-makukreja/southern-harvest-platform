@@ -99,6 +99,9 @@ jobs:
       - name: Load data into SOUTHERN_HARVEST_PROD (full-replace)
         run: |
           printf 'source:\n  tastybytesdb: TastyBytesDB\nsnow:\n  tastybytesdb: SOUTHERN_HARVEST_PROD\n' > "$RUNNER_TEMP/prod-bindings.yaml"
+          # generate-config has no -c; it takes the Snowflake connection from the
+          # project's gitignored project.local.yml, absent on a fresh runner (run 46394861243)
+          printf 'snowflake_connection: ci\nsource_connection: tastybytes\n' > .scai/config/project.local.yml
           scai data migrate generate-config \
             --database-bindings "$RUNNER_TEMP/prod-bindings.yaml" \
             --where "source.objectType = 'table'" --sync-strategy full-replace \

@@ -4,7 +4,7 @@
 ✅ **COMPLETED** (Merged 2026-11-30)
 
 ## Overview
-Migrated TastyBytesDB schema (19 tables, 7 views, 3 procedures) from Azure SQL to Snowflake using SnowConvert AI for SQL conversion and GitHub Actions for orchestrated data loading across DEV and PROD environments.
+Migrated TastyBytesDB schema (11 tables, 1 view, 1 procedure, 1 function) from Azure SQL to Snowflake using SnowConvert AI for SQL conversion and GitHub Actions for orchestrated data loading across DEV and PROD environments.
 
 ## Requirements
 - Convert Azure SQL DDL to Snowflake SQL using SnowConvert
@@ -21,8 +21,8 @@ Migrated TastyBytesDB schema (19 tables, 7 views, 3 procedures) from Azure SQL t
 migration/
 ├── dev/
 │   ├── 01_schemas.sql           # TastyBytes, etl_results schemas
-│   ├── 02_tables.sql            # 19 converted tables
-│   ├── 03_code.sql              # 7 views, 3 procedures
+│   ├── 02_tables.sql            # 11 converted tables
+│   ├── 03_code.sql              # 1 view, 1 procedure, 1 function
 │   └── 04_validate_row_counts.sql
 ├── test/
 │   ├── 01_schemas.sql
@@ -52,47 +52,38 @@ migration/
 ### Database Objects Created
 
 #### Schemas (per environment)
-- `TastyBytes` - primary application schema (19 tables, 7 views, 3 procedures)
-- `etl_results` - ETL metadata/logging schema
+- `TastyBytes` - primary application schema (10 tables, 1 view, 1 procedure, 1 function)
+- `etl_results` - ETL metadata/logging schema (1 table)
 
-#### Tables (19 total)
+#### Tables (11 total)
 Converted from Azure SQL with IDENTITY columns → Snowflake IDENTITY ORDER:
 
-1. **Core Dimension Tables:**
-   - `Country` (CountryID, CountryName, CountryCode, CurrencyCode, TaxRate, ...)
-   - `City` (CityID, CityName, CountryID, StateProvince, Latitude, Longitude, ...)
-   - `Customer` (CustomerID, CustomerGUID, FirstName, LastName, Email, PhoneNumber, ...)
-   - `Truck` (TruckID, TruckNumber, TruckType, PrimaryDriverID, ...)
-   - `Driver` (DriverID, FirstName, LastName, LicenseNumber, ...)
-   - `Franchise` (FranchiseID, FranchiseName, CityID, OwnerName, ...)
-   - `Location` (LocationID, LocationName, CityID, LocationType, ...)
-   - `Menu` (MenuID, MenuName, TruckTypeID, Season, ...)
-   - `MenuItem` (MenuItemID, MenuID, MenuItemName, Category, BasePrice, ...)
+**TastyBytes Schema (10 tables):**
+   - `Country` (CountryID, CountryName, CountryCode, CurrencyCode, TaxRate, DisplayName, IsActive, CreatedAt, ModifiedAt)
+   - `City` (CityID, CityName, CountryID, StateProvince, Latitude, Longitude, PopulationSize, CreatedAt)
+   - `Customer` (CustomerID, CustomerGUID, FirstName, LastName, Email, PhoneNumber, PreferredCityID, LoyaltyPoints, MemberSince, IsActive, CreatedAt, ModifiedAt)
+   - `FoodTruck` (TruckID, TruckGUID, TruckName, LicensePlate, CityID, TruckConfig, YearPurchased, MaxCapacity, IsOperational, CreatedAt, ModifiedAt)
+   - `Menu` (MenuID, MenuName, TruckID, CuisineType, MenuDescription, BasePriceTier, IsSeasonalMenu, EffectiveFrom, EffectiveTo, CreatedAt)
+   - `MenuItem` (MenuItemID, MenuID, ItemName, ItemDescription, BasePrice, CalorieCount, IsVegetarian, IsGlutenFree, IsSpicy, PriceWithTax, RowVer, CreatedAt)
+   - `EmployeeShift` (ShiftID, EmployeeName, TruckID, ShiftDate, StartTime, EndTime, HoursWorked, Role, HourlyRate, CreatedAt)
+   - `Inventory` (InventoryID, TruckID, IngredientName, QuantityOnHand, UnitOfMeasure, ReorderLevel, SupplierNotes)
+   - `OrderHeader` (OrderID, CustomerID, TruckID, OrderDate, CompletedAt, OrderStatus, TotalAmount, TipAmount, PaymentMethod, OrderNotes, CreatedAt, ModifiedAt)
+   - `OrderDetail` (OrderID, LineNumber, MenuItemID, Quantity, UnitPrice, Discount, LineTotal, SpecialRequests)
 
-2. **Fact Tables:**
-   - `Order` (OrderID, CustomerID, TruckID, LocationID, OrderDate, TotalAmount, ...)
-   - `OrderItem` (OrderItemID, OrderID, MenuItemID, Quantity, Price, ...)
-   - `Review` (ReviewID, OrderID, CustomerID, Rating, ReviewText, ...)
-   - `Inventory` (InventoryID, TruckID, MenuItemID, StockLevel, ...)
+**etl_results Schema (1 table):**
+   - `etl_logs` (LogID, name, execution_date)
 
-3. **ETL/Metadata Tables:**
-   - `etl_results.LoadStats` (LoadID, TableName, RowsLoaded, LoadDate, ...)
-   - `etl_results.ErrorLog` (ErrorID, ErrorMessage, ErrorDate, ...)
-   - And 4 more dimension/fact tables
+#### Views (1 total)
+Converted from Azure SQL:
+- `TastyBytes.vw_TopSellingItems` - Analyzes top-selling menu items ranked by both quantity sold and revenue, using QUALIFY and ROW_NUMBER() to identify the top 1% of items in each category from completed orders
 
-#### Views (7 total)
-Converted from Azure SQL, examples:
-- `vw_CustomerOrders` - customer order history with aggregations
-- `vw_TruckRevenue` - truck-level revenue rollups
-- `vw_MenuItemSales` - menu item sales analytics
-- `vw_LocationActivity` - location-based activity metrics
-- And 3 more analytical views
-
-#### Procedures (3 total)
+#### Procedures (1 total)
 Converted from T-SQL to Snowflake SQL:
-- `usp_UpdateInventory` - inventory management procedure
-- `usp_ProcessDailyOrders` - order processing batch procedure
-- `usp_GenerateReports` - reporting procedure
+- `TastyBytes.sp_UpdateInventory` - Inventory management procedure that updates QuantityOnHand for a specific truck, either by setting it to a fixed value (OVERRIDE=1) or incrementing it (OVERRIDE=0)
+
+#### Functions (1 total)
+Converted from T-SQL to Snowflake SQL:
+- `TastyBytes.fn_FormatCustomerName` - Formats customer name as "LASTNAME, FirstName" given a CustomerID parameter
 
 ### Conversion Process
 
@@ -153,19 +144,25 @@ USE WAREHOUSE SOUTHERN_HARVEST_DEV_WH;
 SHOW SCHEMAS LIKE '%Tasty%';
 -- Expected: TastyBytes, etl_results
 
--- Verify table count
+-- Verify TastyBytes schema objects
 SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES 
 WHERE TABLE_SCHEMA = 'TASTYBYTES' AND TABLE_TYPE = 'BASE TABLE';
--- Expected: 19
+-- Expected: 10 tables
 
--- Verify views
 SELECT COUNT(*) FROM INFORMATION_SCHEMA.VIEWS 
 WHERE TABLE_SCHEMA = 'TASTYBYTES';
--- Expected: 7
+-- Expected: 1 view (vw_TopSellingItems)
 
--- Verify procedures
 SHOW PROCEDURES IN SCHEMA TASTYBYTES;
--- Expected: 3 procedures (usp_UpdateInventory, usp_ProcessDailyOrders, usp_GenerateReports)
+-- Expected: 1 procedure (sp_UpdateInventory)
+
+SHOW FUNCTIONS IN SCHEMA TASTYBYTES;
+-- Expected: 1 function (fn_FormatCustomerName)
+
+-- Verify etl_results schema objects
+SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES 
+WHERE TABLE_SCHEMA = 'ETL_RESULTS' AND TABLE_TYPE = 'BASE TABLE';
+-- Expected: 1 table (etl_logs)
 
 -- Validate row counts (from 04_validate_row_counts.sql)
 SELECT 
@@ -174,7 +171,22 @@ UNION ALL
 SELECT 'City', COUNT(*) FROM TastyBytes.City
 UNION ALL
 SELECT 'Customer', COUNT(*) FROM TastyBytes.Customer
--- ... (all 19 tables)
+UNION ALL
+SELECT 'FoodTruck', COUNT(*) FROM TastyBytes.FoodTruck
+UNION ALL
+SELECT 'Menu', COUNT(*) FROM TastyBytes.Menu
+UNION ALL
+SELECT 'MenuItem', COUNT(*) FROM TastyBytes.MenuItem
+UNION ALL
+SELECT 'EmployeeShift', COUNT(*) FROM TastyBytes.EmployeeShift
+UNION ALL
+SELECT 'Inventory', COUNT(*) FROM TastyBytes.Inventory
+UNION ALL
+SELECT 'OrderHeader', COUNT(*) FROM TastyBytes.OrderHeader
+UNION ALL
+SELECT 'OrderDetail', COUNT(*) FROM TastyBytes.OrderDetail
+UNION ALL
+SELECT 'etl_logs', COUNT(*) FROM etl_results.etl_logs;
 -- Expected: Row counts match source Azure SQL database
 ```
 
@@ -185,8 +197,7 @@ USE DATABASE SOUTHERN_HARVEST_PROD;
 
 -- Same checks as DEV
 SHOW SCHEMAS LIKE '%Tasty%';
-SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'TASTYBYTES';
--- Expected: 2 schemas, 19 tables, 7 views, 3 procedures with matching row counts
+-- Expected: 2 schemas (TastyBytes, etl_results), 11 tables (10 TastyBytes + 1 etl_results), 1 view, 1 procedure, 1 function with matching row counts
 ```
 
 **TEST Environment:**
@@ -196,8 +207,7 @@ USE DATABASE SOUTHERN_HARVEST_TEST;
 
 -- Schema and objects exist, but data loading deferred
 SHOW SCHEMAS LIKE '%Tasty%';
-SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'TASTYBYTES';
--- Expected: 2 schemas, 19 tables, 7 views, 3 procedures (data may be empty or reference DEV)
+-- Expected: 2 schemas (TastyBytes, etl_results), 11 tables (10 TastyBytes + 1 etl_results), 1 view, 1 procedure, 1 function (data may be empty or reference DEV)
 ```
 
 ## Assumptions & Decisions
@@ -230,9 +240,9 @@ SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = 'TASTYBYTES'
 **Assessment Report:** `migration/scai/.scai/reports/SnowConvert/AssessmentReport.20261129.210003.docx`
 
 **Key Metrics:**
-- Objects converted: 29 (19 tables, 7 views, 3 procedures)
-- Lines of code: ~600 (source SQL)
-- Conversion issues: ~100 (mostly warnings about collations, constraint names, timezone behavior)
+- Objects converted: 13 (11 tables, 1 view, 1 procedure, 1 function)
+- Lines of code: ~350 (source SQL)
+- Conversion issues: ~80 (mostly warnings about collations, constraint names, timezone behavior, ROWVERSION data type)
 - Effort estimate: Available in `artifacts/assessment/effort-estimates-20261129_010506.json`
 
 **Anti-Patterns Identified:** `artifacts/assessment/anti-patterns-20261129_010514.json`

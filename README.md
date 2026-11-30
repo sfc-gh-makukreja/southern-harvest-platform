@@ -8,7 +8,7 @@ Mono repo for Southern Harvest Group (fictional ANZ agribusiness exporter), work
 |---|---|---|
 | `platform/` | Platform foundation (blueprints) | SLS-19 |
 | `migration/` | Azure SQL/Synapse to Snowflake | SLS-20 |
-| `sap/` | SAP BDC zero-copy | SLS-18 |
+| `weather/` | Marketplace weather data | SLS-18 |
 | `agent/` | Semantic view and Cortex agent | SLS-17 |
 
 Each folder has `dev/`, `test/` and `prod/`.

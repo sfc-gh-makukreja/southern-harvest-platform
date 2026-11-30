@@ -13,6 +13,11 @@ Mono repo for Southern Harvest Group (fictional ANZ agribusiness exporter), work
 
 Each folder has `dev/`, `test/` and `prod/`.
 
+## Documentation
+
+- [Act 1 Requirements](docs/playbooks/act1-requirements.md) - Platform foundation specification
+- [Documentation Index](docs/README.md) - Full playbooks, runbooks, and lessons
+
 ## Promotion
 
 Branch -> PR -> Verifier checks in DEV, then TEST -> human approves merge -> Deployer applies to PROD.

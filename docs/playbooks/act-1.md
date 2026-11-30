@@ -5,7 +5,7 @@
 **Area:** `platform/`  
 **Skill:** Blueprint Manager (external tool at `/workspace/blueprint-manager`)  
 **PR:** #1 (merged 2026-11-29)  
-**Requirements:** See [act1-requirements.md](act1-requirements.md) for the reverse-engineered requirements that produced the Blueprint Manager answer.yaml
+**Requirements:** See [act1-requirements.md](act1-requirements.md) for the requirements specification that produced the Blueprint Manager answer.yaml
 
 ## What Was Asked
 Set up the foundational Snowflake platform for Southern Harvest Group: three-environment structure (DEV/TEST/PROD) with databases, roles, warehouses with auto-suspend, and cost control via resource monitors. Use Blueprint Manager to render configuration from an answer file.

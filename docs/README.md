@@ -15,7 +15,7 @@ How each area is built, promoted, and rolled back:
 The Southern Harvest story per act:
 
 - [Act 1: Platform Foundation](playbooks/act-1.md) - Three-environment setup with Blueprint Manager (SLS-19)
-  - [Act 1 Requirements](playbooks/act1-requirements.md) - Reverse-engineered requirements that produced the answer.yaml
+  - [Act 1 Requirements](playbooks/act1-requirements.md) - Requirements specification that produced the answer.yaml
 - Act 2: Azure Data Migration (not yet documented - SLS-20)
 - Act 3: SAP Zero-Copy (not yet documented - SLS-18)
 - Act 4: Cortex Agent for Cold-Chain Risk (not yet documented - SLS-17)

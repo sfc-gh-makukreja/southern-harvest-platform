@@ -24,6 +24,7 @@ jobs:
       SCAI_AUTO_UPDATE: 'false'
       # scai's run metadata for PROD loads, kept apart from the crew-owned DEV/TEST store
       CUSTOM_SNOWCONVERT_DATABASE: SOUTHERN_HARVEST_SCAI_PROD
+      SCAI_ACCEPT_TERMS: "true"
     defaults:
       run:
         working-directory: migration/scai
@@ -66,7 +67,6 @@ jobs:
             --private-key-file "$KEY_FILE" --role "$SNOWFLAKE_ROLE" \
             --warehouse "$SNOWFLAKE_WAREHOUSE" --database "$SNOWFLAKE_DATABASE" \
             --default --no-interactive
-          scai terms accept
           scai connection add-sql-server --source-connection tastybytes \
             --server-url "$AZURE_SQL_SERVER_NAME" --port "$AZURE_SQL_SERVER_PORT" \
             --database TastyBytesDB --auth standard \

@@ -21,6 +21,7 @@ This folder contains Southern Harvest-specific documentation:
 
 Technical blueprints for each ticket (written before implementation):
 
+- [SLS-17: Cortex Agent](specs/SLS-17-spec.md) - TastyBytes CFO agent, versioned publish, eval (written after implementation)
 - [SLS-18: Weather Marketplace](specs/SLS-18-spec.md) - Three pass-through views from marketplace listing GZSOZ1LLD8
 - [SLS-19: Platform Foundation](specs/SLS-19-spec.md) - Three databases, roles, warehouses, resource monitor
 - [SLS-20: Azure Migration](specs/SLS-20-spec.md) - 11 tables, 1 view, 1 procedure, 1 function converted via SnowConvert

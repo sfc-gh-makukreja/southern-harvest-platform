@@ -8,6 +8,22 @@ Run in order as the environment role (SOUTHERN_HARVEST_<ENV>_ROLE):
 2. `02_semantic_view.sql` - semantic view SOUTHERN_HARVEST_PROD.CONSUMPTION.TASTYBYTES_CFO_SV
 3. `03_agent.sql` - publishes TASTYBYTES_CFO_AGENT: commits LIVE as VERSION$N with comment git:<sha>, moves the env alias and DEFAULT to it. Run with `-D git_sha=<sha>`.
 
+4. `04_eval_dataset.sql` - eval table TASTYBYTES_CFO_EVAL (10 questions + expected answers), registered once as dataset TASTYBYTES_CFO_EVAL_DS
+5. `05_eval.sql` - uploads `eval/tastybytes_cfo_eval.resolved.yaml` and starts run `TASTYBYTES_CFO_PROD_<sha12>` against alias PROD (answer_correctness + logical_consistency). Run with `-D git_sha=<sha>`.
+
+Run all files from the repo root with `-D git_sha=<sha>`. Each publish creates a new VERSION$N commented `git:<sha>`; alias PROD and DEFAULT follow it.
+
+## Read eval scores
+
+```sql
+SELECT record_attributes:"snow.ai.observability.run.name"::string AS run_name,
+       record_attributes:"ai.observability.eval.metric_name"::string AS metric,
+       ROUND(AVG(record_attributes:"ai.observability.eval_root.score"::float), 3) AS avg_score
+FROM TABLE(SNOWFLAKE.LOCAL.GET_AI_OBSERVABILITY_EVENTS('SOUTHERN_HARVEST_PROD','CONSUMPTION','TASTYBYTES_CFO_AGENT','CORTEX AGENT'))
+WHERE record_attributes:"ai.observability.span_type"::string = 'eval_root'
+GROUP BY 1, 2 ORDER BY 1, 2;
+```
+
 ## Limits
 
 - Orders span 2024-07-10 to 2024-10-05 (25 orders). Relative periods are anchored to the latest order date.
@@ -17,6 +33,6 @@ Run in order as the environment role (SOUTHERN_HARVEST_<ENV>_ROLE):
 ## Try it
 
 ```sql
-SELECT SNOWFLAKE.CORTEX.DATA_AGENT_RUN('SOUTHERN_HARVEST_PROD.CONSUMPTION.TASTYBYTES_CFO_AGENT',
+SELECT SNOWFLAKE.CORTEX.DATA_AGENT_RUN('SOUTHERN_HARVEST_PROD.CONSUMPTION.TASTYBYTES_CFO_AGENT!PROD',
   '{"messages":[{"role":"user","content":[{"type":"text","text":"Which food trucks had the highest sales last week?"}]}]}');
 ```

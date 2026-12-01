@@ -3,12 +3,13 @@
 -- Ground truth computed from SOUTHERN_HARVEST_DEV.CONSUMPTION views on 2026-12-01.
 -- AC-track rows: ground_truth_invocations is intentionally absent.
 
-CREATE OR REPLACE TABLE SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_EVAL (
+CREATE TABLE IF NOT EXISTS SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_EVAL (
   INPUT_QUERY  VARCHAR,
   EXPECTED_OUTPUT VARIANT,
   TRACK        VARCHAR
 ) COMMENT = 'SLS-17: eval questions and expected answers for TASTYBYTES_CFO_AGENT';
 
+DELETE FROM SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_EVAL;
 INSERT INTO SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_EVAL
 SELECT column1, TO_VARIANT(OBJECT_CONSTRUCT('ground_truth_output', column2)), 'ac' FROM VALUES
 ('Which food trucks had the highest sales last week?',
@@ -32,15 +33,23 @@ SELECT column1, TO_VARIANT(OBJECT_CONSTRUCT('ground_truth_output', column2)), 'a
 ('Which export orders are at risk of missing cold-chain windows?',
  'There is no export, shipment or cold-chain data, so this cannot be answered. The agent should say the data is not available.');
 
--- Register as a Cortex Agent evaluation dataset (agent-studio dataset Step 5)
+-- Register as a Cortex Agent evaluation dataset once (agent-studio dataset Step 5); later runs refresh the table rows
 USE DATABASE SOUTHERN_HARVEST_DEV;
 USE SCHEMA CONSUMPTION;
-CALL SYSTEM$CREATE_EVALUATION_DATASET(
-    'Cortex Agent',
-    'SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_EVAL',
-    'TASTYBYTES_CFO_EVAL_DS',
-    OBJECT_CONSTRUCT('query_text', 'INPUT_QUERY', 'expected_tools', 'EXPECTED_OUTPUT')
-);
+EXECUTE IMMEDIATE $$
+BEGIN
+  SHOW DATASETS LIKE 'TASTYBYTES_CFO_EVAL_DS' IN SCHEMA SOUTHERN_HARVEST_DEV.CONSUMPTION;
+  IF ((SELECT COUNT(*) FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()))) = 0) THEN
+    CALL SYSTEM$CREATE_EVALUATION_DATASET(
+        'Cortex Agent',
+        'SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_EVAL',
+        'TASTYBYTES_CFO_EVAL_DS',
+        OBJECT_CONSTRUCT('query_text', 'INPUT_QUERY', 'expected_tools', 'EXPECTED_OUTPUT'));
+    RETURN 'dataset registered';
+  END IF;
+  RETURN 'dataset already registered';
+END;
+$$;
 
 -- Verification
 SELECT TRACK, COUNT(*) FROM SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_EVAL GROUP BY TRACK;

@@ -209,7 +209,9 @@ jobs:
           for sql_file in agent/prod/*.sql; do
             if [ -f "$sql_file" ]; then
               echo "Executing $sql_file"
+              # git_sha stamps each published agent version (COMMIT COMMENT = 'git:<sha>')
               snow sql -f "$sql_file" \
+                -D git_sha="${{ github.sha }}" \
                 -x \
                 --account "$SNOWFLAKE_ACCOUNT" \
                 --user "$SNOWFLAKE_USER" \

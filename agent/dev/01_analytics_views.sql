@@ -1,0 +1,91 @@
+-- SLS-17: CFO analytics views over TastyBytes + weather
+-- Environment: DEV
+-- Views only (no data copied). Weather uses climatology (typical weather for that
+-- day of year) because the Marketplace weather sample covers 2025-11..2026-11 and
+-- the TastyBytes orders are 2024-07..2024-10, so actual daily weather never overlaps.
+
+
+-- Truck dimension with location
+CREATE OR REPLACE VIEW SOUTHERN_HARVEST_DEV.CONSUMPTION.DIM_TRUCK
+  COMMENT = 'SLS-17: food trucks with city and country'
+AS
+SELECT
+  t.TRUCKID          AS TRUCK_ID,
+  t.TRUCKNAME        AS TRUCK_NAME,
+  t.TRUCKCONFIG      AS TRUCK_CONFIG,
+  t.ISOPERATIONAL    AS IS_OPERATIONAL,
+  c.CITYNAME         AS CITY,
+  co.COUNTRYNAME     AS COUNTRY,
+  co.CURRENCYCODE    AS CURRENCY_CODE
+FROM SOUTHERN_HARVEST_DEV.TASTYBYTES.FOODTRUCK t
+JOIN SOUTHERN_HARVEST_DEV.TASTYBYTES.CITY c     ON c.CITYID = t.CITYID
+JOIN SOUTHERN_HARVEST_DEV.TASTYBYTES.COUNTRY co ON co.COUNTRYID = c.COUNTRYID;
+
+-- Sales fact at order-line grain, with typical weather for the city and day of year
+CREATE OR REPLACE VIEW SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_ANALYTICS
+  COMMENT = 'SLS-17: order lines with truck, item, customer and typical (climatological) weather'
+AS
+SELECT
+  oh.ORDERID                         AS ORDER_ID,
+  od.LINENUMBER                      AS LINE_NUMBER,
+  oh.ORDERDATE::DATE                 AS ORDER_DATE,
+  oh.ORDERSTATUS                     AS ORDER_STATUS,
+  oh.PAYMENTMETHOD                   AS PAYMENT_METHOD,
+  oh.CUSTOMERID                      AS CUSTOMER_ID,
+  oh.TRUCKID                         AS TRUCK_ID,
+  dt.TRUCK_NAME,
+  dt.CITY,
+  dt.COUNTRY,
+  m.MENUNAME                         AS MENU_NAME,
+  m.CUISINETYPE                      AS CUISINE_TYPE,
+  mi.ITEMNAME                        AS ITEM_NAME,
+  od.QUANTITY,
+  od.UNITPRICE                       AS UNIT_PRICE,
+  od.DISCOUNT,
+  od.LINETOTAL                       AS LINE_TOTAL,
+  w.AVG_OF__DAILY_AVG_TEMPERATURE_AIR_2M_F  AS TYPICAL_AVG_TEMP_F,
+  w.AVG_OF__DAILY_MAX_TEMPERATURE_AIR_2M_F  AS TYPICAL_MAX_TEMP_F,
+  w.FRQ_OF__POS_DAILY_TOT_PRECIPITATION_IN_PCT AS TYPICAL_RAIN_CHANCE_PCT,
+  w.AVG_OF__DAILY_AVG_CLOUD_COVER_TOT_PCT   AS TYPICAL_CLOUD_COVER_PCT,
+  w.CITY_NAME IS NOT NULL                   AS HAS_WEATHER
+FROM SOUTHERN_HARVEST_DEV.TASTYBYTES.ORDERHEADER oh
+JOIN SOUTHERN_HARVEST_DEV.TASTYBYTES.ORDERDETAIL od ON od.ORDERID = oh.ORDERID
+JOIN SOUTHERN_HARVEST_DEV.CONSUMPTION.DIM_TRUCK dt  ON dt.TRUCK_ID = oh.TRUCKID
+LEFT JOIN SOUTHERN_HARVEST_DEV.TASTYBYTES.MENUITEM mi ON mi.MENUITEMID = od.MENUITEMID
+LEFT JOIN SOUTHERN_HARVEST_DEV.TASTYBYTES.MENU m      ON m.MENUID = mi.MENUID
+LEFT JOIN SOUTHERN_HARVEST_DEV.WEATHER.POINT_CLIMATOLOGY_DAY w
+  ON w.CITY_NAME = LOWER(REPLACE(dt.CITY, ' ', '_'))
+ AND w.DOY_STD   = DAYOFYEAR(oh.ORDERDATE);
+
+-- Labour cost per shift
+CREATE OR REPLACE VIEW SOUTHERN_HARVEST_DEV.CONSUMPTION.TRUCK_SHIFTS
+  COMMENT = 'SLS-17: employee shifts with labour cost'
+AS
+SELECT
+  s.SHIFTID                     AS SHIFT_ID,
+  s.TRUCKID                     AS TRUCK_ID,
+  s.SHIFTDATE                   AS SHIFT_DATE,
+  s.ROLE                        AS EMPLOYEE_ROLE,
+  s.HOURSWORKED                 AS HOURS_WORKED,
+  s.HOURLYRATE                  AS HOURLY_RATE,
+  s.HOURSWORKED * s.HOURLYRATE  AS LABOUR_COST
+FROM SOUTHERN_HARVEST_DEV.TASTYBYTES.EMPLOYEESHIFT s;
+
+-- Inventory position per truck
+CREATE OR REPLACE VIEW SOUTHERN_HARVEST_DEV.CONSUMPTION.TRUCK_INVENTORY
+  COMMENT = 'SLS-17: ingredient stock on hand vs reorder level'
+AS
+SELECT
+  i.INVENTORYID                         AS INVENTORY_ID,
+  i.TRUCKID                             AS TRUCK_ID,
+  i.INGREDIENTNAME                      AS INGREDIENT_NAME,
+  i.QUANTITYONHAND                      AS QUANTITY_ON_HAND,
+  i.UNITOFMEASURE                       AS UNIT_OF_MEASURE,
+  i.REORDERLEVEL                        AS REORDER_LEVEL,
+  i.QUANTITYONHAND <= i.REORDERLEVEL    AS BELOW_REORDER_LEVEL
+FROM SOUTHERN_HARVEST_DEV.TASTYBYTES.INVENTORY i;
+
+
+-- Verification
+SELECT COUNT(*) AS analytics_rows, COUNT_IF(HAS_WEATHER) AS rows_with_weather
+FROM SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_ANALYTICS;

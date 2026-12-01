@@ -1,1 +1,38 @@
 # agent/dev
+
+SLS-17: Cortex Agent for CFO questions over TastyBytes food truck data and typical weather.
+
+Run in order as the environment role (SOUTHERN_HARVEST_<ENV>_ROLE):
+
+1. `01_analytics_views.sql` - CONSUMPTION views: DIM_TRUCK, TASTYBYTES_ANALYTICS (order-line sales + typical weather), TRUCK_SHIFTS, TRUCK_INVENTORY
+2. `02_semantic_view.sql` - semantic view SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_SV
+3. `03_agent.sql` - publishes TASTYBYTES_CFO_AGENT: commits LIVE as VERSION$N with comment git:<sha>, moves the env alias and DEFAULT to it. Run with `-D git_sha=<sha>`.
+
+4. `04_eval_dataset.sql` - eval table TASTYBYTES_CFO_EVAL (10 questions + expected answers), registered once as dataset TASTYBYTES_CFO_EVAL_DS
+5. `05_eval.sql` - uploads `eval/tastybytes_cfo_eval.resolved.yaml` and starts run `TASTYBYTES_CFO_DEV_<sha12>` against alias DEV (answer_correctness + logical_consistency). Run with `-D git_sha=<sha>`.
+
+Run all files from the repo root with `-D git_sha=<sha>`. Each publish creates a new VERSION$N commented `git:<sha>`; alias DEV and DEFAULT follow it.
+
+## Read eval scores
+
+```sql
+SELECT record_attributes:"snow.ai.observability.run.name"::string AS run_name,
+       record_attributes:"ai.observability.eval.metric_name"::string AS metric,
+       ROUND(AVG(record_attributes:"ai.observability.eval_root.score"::float), 3) AS avg_score
+FROM TABLE(SNOWFLAKE.LOCAL.GET_AI_OBSERVABILITY_EVENTS('SOUTHERN_HARVEST_DEV','CONSUMPTION','TASTYBYTES_CFO_AGENT','CORTEX AGENT'))
+WHERE record_attributes:"ai.observability.span_type"::string = 'eval_root'
+GROUP BY 1, 2 ORDER BY 1, 2;
+```
+
+## Limits
+
+- Orders span 2024-07-10 to 2024-10-05 (25 orders). Relative periods are anchored to the latest order date.
+- Weather is climatology (typical weather for city + day of year). The Marketplace sample has no actual weather for 2024, and covers only Los Angeles, Mexico City, New York, Sao Paulo and Tokyo of the truck cities.
+- No ledger, budget, COGS, cash, AR/AP or export/cold-chain data. The original cold-chain question is out of scope until SAP data exists.
+
+## Try it
+
+```sql
+SELECT SNOWFLAKE.CORTEX.DATA_AGENT_RUN('SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_AGENT!DEV',
+  '{"messages":[{"role":"user","content":[{"type":"text","text":"Which food trucks had the highest sales last week?"}]}]}');
+```

@@ -1,0 +1,13 @@
+evaluation:
+  agent_params:
+    agent_name: SOUTHERN_HARVEST_PROD.CONSUMPTION.TASTYBYTES_CFO_AGENT
+    agent_type: CORTEX AGENT
+    agent_version: PROD
+  source_metadata:
+    type: dataset
+    dataset_name: SOUTHERN_HARVEST_PROD.CONSUMPTION.TASTYBYTES_CFO_EVAL_DS
+metrics:
+  - name: answer_correctness
+    version: auto
+  - name: logical_consistency
+    version: auto

@@ -1,0 +1,9 @@
+evaluation:
+  agent: SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_AGENT
+  agent_version: DEV
+  dataset: tastybytes_cfo_eval
+metrics:
+  - name: answer_correctness
+    version: auto
+  - name: logical_consistency
+    version: auto

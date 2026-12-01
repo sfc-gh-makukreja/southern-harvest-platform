@@ -49,6 +49,6 @@ SELECT SNOWFLAKE.CORTEX.DATA_AGENT_RUN('SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYB
 3. Select **Publish artifact**, add the `SOUTHERN_HARVEST_FINANCE_VIEWER` role (`Can view`), then **Create**.
 4. Send the link; it opens in CoWork. Attach a CoWork screenshot to the PR.
 
-Grants a person must run: `SOUTHERN_HARVEST_FINANCE_VIEWER` (create it first if it does not exist; it is not created by this repo) needs `USAGE` on `SOUTHERN_HARVEST_TEST` and `SOUTHERN_HARVEST_TEST.CONSUMPTION`, a warehouse `USAGE`, and `SELECT` on `SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_DASHBOARD_SV` and `DASHBOARD_FACT` (and the underlying views/tables); the sharer needs `MANAGE ACCESS ON DASHBOARD ARTIFACTS`.
+Grants a person must run: `SOUTHERN_HARVEST_FINANCE_VIEWER` is created by `platform/test/02_roles.sql` with `USAGE` on the database, CONSUMPTION and `SOUTHERN_HARVEST_TEST_WH` (`platform/test/03_warehouse.sql`); `09_viewer_grants.sql` adds the `SELECT` grants. A person must grant the role to users. It needs `USAGE` on `SOUTHERN_HARVEST_TEST` and `SOUTHERN_HARVEST_TEST.CONSUMPTION`, a warehouse `USAGE`, and `SELECT` on `SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_DASHBOARD_SV` and `DASHBOARD_FACT` (and the underlying views/tables); the sharer needs `MANAGE ACCESS ON DASHBOARD ARTIFACTS`.
 
 Caveat: BASEPRICE equals the line price in the sample data, so proxy margin is about 0 (DEV total -3.00 on 517.12 revenue). All 22 completed orders have a 0-minute completion time, so on-time = shipped rate.

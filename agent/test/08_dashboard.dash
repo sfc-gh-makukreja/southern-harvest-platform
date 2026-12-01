@@ -1,0 +1,89 @@
+{
+  "_status": "DRAFT - schema not documented; needs validation in Workspaces (open, fix with CoCo, Publish artifact)",
+  "title": "Southern Harvest Executive Dashboard",
+  "tabs": [
+    {
+      "name": "Overview",
+      "tiles": [
+        {
+          "id": "e637b2d0-ba66-5f6b-9148-6d9f514a512f",
+          "name": "Orders: value by week and region",
+          "type": "chart",
+          "chart": "line",
+          "sql": "SELECT * FROM SEMANTIC_VIEW(SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_DASHBOARD_SV DIMENSIONS fact.order_week, fact.region METRICS fact.order_value, fact.order_count) ORDER BY 1",
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "w": 12,
+            "h": 4
+          }
+        },
+        {
+          "id": "8372ea5d-7d83-5721-b677-8efc90aca2be",
+          "name": "Orders: value by product",
+          "type": "chart",
+          "chart": "bar",
+          "sql": "SELECT * FROM SEMANTIC_VIEW(SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_DASHBOARD_SV DIMENSIONS fact.product METRICS fact.order_value) ORDER BY 2 DESC",
+          "layout": {
+            "x": 0,
+            "y": 4,
+            "w": 12,
+            "h": 4
+          }
+        },
+        {
+          "id": "eb31a34d-37f1-543e-9205-992580049273",
+          "name": "Margins by product (PROXY)",
+          "type": "chart",
+          "chart": "bar",
+          "sql": "SELECT * FROM SEMANTIC_VIEW(SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_DASHBOARD_SV DIMENSIONS fact.product METRICS fact.gross_margin, fact.gross_margin_pct) ORDER BY 2 DESC",
+          "layout": {
+            "x": 0,
+            "y": 8,
+            "w": 6,
+            "h": 4
+          }
+        },
+        {
+          "id": "313fb6c4-0065-5546-a879-da699fde09eb",
+          "name": "Margins by customer (PROXY)",
+          "type": "chart",
+          "chart": "bar",
+          "sql": "SELECT * FROM SEMANTIC_VIEW(SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_DASHBOARD_SV DIMENSIONS fact.customer_id METRICS fact.gross_margin) ORDER BY 2 DESC",
+          "layout": {
+            "x": 6,
+            "y": 8,
+            "w": 6,
+            "h": 4
+          }
+        },
+        {
+          "id": "6a9a4cf3-3a44-54c2-826d-aa07a6111f98",
+          "name": "Shipments by destination (PROXY on-time)",
+          "type": "chart",
+          "chart": "bar",
+          "sql": "SELECT * FROM SEMANTIC_VIEW(SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_DASHBOARD_SV DIMENSIONS fact.destination METRICS fact.shipped_rate, fact.on_time_shipment_rate) ORDER BY 1",
+          "layout": {
+            "x": 0,
+            "y": 12,
+            "w": 12,
+            "h": 4
+          }
+        },
+        {
+          "id": "84734e8d-57cf-585c-8904-9a1464129eaa",
+          "name": "Weather: order value by temperature band and month",
+          "type": "chart",
+          "chart": "stacked_bar",
+          "sql": "SELECT * FROM SEMANTIC_VIEW(SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_DASHBOARD_SV DIMENSIONS fact.weather_band, fact.order_month METRICS fact.order_value, fact.avg_rain_pct) ORDER BY 1",
+          "layout": {
+            "x": 0,
+            "y": 16,
+            "w": 12,
+            "h": 4
+          }
+        }
+      ]
+    }
+  ]
+}

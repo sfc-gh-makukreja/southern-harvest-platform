@@ -36,3 +36,19 @@ GROUP BY 1, 2 ORDER BY 1, 2;
 SELECT SNOWFLAKE.CORTEX.DATA_AGENT_RUN('SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_CFO_AGENT!DEV',
   '{"messages":[{"role":"user","content":[{"type":"text","text":"Which food trucks had the highest sales last week?"}]}]}');
 ```
+
+## SLS-22 dashboard (steps 6-8)
+
+6. `06_dashboard_views.sql` creates `DASHBOARD_FACT` (order-line grain; PROXY margin and on-time).
+7. `07_dashboard_semantic_view.sql` creates `TASTYBYTES_DASHBOARD_SV`.
+8. `08_dashboard.dash` is a DRAFT dashboard with the four tile groups (Orders, Margins, Shipments, Weather). Its schema is not documented, so validate it in Workspaces.
+
+### Publish (manual, a person does this)
+1. Upload `08_dashboard.dash` to a Snowsight Workspace and open it.
+2. Fix any schema errors (ask CoCo in the Workspace) and check every tile runs.
+3. Select **Publish artifact**, add the viewer role (`Can view`), then **Create**.
+4. Send the link; it opens in CoWork. Attach a CoWork screenshot to the PR.
+
+Grants a person must run: viewer role needs `SELECT` on `SOUTHERN_HARVEST_DEV.CONSUMPTION.TASTYBYTES_DASHBOARD_SV` and `DASHBOARD_FACT` (and the underlying views/tables); the sharer needs `MANAGE ACCESS ON DASHBOARD ARTIFACTS`.
+
+Caveat: BASEPRICE equals the line price in the sample data, so proxy margin is about 0 (DEV total -3.00 on 517.12 revenue). All 22 completed orders have a 0-minute completion time, so on-time = shipped rate.

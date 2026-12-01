@@ -1,0 +1,323 @@
+name: TASTYBYTES_CFO_SV
+description: "SLS-17: CFO view of TastyBytes food truck sales, labour, inventory and typical weather. Orders span 2024-07-10 to 2024-10-05."
+tables:
+  - name: INVENTORY
+    description: Ingredient stock on hand per truck
+    base_table:
+      database: SOUTHERN_HARVEST_DEV
+      schema: CONSUMPTION
+      table: TRUCK_INVENTORY
+    primary_key:
+      columns:
+        - INVENTORY_ID
+    dimensions:
+      - name: BELOW_REORDER
+        description: TRUE when stock is at or below its reorder level
+        expr: BELOW_REORDER_LEVEL
+        data_type: BOOLEAN
+        access_modifier: public_access
+      - name: INGREDIENT
+        description: Ingredient name
+        expr: INGREDIENT_NAME
+        data_type: VARCHAR(200) COLLATE 'en-ci-as'
+        access_modifier: public_access
+    facts:
+      - name: ON_HAND
+        description: Quantity of the ingredient on hand
+        expr: QUANTITY_ON_HAND
+        data_type: "NUMBER(10,2)"
+        access_modifier: public_access
+    metrics:
+      - name: ITEMS_BELOW_REORDER
+        description: Ingredients at or below reorder level
+        expr: COUNT_IF(inventory.below_reorder)
+        access_modifier: public_access
+  - name: SALES
+    description: Order lines (one row per item sold) with typical weather for that city and day of year
+    base_table:
+      database: SOUTHERN_HARVEST_DEV
+      schema: CONSUMPTION
+      table: TASTYBYTES_ANALYTICS
+    primary_key:
+      columns:
+        - ORDER_ID
+        - LINE_NUMBER
+    dimensions:
+      - name: CUISINE_TYPE
+        description: Cuisine type
+        expr: CUISINE_TYPE
+        data_type: VARCHAR(100) COLLATE 'en-ci-as'
+        access_modifier: public_access
+      - name: CUSTOMER_ID
+        description: Customer identifier
+        expr: CUSTOMER_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: HAS_WEATHER
+        description: TRUE when typical weather is available for the city
+        expr: HAS_WEATHER
+        data_type: BOOLEAN
+        access_modifier: public_access
+      - name: ITEM_NAME
+        synonyms:
+          - menu item
+          - product
+        description: Menu item sold
+        expr: ITEM_NAME
+        data_type: VARCHAR(200) COLLATE 'en-ci-as'
+        access_modifier: public_access
+      - name: MENU_NAME
+        description: Menu the item belongs to
+        expr: MENU_NAME
+        data_type: VARCHAR(200) COLLATE 'en-ci-as'
+        access_modifier: public_access
+      - name: ORDER_DATE
+        description: Date of the order
+        expr: ORDER_DATE
+        data_type: DATE
+        access_modifier: public_access
+      - name: ORDER_ID
+        description: Order identifier
+        expr: ORDER_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: ORDER_MONTH
+        description: Month of the order
+        expr: "DATE_TRUNC('MONTH', ORDER_DATE)"
+        data_type: DATE
+        access_modifier: public_access
+      - name: ORDER_STATUS
+        description: Order status
+        expr: ORDER_STATUS
+        data_type: VARCHAR(20) COLLATE 'en-ci-as'
+        access_modifier: public_access
+      - name: ORDER_WEEK
+        description: Week of the order (starting Monday)
+        expr: "DATE_TRUNC('WEEK', ORDER_DATE)"
+        data_type: DATE
+        access_modifier: public_access
+      - name: PAYMENT_METHOD
+        description: Payment method
+        expr: PAYMENT_METHOD
+        data_type: VARCHAR(30) COLLATE 'en-ci-as'
+        access_modifier: public_access
+      - name: WEATHER_BAND
+        description: Typical temperature band for the city and day of year
+        expr: |-
+          CASE WHEN TYPICAL_AVG_TEMP_F IS NULL THEN 'No weather data'
+                                           WHEN TYPICAL_AVG_TEMP_F >= 75 THEN 'Hot (75F+)'
+                                           WHEN TYPICAL_AVG_TEMP_F >= 60 THEN 'Mild (60-75F)'
+                                           ELSE 'Cool (<60F)' END
+        data_type: VARCHAR(15)
+        access_modifier: public_access
+    facts:
+      - name: LINE_DISCOUNT
+        description: Discount amount on the order line
+        expr: DISCOUNT
+        data_type: "NUMBER(38,4)"
+        access_modifier: public_access
+      - name: LINE_QUANTITY
+        description: Units sold on the order line
+        expr: QUANTITY
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+      - name: LINE_REVENUE
+        description: Revenue for the order line after discount
+        expr: LINE_TOTAL
+        data_type: "NUMBER(10,2)"
+        access_modifier: public_access
+      - name: TYPICAL_AVG_TEMP
+        description: Typical average air temperature (F) for the city on that day of year
+        expr: TYPICAL_AVG_TEMP_F
+        data_type: "NUMBER(38,1)"
+        access_modifier: public_access
+      - name: TYPICAL_RAIN_PCT
+        description: Typical chance of rain (%) for the city on that day of year
+        expr: TYPICAL_RAIN_CHANCE_PCT
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+    metrics:
+      - name: AVG_ORDER_VALUE
+        description: Average revenue per order
+        expr: "SUM(sales.line_revenue) / NULLIF(COUNT(DISTINCT sales.order_id), 0)"
+        access_modifier: public_access
+      - name: AVG_TYPICAL_TEMP
+        description: Average typical temperature (F) across order lines
+        expr: AVG(sales.typical_avg_temp)
+        access_modifier: public_access
+      - name: CUSTOMER_COUNT
+        description: Number of distinct customers
+        expr: COUNT(DISTINCT sales.customer_id)
+        access_modifier: public_access
+      - name: ORDER_COUNT
+        description: Number of orders
+        expr: COUNT(DISTINCT sales.order_id)
+        access_modifier: public_access
+      - name: TOTAL_DISCOUNT
+        description: Total discounts given
+        expr: SUM(sales.line_discount)
+        access_modifier: public_access
+      - name: TOTAL_REVENUE
+        description: "Total revenue (sum of order line totals, excludes tips)"
+        expr: SUM(sales.line_revenue)
+        access_modifier: public_access
+      - name: UNITS_SOLD
+        description: Total units sold
+        expr: SUM(sales.line_quantity)
+        access_modifier: public_access
+  - name: SHIFTS
+    description: Employee shifts per truck with labour cost
+    base_table:
+      database: SOUTHERN_HARVEST_DEV
+      schema: CONSUMPTION
+      table: TRUCK_SHIFTS
+    primary_key:
+      columns:
+        - SHIFT_ID
+    dimensions:
+      - name: EMPLOYEE_ROLE
+        description: Role worked in the shift
+        expr: EMPLOYEE_ROLE
+        data_type: VARCHAR(50) COLLATE 'en-ci-as'
+        access_modifier: public_access
+      - name: SHIFT_DATE
+        description: Date of the shift
+        expr: SHIFT_DATE
+        data_type: DATE
+        access_modifier: public_access
+    facts:
+      - name: SHIFT_COST
+        description: Hours worked x hourly rate
+        expr: LABOUR_COST
+        data_type: "NUMBER(38,10)"
+        access_modifier: public_access
+      - name: SHIFT_HOURS
+        description: Hours worked in the shift
+        expr: HOURS_WORKED
+        data_type: "NUMBER(17,6)"
+        access_modifier: public_access
+    metrics:
+      - name: TOTAL_LABOUR_COST
+        description: Total labour cost
+        expr: SUM(shifts.shift_cost)
+        access_modifier: public_access
+      - name: TOTAL_LABOUR_HOURS
+        description: Total hours worked
+        expr: SUM(shifts.shift_hours)
+        access_modifier: public_access
+  - name: TRUCKS
+    description: Food trucks with their city and country
+    base_table:
+      database: SOUTHERN_HARVEST_DEV
+      schema: CONSUMPTION
+      table: DIM_TRUCK
+    primary_key:
+      columns:
+        - TRUCK_ID
+    dimensions:
+      - name: CITY
+        synonyms:
+          - location
+          - market
+        description: City the truck operates in
+        expr: CITY
+        data_type: VARCHAR(150) COLLATE 'en-ci-as'
+        access_modifier: public_access
+      - name: COUNTRY
+        description: Country the truck operates in
+        expr: COUNTRY
+        data_type: VARCHAR(100) COLLATE 'en-ci-as'
+        access_modifier: public_access
+      - name: TRUCK_CONFIG
+        description: Truck configuration
+        expr: TRUCK_CONFIG
+        data_type: VARCHAR(16777216) COLLATE 'en-ci-as'
+        access_modifier: public_access
+      - name: TRUCK_NAME
+        synonyms:
+          - food truck
+          - truck
+        description: Name of the food truck
+        expr: TRUCK_NAME
+        data_type: VARCHAR(200) COLLATE 'en-ci-as'
+        access_modifier: public_access
+relationships:
+  - name: INVENTORY_TO_TRUCKS
+    left_table: INVENTORY
+    right_table: TRUCKS
+    relationship_columns:
+      - left_column: TRUCK_ID
+        right_column: TRUCK_ID
+  - name: SALES_TO_TRUCKS
+    left_table: SALES
+    right_table: TRUCKS
+    relationship_columns:
+      - left_column: TRUCK_ID
+        right_column: TRUCK_ID
+  - name: SHIFTS_TO_TRUCKS
+    left_table: SHIFTS
+    right_table: TRUCKS
+    relationship_columns:
+      - left_column: TRUCK_ID
+        right_column: TRUCK_ID
+verified_queries:
+  - name: vqr_01
+    question: "Which food trucks had the highest sales last week?"
+    sql: "SELECT t.truck_name, t.city, SUM(s.line_revenue) AS total_revenue, COUNT(DISTINCT s.order_id) AS order_count FROM sales s JOIN trucks t ON s.truck_id = t.truck_id WHERE s.order_date >= DATEADD(week, -1, DATE_TRUNC('week', (SELECT MAX(order_date) FROM sales)) + 7) AND s.order_date < DATE_TRUNC('week', (SELECT MAX(order_date) FROM sales)) + 7 GROUP BY t.truck_name, t.city ORDER BY total_revenue DESC NULLS LAST"
+    verified_at: 1796083200
+    verified_by: crew-coder
+    use_as_onboarding_question: true
+  - name: vqr_02
+    question: "How did weather affect sales by location?"
+    sql: "SELECT t.city, s.weather_band, SUM(s.line_revenue) AS total_revenue, COUNT(DISTINCT s.order_id) AS order_count, SUM(s.line_revenue) / NULLIF(COUNT(DISTINCT s.order_id), 0) AS avg_order_value FROM sales s JOIN trucks t ON s.truck_id = t.truck_id GROUP BY t.city, s.weather_band ORDER BY t.city, total_revenue DESC NULLS LAST"
+    verified_at: 1796083200
+    verified_by: crew-coder
+    use_as_onboarding_question: true
+  - name: vqr_03
+    question: "What is total revenue and average order value by city?"
+    sql: "SELECT t.city, SUM(s.line_revenue) AS total_revenue, COUNT(DISTINCT s.order_id) AS order_count, SUM(s.line_revenue) / NULLIF(COUNT(DISTINCT s.order_id), 0) AS avg_order_value FROM sales s JOIN trucks t ON s.truck_id = t.truck_id GROUP BY t.city ORDER BY total_revenue DESC NULLS LAST"
+    verified_at: 1796083200
+    verified_by: crew-coder
+    use_as_onboarding_question: true
+  - name: vqr_04
+    question: "What is monthly revenue?"
+    sql: "SELECT s.order_month, SUM(s.line_revenue) AS total_revenue, COUNT(DISTINCT s.order_id) AS order_count FROM sales s GROUP BY s.order_month ORDER BY s.order_month"
+    verified_at: 1796083200
+    verified_by: crew-coder
+    use_as_onboarding_question: false
+  - name: vqr_05
+    question: "What are the top 5 menu items by revenue?"
+    sql: "SELECT s.item_name, SUM(s.line_revenue) AS total_revenue, SUM(s.line_quantity) AS units_sold FROM sales s GROUP BY s.item_name ORDER BY total_revenue DESC NULLS LAST LIMIT 5"
+    verified_at: 1796083200
+    verified_by: crew-coder
+    use_as_onboarding_question: false
+  - name: vqr_06
+    question: "What is labour cost compared with revenue for each truck?"
+    sql: "WITH rev AS (SELECT s.truck_id, SUM(s.line_revenue) AS total_revenue FROM sales s GROUP BY s.truck_id), lab AS (SELECT sh.truck_id, SUM(sh.shift_cost) AS total_labour_cost, SUM(sh.shift_hours) AS total_labour_hours FROM shifts sh GROUP BY sh.truck_id) SELECT t.truck_name, t.city, COALESCE(r.total_revenue, 0) AS total_revenue, COALESCE(l.total_labour_cost, 0) AS total_labour_cost, l.total_labour_hours, l.total_labour_cost / NULLIF(r.total_revenue, 0) AS labour_cost_to_revenue FROM trucks t LEFT JOIN rev r ON r.truck_id = t.truck_id LEFT JOIN lab l ON l.truck_id = t.truck_id ORDER BY total_revenue DESC NULLS LAST"
+    verified_at: 1796083200
+    verified_by: crew-coder
+    use_as_onboarding_question: true
+  - name: vqr_07
+    question: "Which trucks have ingredients below their reorder level?"
+    sql: "SELECT t.truck_name, t.city, i.ingredient, i.on_hand FROM inventory i JOIN trucks t ON i.truck_id = t.truck_id WHERE i.below_reorder = TRUE ORDER BY t.truck_name, i.ingredient"
+    verified_at: 1796083200
+    verified_by: crew-coder
+    use_as_onboarding_question: true
+  - name: vqr_08
+    question: "What share of revenue comes from each payment method?"
+    sql: "SELECT s.payment_method, SUM(s.line_revenue) AS total_revenue, SUM(s.line_revenue) / SUM(SUM(s.line_revenue)) OVER () AS revenue_share FROM sales s GROUP BY s.payment_method ORDER BY total_revenue DESC NULLS LAST"
+    verified_at: 1796083200
+    verified_by: crew-coder
+    use_as_onboarding_question: false
+  - name: vqr_09
+    question: "How much revenue did each country generate and how many customers did it serve?"
+    sql: "SELECT t.country, SUM(s.line_revenue) AS total_revenue, COUNT(DISTINCT s.customer_id) AS customer_count FROM sales s JOIN trucks t ON s.truck_id = t.truck_id GROUP BY t.country ORDER BY total_revenue DESC NULLS LAST"
+    verified_at: 1796083200
+    verified_by: crew-coder
+    use_as_onboarding_question: false
+  - name: vqr_10
+    question: "What were total discounts by truck?"
+    sql: "SELECT t.truck_name, SUM(s.line_discount) AS total_discount, SUM(s.line_revenue) AS total_revenue FROM sales s JOIN trucks t ON s.truck_id = t.truck_id GROUP BY t.truck_name ORDER BY total_discount DESC NULLS LAST"
+    verified_at: 1796083200
+    verified_by: crew-coder
+    use_as_onboarding_question: false

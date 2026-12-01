@@ -43,7 +43,7 @@ Cortex AI agents and Snowsight Dashboard artifacts for business analytics. SLS-1
 - **Weather:** `SOUTHERN_HARVEST_WEATHER.PWS_BI_SAMPLE.POINT_CLIMATOLOGY_DAY` (see weather runbook)
 
 ### Grants (Manual)
-The crew does not run grants. For dashboard viewers (e.g., CFO role):
+The crew does not run grants. For dashboard viewers (e.g., `SOUTHERN_HARVEST_FINANCE_VIEWER`):
 
 ```sql
 -- CFO agent and dashboard semantic views
@@ -100,7 +100,7 @@ The `.dash` file is a Snowsight Dashboard definition. **Publishing cannot be aut
 2. Navigate to **Projects → Worksheets**
 3. Open `agent/{env}/08_dashboard.dash`
 4. Click **Publish artifact**
-5. Select roles or users to share with (e.g., CFO role)
+5. Select roles or users to share with (e.g., `SOUTHERN_HARVEST_FINANCE_VIEWER`)
 6. Click **Create**
 7. The published dashboard link opens in CoWork
 
@@ -288,7 +288,7 @@ DROP VIEW IF EXISTS SOUTHERN_HARVEST_{ENV}.CONSUMPTION.ANALYTICS_CUSTOMER_DIM;
 **Resolution:** Production data would come from real order and shipment systems, not TastyBytes sample data.
 
 ### 6. Viewer Grants Not Automated
-**Issue:** The crew does not run grants. Viewers (e.g., CFO role) need manual grants on semantic views and underlying tables.
+**Issue:** The crew does not run grants. Viewers (e.g., `SOUTHERN_HARVEST_FINANCE_VIEWER`) need manual grants on semantic views and underlying tables.
 
 **Manual step:** See Prerequisites → Grants for the SQL to run.
 

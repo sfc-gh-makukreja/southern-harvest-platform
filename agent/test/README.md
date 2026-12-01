@@ -6,7 +6,7 @@ Run in order as the environment role (SOUTHERN_HARVEST_<ENV>_ROLE):
 
 1. `01_analytics_views.sql` - CONSUMPTION views: DIM_TRUCK, TASTYBYTES_ANALYTICS (order-line sales + typical weather), TRUCK_SHIFTS, TRUCK_INVENTORY
 2. `02_semantic_view.sql` - semantic view SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_CFO_SV
-3. `03_agent.sql` - agent SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_CFO_AGENT (Cortex Analyst tool on the semantic view)
+3. `03_agent.sql` - publishes TASTYBYTES_CFO_AGENT: commits LIVE as VERSION$N with comment git:<sha>, moves the env alias and DEFAULT to it. Run with `-D git_sha=<sha>`.
 
 ## Limits
 

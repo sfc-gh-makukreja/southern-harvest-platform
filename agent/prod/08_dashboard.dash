@@ -1,0 +1,139 @@
+{
+  "version": 2,
+  "title": "Southern Harvest Executive Dashboard",
+  "datasources": {
+    "ds-orders": {
+      "type": "sql",
+      "columns": [
+        {"name": "ORDER_WEEK", "type": "DATE"},
+        {"name": "REGION", "type": "VARCHAR"},
+        {"name": "ORDER_VALUE", "type": "NUMBER"},
+        {"name": "ORDER_COUNT", "type": "NUMBER"}
+      ],
+      "sql": "SELECT *\nFROM SEMANTIC_VIEW(SOUTHERN_HARVEST_PROD.CONSUMPTION.TASTYBYTES_DASHBOARD_SV DIMENSIONS fact.order_week, fact.region METRICS fact.order_value, fact.order_count)\nORDER BY\n    1"
+    },
+    "ds-margin": {
+      "type": "sql",
+      "columns": [
+        {"name": "PRODUCT", "type": "VARCHAR"},
+        {"name": "GROSS_MARGIN", "type": "NUMBER"},
+        {"name": "GROSS_MARGIN_PCT", "type": "NUMBER"}
+      ],
+      "sql": "SELECT *\nFROM SEMANTIC_VIEW(SOUTHERN_HARVEST_PROD.CONSUMPTION.TASTYBYTES_DASHBOARD_SV DIMENSIONS fact.product METRICS fact.gross_margin, fact.gross_margin_pct)\nORDER BY\n    1"
+    },
+    "ds-shipments": {
+      "type": "sql",
+      "columns": [
+        {"name": "DESTINATION", "type": "VARCHAR"},
+        {"name": "SHIPPED_RATE", "type": "NUMBER"},
+        {"name": "ON_TIME_SHIPMENT_RATE", "type": "NUMBER"}
+      ],
+      "sql": "SELECT *\nFROM SEMANTIC_VIEW(SOUTHERN_HARVEST_PROD.CONSUMPTION.TASTYBYTES_DASHBOARD_SV DIMENSIONS fact.destination METRICS fact.shipped_rate, fact.on_time_shipment_rate)\nORDER BY\n    1"
+    },
+    "ds-weather": {
+      "type": "sql",
+      "columns": [
+        {"name": "WEATHER_BAND", "type": "VARCHAR"},
+        {"name": "ORDER_MONTH", "type": "DATE"},
+        {"name": "ORDER_VALUE", "type": "NUMBER"},
+        {"name": "AVG_RAIN_PCT", "type": "NUMBER"}
+      ],
+      "sql": "SELECT *\nFROM SEMANTIC_VIEW(SOUTHERN_HARVEST_PROD.CONSUMPTION.TASTYBYTES_DASHBOARD_SV DIMENSIONS fact.weather_band, fact.order_month METRICS fact.order_value, fact.avg_rain_pct)\nORDER BY\n    1"
+    }
+  },
+  "layout": {
+    "tab-0": {
+      "meta": {"default": true},
+      "positions": {
+        "orders-trend": {"x": 0, "y": 0, "w": 12, "h": 4},
+        "margin-by-product": {"x": 0, "y": 4, "w": 6, "h": 4},
+        "shipments-by-destination": {"x": 6, "y": 4, "w": 6, "h": 4},
+        "weather-orders": {"x": 0, "y": 8, "w": 12, "h": 4}
+      }
+    }
+  },
+  "tabs": [
+    {
+      "tab_id": "tab-0",
+      "title": "Overview",
+      "tiles": [
+        {
+          "tile_id": "orders-trend",
+          "type": "chart",
+          "title": "Orders by Week and Region",
+          "datasources": ["ds-orders"],
+          "spec": {
+            "mark": "line",
+            "encoding": {
+              "x": {"field": "ORDER_WEEK", "type": "temporal", "title": "Week"},
+              "y": {"field": "ORDER_VALUE", "type": "quantitative", "title": "Order Value"},
+              "color": {"field": "REGION", "type": "nominal", "title": "Region"},
+              "tooltip": [
+                {"field": "ORDER_WEEK", "type": "temporal"},
+                {"field": "REGION", "type": "nominal"},
+                {"field": "ORDER_VALUE", "type": "quantitative"},
+                {"field": "ORDER_COUNT", "type": "quantitative"}
+              ]
+            }
+          }
+        },
+        {
+          "tile_id": "margin-by-product",
+          "type": "chart",
+          "title": "Gross Margin by Product (PROXY)",
+          "datasources": ["ds-margin"],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "x": {"field": "PRODUCT", "type": "nominal", "title": "Product"},
+              "y": {"field": "GROSS_MARGIN", "type": "quantitative", "title": "Gross Margin"},
+              "tooltip": [
+                {"field": "PRODUCT", "type": "nominal"},
+                {"field": "GROSS_MARGIN", "type": "quantitative"},
+                {"field": "GROSS_MARGIN_PCT", "type": "quantitative", "format": ".1%"}
+              ]
+            }
+          }
+        },
+        {
+          "tile_id": "shipments-by-destination",
+          "type": "chart",
+          "title": "Shipments by Destination (PROXY on-time)",
+          "datasources": ["ds-shipments"],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "x": {"field": "DESTINATION", "type": "nominal", "title": "Destination"},
+              "y": {"field": "ON_TIME_SHIPMENT_RATE", "type": "quantitative", "title": "On-time Rate", "axis": {"format": "%"}},
+              "tooltip": [
+                {"field": "DESTINATION", "type": "nominal"},
+                {"field": "ON_TIME_SHIPMENT_RATE", "type": "quantitative", "format": ".1%"},
+                {"field": "SHIPPED_RATE", "type": "quantitative", "format": ".1%"}
+              ]
+            }
+          }
+        },
+        {
+          "tile_id": "weather-orders",
+          "type": "chart",
+          "title": "Order Value by Weather Band and Month",
+          "datasources": ["ds-weather"],
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "x": {"field": "ORDER_MONTH", "type": "ordinal", "timeUnit": "yearmonth", "title": "Month"},
+              "y": {"field": "ORDER_VALUE", "type": "quantitative", "stack": "zero", "title": "Order Value"},
+              "color": {"field": "WEATHER_BAND", "type": "nominal", "title": "Weather Band"},
+              "tooltip": [
+                {"field": "ORDER_MONTH", "type": "temporal", "timeUnit": "yearmonth"},
+                {"field": "WEATHER_BAND", "type": "nominal"},
+                {"field": "ORDER_VALUE", "type": "quantitative"},
+                {"field": "AVG_RAIN_PCT", "type": "quantitative"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -263,7 +263,7 @@ relationships:
 verified_queries:
   - name: vqr_01
     question: "Which food trucks had the highest sales last week?"
-    sql: "SELECT t.truck_name, t.city, SUM(s.line_revenue) AS total_revenue, COUNT(DISTINCT s.order_id) AS order_count FROM sales s JOIN trucks t ON s.truck_id = t.truck_id WHERE s.order_date >= DATEADD(week, -1, DATE_TRUNC('week', (SELECT MAX(order_date) FROM sales)) + 7) AND s.order_date < DATE_TRUNC('week', (SELECT MAX(order_date) FROM sales)) + 7 GROUP BY t.truck_name, t.city ORDER BY total_revenue DESC NULLS LAST"
+    sql: "WITH last_week AS (SELECT DATE_TRUNC('WEEK', MAX(s0.order_date)) AS week_start FROM sales s0) SELECT t.truck_name, t.city, SUM(s.line_revenue) AS total_revenue, COUNT(DISTINCT s.order_id) AS order_count, MIN(lw.week_start) AS week_start FROM sales s JOIN trucks t ON s.truck_id = t.truck_id CROSS JOIN last_week lw WHERE s.order_date >= lw.week_start AND s.order_date < DATEADD(DAY, 7, lw.week_start) GROUP BY t.truck_name, t.city ORDER BY total_revenue DESC NULLS LAST"
     verified_at: 1796083200
     verified_by: crew-coder
     use_as_onboarding_question: true

@@ -2,7 +2,6 @@
 -- Environment: TEST
 -- Depends on agent/test/02_semantic_view.sql
 
-USE ROLE SYSADMIN;
 
 CREATE OR REPLACE AGENT SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_CFO_AGENT
   COMMENT = 'SLS-17: CFO questions on food truck sales, labour, inventory and weather'
@@ -54,10 +53,9 @@ tool_resources:
     semantic_view: "SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_CFO_SV"
     execution_environment:
       type: "warehouse"
-      warehouse: "COMPUTE_WH"
+      warehouse: "SOUTHERN_HARVEST_TEST_WH"
 $$;
 
-GRANT USAGE ON AGENT SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_CFO_AGENT TO ROLE SOUTHERN_HARVEST_TEST_ROLE;
 
 -- Verification
 DESCRIBE AGENT SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_CFO_AGENT;

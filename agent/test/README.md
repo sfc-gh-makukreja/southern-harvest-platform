@@ -2,7 +2,7 @@
 
 SLS-17: Cortex Agent for CFO questions over TastyBytes food truck data and typical weather.
 
-Run in order as SYSADMIN:
+Run in order as the environment role (SOUTHERN_HARVEST_<ENV>_ROLE):
 
 1. `01_analytics_views.sql` - CONSUMPTION views: DIM_TRUCK, TASTYBYTES_ANALYTICS (order-line sales + typical weather), TRUCK_SHIFTS, TRUCK_INVENTORY
 2. `02_semantic_view.sql` - semantic view SOUTHERN_HARVEST_TEST.CONSUMPTION.TASTYBYTES_CFO_SV

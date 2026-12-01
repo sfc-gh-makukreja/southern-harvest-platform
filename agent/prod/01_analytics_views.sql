@@ -4,7 +4,6 @@
 -- day of year) because the Marketplace weather sample covers 2025-11..2026-11 and
 -- the TastyBytes orders are 2024-07..2024-10, so actual daily weather never overlaps.
 
-USE ROLE SYSADMIN;
 
 -- Truck dimension with location
 CREATE OR REPLACE VIEW SOUTHERN_HARVEST_PROD.CONSUMPTION.DIM_TRUCK
@@ -86,7 +85,6 @@ SELECT
   i.QUANTITYONHAND <= i.REORDERLEVEL    AS BELOW_REORDER_LEVEL
 FROM SOUTHERN_HARVEST_PROD.TASTYBYTES.INVENTORY i;
 
-GRANT SELECT ON ALL VIEWS IN SCHEMA SOUTHERN_HARVEST_PROD.CONSUMPTION TO ROLE SOUTHERN_HARVEST_PROD_ROLE;
 
 -- Verification
 SELECT COUNT(*) AS analytics_rows, COUNT_IF(HAS_WEATHER) AS rows_with_weather
